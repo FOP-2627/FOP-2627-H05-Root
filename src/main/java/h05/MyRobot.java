@@ -1,0 +1,15 @@
+package h05;
+
+import fopbot.*;
+
+public class MyRobot extends Robot {
+
+    public MyRobot(int x, int y, Direction direction, int coins) {
+        super(x, y, direction, coins);
+    }
+
+    public boolean isOnItem(){
+        return World.getGlobalWorld().getField(this.getX(), this.getY()).getEntities().stream()
+            .anyMatch(Item.class::isInstance);
+    }
+}
