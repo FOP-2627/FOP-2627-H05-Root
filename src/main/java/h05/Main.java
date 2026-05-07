@@ -1,6 +1,12 @@
 package h05;
 
+import basics.entities.Booster;
+import basics.entities.BoosterDrawing;
 import fopbot.*;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.Comparator;
+import java.util.Map;
 
 /**
  * Main entry point in executing the program.
@@ -13,7 +19,9 @@ public class Main {
      * @param args program arguments, currently ignored
      */
     public static void main(String[] args) {
+        setupSprites();
         generateWorld();
+
         GarbageCollector test = new GarbageCollector(0,0, Direction.RIGHT, 1);
 
         // TODO
@@ -59,5 +67,27 @@ public class Main {
 
             World.getGlobalWorld().placeFieldEntity(items[i]);
         }
+    }
+
+    public static void setupSprites(){
+        final KarelWorld world = World.getGlobalWorld();
+        world.setDrawingRegistry(
+            DrawingRegistry.builder(DrawingRegistry.DEFAULT)
+                .addAll(
+                    Map.ofEntries(
+                        Map.entry(Booster.class, new BoosterDrawing()),
+                        Map.entry(Item.class, new ItemDrawing())
+                    )
+                ).build(Comparator.comparingInt(Main::getDrawingPriority))
+        );
+    }
+    private static int getDrawingPriority(@NotNull FieldEntity entity) {
+        return switch (entity) {
+            case Wall w -> 0;
+            case Booster b -> 1;
+            case Item i -> 1;
+            case Robot r -> 2;
+            default -> -1;
+        };
     }
 }
