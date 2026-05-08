@@ -1,4 +1,4 @@
-package h05;
+package basics.entities;
 
 import fopbot.*;
 
@@ -11,5 +11,11 @@ public class MyRobot extends Robot {
     public boolean isOnItem(){
         return World.getGlobalWorld().getField(this.getX(), this.getY()).getEntities().stream()
             .anyMatch(Item.class::isInstance);
+    }
+
+    public void faceInGivenDirection(Direction dir){
+        while(!getDirection().equals(dir)){
+            turnLeft();
+        }
     }
 }

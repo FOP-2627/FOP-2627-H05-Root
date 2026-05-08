@@ -1,8 +1,10 @@
-package h05;
+package basics.drawingManagers;
 
 import fopbot.DrawingContext;
 import fopbot.PaintUtils;
 import fopbot.SvgBasedDrawing;
+
+import basics.entities.Item;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;

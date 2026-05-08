@@ -1,14 +1,8 @@
 package h05;
 
-import basics.entities.Booster;
-import basics.entities.BoosterDrawing;
 import basics.regisseurs.BaseRegisseur;
 import basics.regisseurs.RecyclingRegisseur;
 import fopbot.*;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.Comparator;
-import java.util.Map;
 
 /**
  * Main entry point in executing the program.
