@@ -23,15 +23,17 @@ public class RacingRegisseur extends BaseRegisseur{
     RacingRobot firstEnemy;
     RacingRobot secondEnemy;
 
+    RacingRobot winer;
+
     @Override
     protected void run() {
-        int P = DEFAULT_WORLD_HEIGHT * 2 + DEFAULT_WORLD_WIDTH * 2;
 
-        for(int i = 0; i < P; i++){
+        do{
             doStep(mainRobot, MAIN_TRACK);
             doStep(firstEnemy, FIRST_TRACK);
             doStep(secondEnemy, SECOND_TRACK);
         }
+        while(!isFinished());
     }
 
     private void doStep(RacingRobot robot, int offset){
@@ -134,7 +136,18 @@ public class RacingRegisseur extends BaseRegisseur{
 
     @Override
     protected boolean isFinished() {
-        return false;
+
+        if(mainRobot.getX() == MAIN_TRACK && mainRobot.getY() == DEFAULT_WORLD_HEIGHT / 2){
+            winer = mainRobot;
+        }
+        else if(firstEnemy.getX() == FIRST_TRACK && firstEnemy.getY() == DEFAULT_WORLD_HEIGHT / 2){
+            winer = firstEnemy;
+        }
+        else if(secondEnemy.getX() == SECOND_TRACK && secondEnemy.getY() == DEFAULT_WORLD_HEIGHT / 2){
+            winer = secondEnemy;
+        }
+
+        return winer != null;
     }
 
     @Override
@@ -163,5 +176,13 @@ public class RacingRegisseur extends BaseRegisseur{
     @Override
     protected void onFinish() {
         System.out.println("The race is over !");
+        if(winer == null) return;
+
+        if(winer.equals(mainRobot)){
+            System.out.println("You won !!!");
+        }
+        else{
+            System.out.println("Oh no, you lost :(");
+        }
     }
 }
