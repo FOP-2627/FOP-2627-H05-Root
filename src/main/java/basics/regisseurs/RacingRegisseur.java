@@ -1,11 +1,10 @@
 package basics.regisseurs;
 
 import basics.drawingManagers.BoosterDrawing;
-import basics.entities.racing.Booster;
+import basics.drawingManagers.TrackDrawing;
+import basics.entities.racing.*;
 import basics.entities.Item;
 import basics.entities.MyRobot;
-import basics.entities.racing.BoosterFamily;
-import basics.entities.racing.RacingRobot;
 import fopbot.*;
 import org.jetbrains.annotations.NotNull;
 
@@ -122,6 +121,36 @@ public class RacingRegisseur extends BaseRegisseur{
         World.getGlobalWorld().placeFieldEntity(new Booster(0, 2, BoosterFamily.FREEZE));
         World.getGlobalWorld().placeFieldEntity(new Booster(0, 6, BoosterFamily.SPEED));
         World.getGlobalWorld().placeFieldEntity(new Booster(5, DEFAULT_WORLD_HEIGHT-1, BoosterFamily.SHOOT));
+
+        buildRoad();
+    }
+
+    private void buildRoad(){
+        buildTrackRing(MAIN_TRACK);
+        buildTrackRing(FIRST_TRACK);
+        buildTrackRing(SECOND_TRACK);
+    }
+
+    private void buildTrackRing(int offset){
+        int minX = offset;
+        int maxX = DEFAULT_WORLD_WIDTH - 1 - offset;
+        int minY = offset;
+        int maxY = DEFAULT_WORLD_HEIGHT - 1 - offset;
+
+        World.getGlobalWorld().placeFieldEntity(new Track(minX, minY, TrackFamily.TURN));
+        World.getGlobalWorld().placeFieldEntity(new Track(minX, maxY, TrackFamily.TURN));
+        World.getGlobalWorld().placeFieldEntity(new Track(maxX, minY, TrackFamily.TURN));
+        World.getGlobalWorld().placeFieldEntity(new Track(maxX, maxY, TrackFamily.TURN));
+
+        for(int i = minX + 1; i < maxX; i++){
+            World.getGlobalWorld().placeFieldEntity(new Track(minX, i, TrackFamily.STRAIGHT));
+            World.getGlobalWorld().placeFieldEntity(new Track(maxX, i, TrackFamily.STRAIGHT));
+        }
+
+        for(int i = minY + 1; i < maxY; i++){
+            World.getGlobalWorld().placeFieldEntity(new Track(i, minY, TrackFamily.STRAIGHT));
+            World.getGlobalWorld().placeFieldEntity(new Track(i, maxY, TrackFamily.STRAIGHT));
+        }
     }
 
     @Override
@@ -152,13 +181,13 @@ public class RacingRegisseur extends BaseRegisseur{
 
     @Override
     protected void registerSprites() {
-        world.setDrawingRegistry(
+        World.getGlobalWorld().setDrawingRegistry(
             DrawingRegistry.builder(DrawingRegistry.DEFAULT)
                 .addAll(
                     Map.ofEntries(
-                        Map.entry(Wall.class, new WallDrawing()),
                         Map.entry(Robot.class, new RobotDrawing()),
-                        Map.entry(Booster.class, new BoosterDrawing())
+                        Map.entry(Booster.class, new BoosterDrawing()),
+                        Map.entry(Track.class, new TrackDrawing())
                     )
                 ).build(Comparator.comparingInt(this::getDrawingPriority)
                 ));
@@ -166,7 +195,7 @@ public class RacingRegisseur extends BaseRegisseur{
 
     private int getDrawingPriority(@NotNull FieldEntity entity) {
         return switch (entity) {
-            case Wall w -> 0;
+            case Track t -> 0;
             case Booster b -> 1;
             case Robot r -> 2;
             default -> -1;

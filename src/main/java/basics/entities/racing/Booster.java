@@ -1,5 +1,6 @@
 package basics.entities.racing;
 import basics.entities.Item;
+
 public class Booster extends Item {
     private final BoosterFamily family;
 
