@@ -1,10 +1,16 @@
-package basics.entities;
+package basics.drawingManagers;
+
+import basics.entities.Booster;
+import basics.entities.BoosterFamily;
+
 import fopbot.DrawingContext;
 import fopbot.PaintUtils;
 import fopbot.SvgBasedDrawing;
+
 import org.jetbrains.annotations.NotNull;
 import java.awt.*;
 import java.util.Objects;
+
 public class BoosterDrawing extends SvgBasedDrawing<Booster> {
 
     public BoosterDrawing(){
