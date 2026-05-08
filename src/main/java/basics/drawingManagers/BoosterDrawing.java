@@ -1,7 +1,7 @@
 package basics.drawingManagers;
 
-import basics.entities.Booster;
-import basics.entities.BoosterFamily;
+import basics.entities.racing.Booster;
+import basics.entities.racing.BoosterFamily;
 
 import fopbot.DrawingContext;
 import fopbot.PaintUtils;
