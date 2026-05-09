@@ -14,9 +14,9 @@ import java.util.Map;
 public class RacingRegisseur extends BaseRegisseur{
 
     // distance till wall
-    private static final int MAIN_TRACK   = 0;
-    private static final int FIRST_TRACK  = 1;
-    private static final int SECOND_TRACK = 2;
+    private static final int MAIN_TRACK     = 0;
+    private static final int FIRST_TRACK    = 1;
+    private static final int SECOND_TRACK   = 2;
 
     RacingRobot mainRobot;
     RacingRobot firstEnemy;
@@ -129,6 +129,11 @@ public class RacingRegisseur extends BaseRegisseur{
         buildTrackRing(MAIN_TRACK);
         buildTrackRing(FIRST_TRACK);
         buildTrackRing(SECOND_TRACK);
+
+        int finishLineY = DEFAULT_WORLD_HEIGHT / 2;
+        World.getGlobalWorld().placeFieldEntity(new Track(MAIN_TRACK, finishLineY, TrackFamily.FINISH));
+        World.getGlobalWorld().placeFieldEntity(new Track(FIRST_TRACK, finishLineY, TrackFamily.FINISH));
+        World.getGlobalWorld().placeFieldEntity(new Track(SECOND_TRACK, finishLineY, TrackFamily.FINISH));
     }
 
     private void buildTrackRing(int offset){
@@ -137,19 +142,19 @@ public class RacingRegisseur extends BaseRegisseur{
         int minY = offset;
         int maxY = DEFAULT_WORLD_HEIGHT - 1 - offset;
 
-        World.getGlobalWorld().placeFieldEntity(new Track(minX, minY, TrackFamily.TURN));
-        World.getGlobalWorld().placeFieldEntity(new Track(minX, maxY, TrackFamily.TURN));
-        World.getGlobalWorld().placeFieldEntity(new Track(maxX, minY, TrackFamily.TURN));
-        World.getGlobalWorld().placeFieldEntity(new Track(maxX, maxY, TrackFamily.TURN));
+        World.getGlobalWorld().placeFieldEntity(new Track(minX, minY, TrackFamily.TURN_EN));
+        World.getGlobalWorld().placeFieldEntity(new Track(minX, maxY, TrackFamily.TURN_SE));
+        World.getGlobalWorld().placeFieldEntity(new Track(maxX, minY, TrackFamily.TURN_NW));
+        World.getGlobalWorld().placeFieldEntity(new Track(maxX, maxY, TrackFamily.TURN_WS));
 
         for(int i = minX + 1; i < maxX; i++){
-            World.getGlobalWorld().placeFieldEntity(new Track(minX, i, TrackFamily.STRAIGHT));
-            World.getGlobalWorld().placeFieldEntity(new Track(maxX, i, TrackFamily.STRAIGHT));
+            World.getGlobalWorld().placeFieldEntity(new Track(minX, i, TrackFamily.STRAIGHT_V));
+            World.getGlobalWorld().placeFieldEntity(new Track(maxX, i, TrackFamily.STRAIGHT_V));
         }
 
         for(int i = minY + 1; i < maxY; i++){
-            World.getGlobalWorld().placeFieldEntity(new Track(i, minY, TrackFamily.STRAIGHT));
-            World.getGlobalWorld().placeFieldEntity(new Track(i, maxY, TrackFamily.STRAIGHT));
+            World.getGlobalWorld().placeFieldEntity(new Track(i, minY, TrackFamily.STRAIGHT_H));
+            World.getGlobalWorld().placeFieldEntity(new Track(i, maxY, TrackFamily.STRAIGHT_H));
         }
     }
 

@@ -15,7 +15,7 @@ public class TrackDrawing extends SvgBasedDrawing<Track> {
      * Constructs a new SvgBasedDrawing instance with the specified number of images.
      */
     public TrackDrawing() {
-        super(2);
+        super(TrackFamily.values().length);
     }
 
     @Override
@@ -32,8 +32,8 @@ public class TrackDrawing extends SvgBasedDrawing<Track> {
                     getClass().getResourceAsStream(path),
                     "Resource not found: " + path
                 ),
-                0,      // Direction - UP
-                targetSize          // scale to the actual size of a field
+                family.getRotationDegrees(),      // Direction is decided in enum
+                targetSize                        // scale to the actual size of a field
             );
             setImage(family.ordinal(), image);
         }
@@ -41,8 +41,9 @@ public class TrackDrawing extends SvgBasedDrawing<Track> {
 
     private String getPathForFamily(TrackFamily family) {
         return switch (family) {
-            case STRAIGHT   -> "/speed.svg";
-            case TURN  -> "/banana.svg";
+            case STRAIGHT_H, STRAIGHT_V   -> "/straight_road_optimized.svg";
+            case TURN_SE, TURN_WS, TURN_NW, TURN_EN  -> "/turn_road_optimized.svg";
+            case FINISH -> "/finish_line.svg";
         };
     }
 }
