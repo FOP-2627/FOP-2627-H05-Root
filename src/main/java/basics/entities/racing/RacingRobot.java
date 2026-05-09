@@ -2,7 +2,9 @@ package basics.entities.racing;
 
 import basics.entities.MyRobot;
 import fopbot.Direction;
+import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
+@StudentCreationRequired
 public class RacingRobot extends MyRobot {
 
     private int frozenTurns = 0;

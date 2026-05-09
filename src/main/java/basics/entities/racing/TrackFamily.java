@@ -1,5 +1,8 @@
 package basics.entities.racing;
 
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+
+@DoNotTouch
 public enum TrackFamily {
     STRAIGHT_H  ( 90),
     STRAIGHT_V  (0),

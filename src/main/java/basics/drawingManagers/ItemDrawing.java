@@ -6,11 +6,14 @@ import fopbot.SvgBasedDrawing;
 
 import basics.entities.Item;
 import org.jetbrains.annotations.NotNull;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
 import java.awt.*;
 import java.util.Objects;
 
+@DoNotTouch
 public class ItemDrawing extends SvgBasedDrawing<Item> {
+
     public ItemDrawing(){
         super(1);
     }

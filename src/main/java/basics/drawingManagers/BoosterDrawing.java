@@ -8,18 +8,23 @@ import fopbot.PaintUtils;
 import fopbot.SvgBasedDrawing;
 
 import org.jetbrains.annotations.NotNull;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+
 import java.awt.*;
 import java.util.Objects;
 
+@DoNotTouch
 public class BoosterDrawing extends SvgBasedDrawing<Booster> {
 
     public BoosterDrawing(){
         super(BoosterFamily.values().length);
     }
+
     @Override
     protected Image getCurrentDrawingImage(Booster entity) {
         return getImage(entity.getFamily().ordinal());
     }
+
     @Override
     protected void loadImages(int targetSize, @NotNull DrawingContext<? extends Booster> context) {
         for (BoosterFamily family : BoosterFamily.values()) {
@@ -35,6 +40,7 @@ public class BoosterDrawing extends SvgBasedDrawing<Booster> {
             setImage(family.ordinal(), image);
         }
     }
+
     private String getPathForFamily(BoosterFamily family) {
         return switch (family) {
             case SPEED   -> "/lightning.svg";
