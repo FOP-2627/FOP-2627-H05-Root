@@ -1,7 +1,9 @@
 package basics.entities.racing;
 
 import basics.entities.Item;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
+@DoNotTouch
 public class Track extends Item {
     private final TrackFamily family;
 

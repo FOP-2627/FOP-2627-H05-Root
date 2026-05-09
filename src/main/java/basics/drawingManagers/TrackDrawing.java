@@ -6,11 +6,14 @@ import fopbot.DrawingContext;
 import fopbot.PaintUtils;
 import fopbot.SvgBasedDrawing;
 import org.jetbrains.annotations.NotNull;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
 import java.awt.*;
 import java.util.Objects;
 
+@DoNotTouch
 public class TrackDrawing extends SvgBasedDrawing<Track> {
+
     /**
      * Constructs a new SvgBasedDrawing instance with the specified number of images.
      */

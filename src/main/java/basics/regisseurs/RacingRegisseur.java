@@ -7,23 +7,38 @@ import basics.entities.Item;
 import basics.entities.MyRobot;
 import fopbot.*;
 import org.jetbrains.annotations.NotNull;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 import java.util.Comparator;
 import java.util.Map;
 
+/**
+ * Sets up a world where robots compete in a race. The world contains boosters for the robots.
+ */
 public class RacingRegisseur extends BaseRegisseur{
 
-    // distance till wall
+    // Constants describing the wall distance for each track ring
     private static final int MAIN_TRACK     = 0;
     private static final int FIRST_TRACK    = 1;
     private static final int SECOND_TRACK   = 2;
 
-    RacingRobot mainRobot;
-    RacingRobot firstEnemy;
-    RacingRobot secondEnemy;
+    // How many turns the booster stays active
+    private static final int FREEZE_EFFECT_TIME   = 3;
+    private static final int SHOOT_EFFECT_TIME    = 5;
 
-    RacingRobot winer;
+    // Robots participating in the race
+    private RacingRobot mainRobot;
+    private RacingRobot firstEnemy;
+    private RacingRobot secondEnemy;
 
+    // Variable that determines the winner
+    private RacingRobot winer;
+
+    /**
+     * Makes all participating robots run in circles.
+     */
+    @DoNotTouch
     @Override
     protected void run() {
 
@@ -35,6 +50,14 @@ public class RacingRegisseur extends BaseRegisseur{
         while(!isFinished());
     }
 
+    /**
+     * Checks whether the robot is under a booster effect.
+     * Checks whether the robot is standing on a booster it can pick up.
+     * Moves the robot along its path if nothing is blocking it.
+     * @param robot the participating robot
+     * @param offset the track the robot is moving along
+     */
+    @DoNotTouch
     private void doStep(RacingRobot robot, int offset){
         robot.tickStatus();
 
@@ -44,18 +67,32 @@ public class RacingRegisseur extends BaseRegisseur{
         checkBooster(robot, offset);
     }
 
+    /**
+     * Calls {@code getAllItemsOnMyField} and decides whether a booster can be applied to the given robot.
+     * @param robot the robot checking its current position
+     * @param offset the track the robot is moving along
+     */
+    @StudentImplementationRequired
     private void checkBooster(RacingRobot robot, int offset) {
         Item[] items = getAllItemsOnMyField(robot);
 
         for(int i = 0; i < items.length; i++){
+
             if(items[i] instanceof Booster){
                 applyBooster(robot, (Booster) items[i], offset);
                 World.getGlobalWorld().removeFieldEntity(items[i]);
+
                 System.out.println("Booster found !");
             }
         }
     }
 
+    /**
+     * Checks the robot's position and returns all items found on that field.
+     * @param robot a race participant
+     * @return array of items located at the robot's current position
+     */
+    @DoNotTouch
     private Item[] getAllItemsOnMyField(RacingRobot robot){
         return World.getGlobalWorld().getField(robot.getX(), robot.getY())
             .getEntities()
@@ -65,7 +102,14 @@ public class RacingRegisseur extends BaseRegisseur{
             .toArray(Item[]::new);
     }
 
-    private void applyBooster(RacingRobot robot, Booster booster, int offset) {
+    /**
+     * Applies a booster effect to the robot.
+     * @param robot the robot that found the booster
+     * @param booster the booster found on the field
+     * @param offset the track the robot is moving along
+     */
+    @StudentImplementationRequired
+    private void applyBooster(@NotNull RacingRobot robot, @NotNull Booster booster, int offset) {
         switch (booster.getFamily()) {
 
             case SPEED ->  {
@@ -78,12 +122,16 @@ public class RacingRegisseur extends BaseRegisseur{
                 secondEnemy.freeze(3);
             }
 
-            case SHOOT -> {
-                secondEnemy.freeze(5);
-            }
+            case SHOOT -> secondEnemy.freeze(5);
         }
     }
 
+    /**
+     * Moves the robot forward along its track.
+     * @param robot a race participant
+     * @param offset the track number
+     */
+    @DoNotTouch
     private void moveAlongTrack(MyRobot robot, int offset){
         if(shouldTurn(robot, offset)){
             robot.faceInGivenDirection(clockwise(robot.getDirection()));
@@ -93,6 +141,13 @@ public class RacingRegisseur extends BaseRegisseur{
         }
     }
 
+    /**
+     * Decides whether the robot should turn or move straight.
+     * @param robot the robot about to take a step
+     * @param offset the track number
+     * @return true if the robot should turn, false if it should move forward
+     */
+    @DoNotTouch
     private boolean shouldTurn(MyRobot robot, int offset){
         int x = robot.getX();
         int y = robot.getY();
@@ -107,6 +162,12 @@ public class RacingRegisseur extends BaseRegisseur{
         };
     }
 
+    /**
+     * Returns the direction after a clockwise (right) turn.
+     * @param dir the robot's current facing direction
+     * @return the direction the robot faces after turning right
+     */
+    @DoNotTouch
     private Direction clockwise(Direction dir){
         return switch (dir) {
             case UP -> Direction.RIGHT;
@@ -116,6 +177,10 @@ public class RacingRegisseur extends BaseRegisseur{
         };
     }
 
+    /**
+     * Places boosters on the track.
+     */
+    @StudentImplementationRequired
     @Override
     protected void setupWorld() {
         World.getGlobalWorld().placeFieldEntity(new Booster(0, 2, BoosterFamily.FREEZE));
@@ -131,6 +196,10 @@ public class RacingRegisseur extends BaseRegisseur{
         buildRoad();
     }
 
+    /**
+     * Builds three track rings for the three participating robots.
+     */
+    @DoNotTouch
     private void buildRoad(){
         buildTrackRing(MAIN_TRACK);
         buildTrackRing(FIRST_TRACK);
@@ -142,6 +211,7 @@ public class RacingRegisseur extends BaseRegisseur{
         World.getGlobalWorld().placeFieldEntity(new Track(SECOND_TRACK, finishLineY, TrackFamily.FINISH));
     }
 
+    @DoNotTouch
     private void buildTrackRing(int offset){
         int minX = offset;
         int maxX = DEFAULT_WORLD_WIDTH - 1 - offset;
@@ -164,6 +234,10 @@ public class RacingRegisseur extends BaseRegisseur{
         }
     }
 
+    /**
+     * Spawns the participating robots at their starting positions.
+     */
+    @DoNotTouch
     @Override
     protected void spawnRobots() {
 
@@ -174,6 +248,11 @@ public class RacingRegisseur extends BaseRegisseur{
         secondEnemy = new RacingRobot(2, initialY, Direction.UP);
     }
 
+    /**
+     * Checks whether any participant has crossed the finish line.
+     * @return true if any robot has finished the race, false otherwise
+     */
+    @StudentImplementationRequired
     @Override
     protected boolean isFinished() {
 
@@ -190,6 +269,7 @@ public class RacingRegisseur extends BaseRegisseur{
         return winer != null;
     }
 
+    @DoNotTouch
     @Override
     protected void registerSprites() {
         World.getGlobalWorld().setDrawingRegistry(
@@ -204,6 +284,7 @@ public class RacingRegisseur extends BaseRegisseur{
                 ));
     }
 
+    @DoNotTouch
     private int getDrawingPriority(@NotNull FieldEntity entity) {
         return switch (entity) {
             case Track t -> 0;
@@ -213,6 +294,10 @@ public class RacingRegisseur extends BaseRegisseur{
         };
     }
 
+    /**
+     * Called when the race ends. Prints the result to the console.
+     */
+    @StudentImplementationRequired
     @Override
     protected void onFinish() {
         System.out.println("The race is over !");
