@@ -37,8 +37,8 @@ public class BoosterDrawing extends SvgBasedDrawing<Booster> {
     }
     private String getPathForFamily(BoosterFamily family) {
         return switch (family) {
-            case SPEED   -> "/speed.svg";
-            case FREEZE  -> "/lightning.svg";
+            case SPEED   -> "/lightning.svg";
+            case FREEZE  -> "/snowflake_booster.svg";
             case SHOOT  -> "/banana.svg";
         };
     }

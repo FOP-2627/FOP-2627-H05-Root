@@ -119,8 +119,14 @@ public class RacingRegisseur extends BaseRegisseur{
     @Override
     protected void setupWorld() {
         World.getGlobalWorld().placeFieldEntity(new Booster(0, 2, BoosterFamily.FREEZE));
+        World.getGlobalWorld().placeFieldEntity(new Booster(2, DEFAULT_WORLD_HEIGHT - 2, BoosterFamily.FREEZE));
+        World.getGlobalWorld().placeFieldEntity(new Booster(DEFAULT_WORLD_WIDTH - 1, 4, BoosterFamily.FREEZE));
+
+        World.getGlobalWorld().placeFieldEntity(new Booster(5, 0, BoosterFamily.SPEED));
         World.getGlobalWorld().placeFieldEntity(new Booster(0, 6, BoosterFamily.SPEED));
+
         World.getGlobalWorld().placeFieldEntity(new Booster(5, DEFAULT_WORLD_HEIGHT-1, BoosterFamily.SHOOT));
+        World.getGlobalWorld().placeFieldEntity(new Booster(3, 0, BoosterFamily.SHOOT));
 
         buildRoad();
     }
