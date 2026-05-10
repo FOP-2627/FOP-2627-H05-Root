@@ -2,8 +2,7 @@ package basics.regisseurs;
 
 import basics.drawingManagers.ContainerDrawing;
 
-import basics.entities.GarbageCollector;
-
+import basics.entities.SortingRobot;
 import basics.entities.recycling.*;
 import fopbot.*;
 import org.jetbrains.annotations.NotNull;
@@ -12,11 +11,13 @@ import java.util.Comparator;
 import java.util.Map;
 
 public class SortingRegisseur extends BaseRegisseur{
-    public GarbageCollector robot;
+    public SortingRobot robot;
 
     @Override
     protected void run() {
-
+        while(!isFinished()){
+            System.out.println("do stuff");
+        }
     }
 
     @Override
@@ -30,12 +31,12 @@ public class SortingRegisseur extends BaseRegisseur{
 
     @Override
     protected void spawnRobots() {
-        robot = new GarbageCollector(0,0, Direction.RIGHT);
+        robot = new SortingRobot(0,0, Direction.RIGHT, 0);
     }
 
     @Override
     protected boolean isFinished() {
-        return false;
+        return robot.getCapacity() == 0;
     }
 
     @Override

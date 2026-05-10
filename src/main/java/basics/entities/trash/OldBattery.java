@@ -7,7 +7,7 @@ public class OldBattery extends Trash implements Poisonous, Recyclable {
     }
 
     public String getMaterial() {
-        return "";
+        return "Heavy Metals";
     }
 
     @Override
