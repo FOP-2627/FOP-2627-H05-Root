@@ -39,11 +39,11 @@ public class ContainerDrawing extends SvgBasedDrawing<TrashStorage> {
 
     private String getPathForFamily(StorageFamily family) {
         return switch (family) {
-            case BLUE_TRASH_CONTAINER   -> "/lightning.svg";
-            case BROWN_TRASH_CONTAINER  -> "/snowflake_booster.svg";
-            case GREEN_TRASH_CONTAINER  -> "/banana.svg";
-            case TRASH_CAN -> "/finish_line.svg";
-            case BIO_HAZARD_CONTAINER -> "/speed.svg";
+            case BLUE_TRASH_CONTAINER   -> "/containers/blue_container_optimized.svg";
+            case BROWN_TRASH_CONTAINER  -> "/containers/brown_container_optimized.svg";
+            case GREEN_TRASH_CONTAINER  -> "/containers/green_container.svg";
+            case TRASH_CAN              -> "/containers/trash_can.svg";
+            case BIO_HAZARD_CONTAINER   -> "/containers/nuclear_waste_optimized.svg";
         };
     }
 }
