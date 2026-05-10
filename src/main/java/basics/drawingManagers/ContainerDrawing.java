@@ -9,35 +9,19 @@ import org.jetbrains.annotations.NotNull;
 import java.awt.*;
 import java.util.Objects;
 
-public class ContainerDrawing extends SvgBasedDrawing<TrashStorage> {
-
+public class ContainerDrawing extends FamilyBasedDrawing<TrashStorage, StorageFamily> {
 
     public ContainerDrawing() {
-        super(StorageFamily.values().length);
+        super(StorageFamily.values());
     }
 
     @Override
-    protected Image getCurrentDrawingImage(TrashStorage entity) {
-        return getImage(entity.getFamily().ordinal());
+    protected StorageFamily getFamily(TrashStorage entity) {
+        return entity.getFamily();
     }
 
     @Override
-    protected void loadImages(int targetSize, @NotNull DrawingContext<? extends TrashStorage> context) {
-        for (StorageFamily family : StorageFamily.values()) {
-            String path = getPathForFamily(family);
-            Image image = PaintUtils.loadFieldImage(
-                Objects.requireNonNull(
-                    getClass().getResourceAsStream(path),
-                    "Resource not found: " + path
-                ),
-                0,      // Direction - UP
-                targetSize          // scale to the actual size of a field
-            );
-            setImage(family.ordinal(), image);
-        }
-    }
-
-    private String getPathForFamily(StorageFamily family) {
+    protected String getPath(StorageFamily family) {
         return switch (family) {
             case BLUE_TRASH_CONTAINER   -> "/containers/blue_container_optimized.svg";
             case BROWN_TRASH_CONTAINER  -> "/containers/brown_container_optimized.svg";

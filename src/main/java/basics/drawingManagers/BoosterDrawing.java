@@ -14,34 +14,19 @@ import java.awt.*;
 import java.util.Objects;
 
 @DoNotTouch
-public class BoosterDrawing extends SvgBasedDrawing<Booster> {
+public class BoosterDrawing extends FamilyBasedDrawing<Booster, BoosterFamily> {
 
     public BoosterDrawing(){
-        super(BoosterFamily.values().length);
+        super(BoosterFamily.values());
     }
 
     @Override
-    protected Image getCurrentDrawingImage(Booster entity) {
-        return getImage(entity.getFamily().ordinal());
+    protected BoosterFamily getFamily(Booster booster){
+        return booster.getFamily();
     }
 
     @Override
-    protected void loadImages(int targetSize, @NotNull DrawingContext<? extends Booster> context) {
-        for (BoosterFamily family : BoosterFamily.values()) {
-            String path = getPathForFamily(family);
-            Image image = PaintUtils.loadFieldImage(
-                Objects.requireNonNull(
-                    getClass().getResourceAsStream(path),
-                    "Resource not found: " + path
-                ),
-                0,      // Direction - UP
-                targetSize          // scale to the actual size of a field
-            );
-            setImage(family.ordinal(), image);
-        }
-    }
-
-    private String getPathForFamily(BoosterFamily family) {
+    protected String getPath(BoosterFamily family) {
         return switch (family) {
             case SPEED   -> "/boosters/lightning.svg";
             case FREEZE  -> "/boosters/snowflake_booster.svg";

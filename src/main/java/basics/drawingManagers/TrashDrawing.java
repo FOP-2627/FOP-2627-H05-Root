@@ -12,19 +12,17 @@ import java.util.Objects;
 public class TrashDrawing extends SvgBasedDrawing<Trash> {
 
     private enum TrashRenderType {
-        APPLE(0, "/trash/apple.svg"),
-        BANANA(1, "/trash/banana.svg"),
-        CHEMICAL_WASTE(2, "/trash/chemical_waste.svg"),
-        GLASS_BOTTLE(3, "/trash/glass_bottle.svg"),
-        NEWSPAPER(4, "/trash/newspaper.svg"),
-        OLD_BATTERY(5, "/trash/old_battery.svg"),
-        PLASTIC_BOTTLE(6, "/trash/plastic_bottle.svg");
+        APPLE("/trash/apple.svg"),
+        BANANA("/trash/banana.svg"),
+        CHEMICAL_WASTE("/trash/chemical_waste.svg"),
+        GLASS_BOTTLE("/trash/glass_bottle.svg"),
+        NEWSPAPER("/trash/newspaper.svg"),
+        OLD_BATTERY("/trash/old_battery.svg"),
+        PLASTIC_BOTTLE("/trash/plastic_bottle.svg");
 
-        final int index;
         final String path;
 
-        TrashRenderType(int index, String path) {
-            this.index = index;
+        TrashRenderType(String path) {
             this.path = path;
         }
     }
