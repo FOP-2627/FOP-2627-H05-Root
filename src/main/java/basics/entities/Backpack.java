@@ -1,6 +1,8 @@
 package basics.entities;
 
-public interface Backpack {
+import basics.entities.recycling.Storage;
+
+public interface Backpack extends Storage {
     int MAX_SPACE = 42;
 
     default boolean isFull(Item[] items){

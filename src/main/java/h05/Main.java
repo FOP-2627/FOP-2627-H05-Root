@@ -2,6 +2,7 @@ package h05;
 
 import basics.regisseurs.BaseRegisseur;
 import basics.regisseurs.RacingRegisseur;
+import basics.regisseurs.SortingRegisseur;
 import fopbot.*;
 
 /**
@@ -27,7 +28,9 @@ public class Main {
          * Below you can see an example of how to start a world.
          * Complete the assignment fully for it to display correctly.
          */
-        BaseRegisseur actualReg = new RacingRegisseur();
+
+        BaseRegisseur actualReg = new SortingRegisseur();
+        //BaseRegisseur actualReg = new RacingRegisseur();
 
         actualReg.start();
     }

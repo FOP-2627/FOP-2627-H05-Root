@@ -74,4 +74,24 @@ public class GarbageCollector extends MyRobot implements Backpack {
 
         items = tmp;
     }
+
+    @Override
+    public boolean add(Item item) {
+        return false;
+    }
+
+    @Override
+    public boolean remove(Item item) {
+        return false;
+    }
+
+    @Override
+    public Item[] getItems() {
+        return new Item[0];
+    }
+
+    @Override
+    public int getCapacity() {
+        return 0;
+    }
 }

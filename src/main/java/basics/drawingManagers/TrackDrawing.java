@@ -44,9 +44,9 @@ public class TrackDrawing extends SvgBasedDrawing<Track> {
 
     private String getPathForFamily(TrackFamily family) {
         return switch (family) {
-            case STRAIGHT_H, STRAIGHT_V   -> "/straight_road_optimized.svg";
-            case TURN_SE, TURN_WS, TURN_NW, TURN_EN  -> "/turn_road_optimized.svg";
-            case FINISH -> "/finish_line.svg";
+            case STRAIGHT_H, STRAIGHT_V   -> "/track/straight_road_optimized.svg";
+            case TURN_SE, TURN_WS, TURN_NW, TURN_EN  -> "/track/turn_road_optimized.svg";
+            case FINISH -> "/track/finish_line.svg";
         };
     }
 }
