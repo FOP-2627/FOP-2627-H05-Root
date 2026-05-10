@@ -1,9 +1,8 @@
 package basics.entities.recycling;
 
-import basics.entities.ChemicalWaste;
 import basics.entities.Item;
-import basics.entities.Trash;
-import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import basics.entities.trash.Trash;
+import basics.entities.trash.ChemicalWaste;
 
 public class TrashCan extends TrashStorage{
 
