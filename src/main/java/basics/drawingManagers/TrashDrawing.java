@@ -1,6 +1,5 @@
 package basics.drawingManagers;
 
-import basics.entities.racing.TrackFamily;
 import basics.entities.trash.*;
 import fopbot.DrawingContext;
 import fopbot.PaintUtils;
@@ -31,7 +30,7 @@ public class TrashDrawing extends SvgBasedDrawing<Trash> {
     }
 
     public TrashDrawing() {
-        super(TrackFamily.values().length);
+        super(TrashRenderType.values().length);
     }
 
     @Override
