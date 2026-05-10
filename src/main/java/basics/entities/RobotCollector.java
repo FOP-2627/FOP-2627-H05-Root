@@ -33,6 +33,11 @@ public class RobotCollector extends MyRobot implements Backpack {
         System.out.println(Arrays.toString(items));
     }
 
+    public void collectIfSave(){
+
+        collect();
+    }
+
     @Override
     public void removeItem(Item item) {
         for(int i = 0; i < items.length; i++){

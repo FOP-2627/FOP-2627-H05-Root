@@ -1,13 +1,16 @@
 package basics.regisseurs;
 
+import basics.entities.recycling.BlueContainer;
+import basics.entities.recycling.GreenContainer;
+import basics.entities.trash.*;
 import fopbot.*;
 import basics.entities.RobotCollector;
 import basics.entities.Item;
 import basics.drawingManagers.ItemDrawing;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Comparator;
-import java.util.Map;
+import java.util.*;
+import java.util.function.BiFunction;
 
 public class RecyclingRegisseur extends BaseRegisseur{
 
@@ -15,14 +18,44 @@ public class RecyclingRegisseur extends BaseRegisseur{
 
     @Override
     protected void setupWorld() {
-        Item[] items = new Item[6];
-        for(int i = 0; i < items.length; i++){
-            int x = (int)(Math.random() * World.getWidth());
-            int y = (int)(Math.random() * World.getHeight());
 
-            items[i] = new Item(x, y);
+        int width = World.getWidth();
+        int height = World.getHeight();
+        int totalTiles = width * height;
 
-            World.getGlobalWorld().placeFieldEntity(items[i]);
+        // collect all the tiles and shuffle they randomly
+        List<int[]> positions = new ArrayList<>(totalTiles);
+        for(int y = 0; y < width; y++){
+            for(int x = 0; x < height; x++){
+                positions.add(new int[]{x, y});
+            }
+        }
+
+        Collections.shuffle(positions);
+
+        List<BiFunction<Integer, Integer, Item>> factories = List.of(
+            Apple::new,
+            Banana::new,
+            GlassBottle::new,
+            Newspaper::new,
+            PlasticBottle::new,
+            Snake::new,
+            BlueContainer::new,
+            GreenContainer::new,
+            ChemicalWaste::new,
+            OldBattery::new
+        );
+
+
+        // pick only 1/3 of the positions on the field and spawn item
+        for(int i = 0; i < totalTiles / 3; i++){
+            int[] ranPos = positions.get(i);
+
+            BiFunction<Integer, Integer, Item> factory = factories.get(i % factories.size());
+
+            World.getGlobalWorld().placeFieldEntity(
+                factory.apply(ranPos[0], ranPos[1])
+            );
         }
     }
 
@@ -60,7 +93,7 @@ public class RecyclingRegisseur extends BaseRegisseur{
         for (int i = 0; i < DEFAULT_WORLD_HEIGHT; i++) {
             for (int j = 0; j < DEFAULT_WORLD_WIDTH; j++) {
                 if (robot.isOnItem()) {
-                    robot.collect();
+                    robot.collectIfSave();
                 }
 
                 if (j < DEFAULT_WORLD_WIDTH - 1) {
