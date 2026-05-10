@@ -45,7 +45,7 @@ public class BoosterDrawing extends SvgBasedDrawing<Booster> {
         return switch (family) {
             case SPEED   -> "/boosters/lightning.svg";
             case FREEZE  -> "/boosters/snowflake_booster.svg";
-            case SHOOT  -> "/boosters/banana.svg";
+            case SHOOT  -> "/trash/banana.svg";
         };
     }
 }

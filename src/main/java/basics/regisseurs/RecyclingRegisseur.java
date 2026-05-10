@@ -1,12 +1,13 @@
 package basics.regisseurs;
 
+import basics.drawingManagers.ContainerDrawing;
+import basics.drawingManagers.TrashDrawing;
 import basics.entities.recycling.BlueContainer;
-import basics.entities.recycling.GreenContainer;
+import basics.entities.recycling.TrashStorage;
 import basics.entities.trash.*;
 import fopbot.*;
 import basics.entities.RobotCollector;
 import basics.entities.Item;
-import basics.drawingManagers.ItemDrawing;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -39,9 +40,7 @@ public class RecyclingRegisseur extends BaseRegisseur{
             GlassBottle::new,
             Newspaper::new,
             PlasticBottle::new,
-            Snake::new,
             BlueContainer::new,
-            GreenContainer::new,
             ChemicalWaste::new,
             OldBattery::new
         );
@@ -64,9 +63,9 @@ public class RecyclingRegisseur extends BaseRegisseur{
             DrawingRegistry.builder(DrawingRegistry.DEFAULT)
                 .addAll(
                     Map.ofEntries(
-                        Map.entry(Wall.class, new WallDrawing()),
                         Map.entry(Robot.class, new RobotDrawing()),
-                        Map.entry(Item.class, new ItemDrawing())
+                        Map.entry(TrashStorage.class, new ContainerDrawing()),
+                        Map.entry(Trash.class, new TrashDrawing())
                     )
                 ).build(Comparator.comparingInt(this::getDrawingPriority)
         ));
@@ -76,8 +75,10 @@ public class RecyclingRegisseur extends BaseRegisseur{
     private int getDrawingPriority(@NotNull FieldEntity entity) {
         return switch (entity) {
             case Wall w -> 0;
-            case Item i -> 1;
-            case Robot r -> 2;
+            case TrashStorage ts -> 1;
+            case Trash t -> 2;
+            case Item i -> 3;
+            case Robot r -> 4;
             default -> -1;
         };
     }
