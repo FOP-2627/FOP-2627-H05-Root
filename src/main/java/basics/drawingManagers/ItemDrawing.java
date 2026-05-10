@@ -25,7 +25,7 @@ public class ItemDrawing extends SvgBasedDrawing<Item> {
 
     @Override
     protected void loadImages(int targetSize, @NotNull DrawingContext<? extends Item> context) {
-        String path = "/speed.svg";
+        String path = "/boosters/speed.svg";
         Image image = PaintUtils.loadFieldImage(
             Objects.requireNonNull(
                 getClass().getResourceAsStream(path),
