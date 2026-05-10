@@ -1,4 +1,4 @@
-package h05;
+package basics.entities;
 
 import fopbot.FieldEntity;
 

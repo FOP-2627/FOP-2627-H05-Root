@@ -1,5 +1,7 @@
 package h05;
 
+import basics.regisseurs.BaseRegisseur;
+import basics.regisseurs.RacingRegisseur;
 import fopbot.*;
 
 /**
@@ -13,51 +15,20 @@ public class Main {
      * @param args program arguments, currently ignored
      */
     public static void main(String[] args) {
-        generateWorld();
-        GarbageCollector test = new GarbageCollector(0,0, Direction.RIGHT, 1);
 
-        // TODO
-        for(int i = 0; i < World.getHeight() - 1; i++) {
-            while (test.isFrontClear()) {
-                if(test.isOnItem())
-                    test.collect();
-                test.move();
-            }
+        /*
+         * To launch a specific world, use the corresponding world-class as the dynamic type of the actualReg variable.
+         *
+         * List of all worlds:
+         * - RecyclingRegisseur: cleaning the stadium before the race
+         * - SortingRegisseur:   sorting the collected garbage for recycling
+         * - RacingRegisseur:    race with boosters
+         *
+         * Below you can see an example of how to start a world.
+         * Complete the assignment fully for it to display correctly.
+         */
+        BaseRegisseur actualReg = new RacingRegisseur();
 
-            if(test.isOnItem())
-                test.collect();
-
-            if (test.getX() > 5) {
-                test.turnLeft();
-                test.move();
-                test.turnLeft();
-            } else {
-                test.turnLeft();
-                test.turnLeft();
-                test.turnLeft();
-                test.move();
-                test.turnLeft();
-                test.turnLeft();
-                test.turnLeft();
-            }
-        }
-
-
-    }
-
-    public static void generateWorld(){
-        World.setSize(10, 10);
-        World.setVisible(true);
-
-        // platziert Müll
-        Item[] items = new Item[6];
-        for(int i = 0; i < items.length; i++){
-            int x = (int)(Math.random() * World.getWidth());
-            int y = (int)(Math.random() * World.getHeight());
-
-            items[i] = new Item(x, y);
-
-            World.getGlobalWorld().placeFieldEntity(items[i]);
-        }
+        actualReg.start();
     }
 }
