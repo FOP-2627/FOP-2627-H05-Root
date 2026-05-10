@@ -1,18 +1,17 @@
 package basics.regisseurs;
 
 import fopbot.*;
-import basics.entities.GarbageCollector;
+import basics.entities.RobotCollector;
 import basics.entities.Item;
 import basics.drawingManagers.ItemDrawing;
 import org.jetbrains.annotations.NotNull;
-import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
 import java.util.Comparator;
 import java.util.Map;
 
 public class RecyclingRegisseur extends BaseRegisseur{
 
-    public GarbageCollector robot;
+    public RobotCollector robot;
 
     @Override
     protected void setupWorld() {
@@ -52,7 +51,7 @@ public class RecyclingRegisseur extends BaseRegisseur{
 
     @Override
     protected void spawnRobots() {
-        robot = new GarbageCollector(0,0, Direction.RIGHT);
+        robot = new RobotCollector(0,0, Direction.RIGHT);
     }
 
     protected void run(){

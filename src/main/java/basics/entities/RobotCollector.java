@@ -5,17 +5,17 @@ import fopbot.World;
 
 import java.util.Arrays;
 
-public class GarbageCollector extends MyRobot implements Backpack {
+public class RobotCollector extends MyRobot implements Backpack {
 
     private Item[] items;
 
-    public GarbageCollector(int x, int y, Direction direction) {
+    public RobotCollector(int x, int y, Direction direction) {
         super(x, y, direction, 0);
 
         items = new Item[0];
     }
 
-    public GarbageCollector(int x, int y) {
+    public RobotCollector(int x, int y) {
         super(x, y, Direction.RIGHT, 0);
 
         items = new Item[0];
