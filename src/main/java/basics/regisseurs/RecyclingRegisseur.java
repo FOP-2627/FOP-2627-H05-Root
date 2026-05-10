@@ -74,9 +74,8 @@ public class RecyclingRegisseur extends BaseRegisseur{
 
     private int getDrawingPriority(@NotNull FieldEntity entity) {
         return switch (entity) {
-            case Wall w -> 0;
+            case Trash w -> 0;
             case TrashStorage ts -> 1;
-            case Trash t -> 2;
             case Item i -> 3;
             case Robot r -> 4;
             default -> -1;
@@ -122,6 +121,6 @@ public class RecyclingRegisseur extends BaseRegisseur{
 
     @Override
     protected void onFinish() {
-        System.out.println("Great! All the trash has been picked up!");
+        System.out.println("Phu, it was hard start !");
     }
 }

@@ -1,9 +1,15 @@
 package basics.entities;
 
+import basics.entities.trash.Collectible;
+import basics.entities.trash.OldBattery;
+import basics.entities.trash.Poisonous;
 import fopbot.Direction;
+import fopbot.FieldEntity;
 import fopbot.World;
+import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class RobotCollector extends MyRobot implements Backpack {
 
@@ -21,21 +27,34 @@ public class RobotCollector extends MyRobot implements Backpack {
         items = new Item[0];
     }
 
+    public void collectIfSave(){
+        List<FieldEntity> myPos = World.getGlobalWorld().getField(getX(), getY()).getEntities();
 
-    @Override
-    public void collect() {
-        if(World.getGlobalWorld().getField(this.getX(), this.getY()).getEntities().getFirst() instanceof Item){
+        for(FieldEntity entity : myPos){
+            if(!isThatSave(entity)){
+                continue;
+            }
+
             extendBackpack();
-            items[items.length-1] = (Item) World.getGlobalWorld().getField(this.getX(), this.getY()).getEntities().getFirst();
+            Item newItem = (Item) World.getGlobalWorld().getField(this.getX(), this.getY()).getEntities().getFirst();
+            items[items.length - 1] = newItem;
+            World.getGlobalWorld().removeFieldEntity(newItem);
         }
-        World.getGlobalWorld().removeFieldEntity(this.getX(), this.getY(), Item.class);
-
-        System.out.println(Arrays.toString(items));
     }
 
-    public void collectIfSave(){
+    @StudentImplementationRequired
+    private boolean isThatSave(FieldEntity entity){
+        if(entity instanceof OldBattery){
+            return true;
+        }
+        if(!(entity instanceof Collectible)){
+            return false;
+        }
+        if(entity instanceof Poisonous){
+            return false;
+        }
 
-        collect();
+        return true;
     }
 
     @Override

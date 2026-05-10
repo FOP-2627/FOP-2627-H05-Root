@@ -12,7 +12,7 @@ public interface Backpack extends Storage {
             (items[MAX_SPACE-1] != null);
     }
 
-    void collect();
+    void collectIfSave();
 
     void removeItem(Item item);
     void removeItem(int idx);

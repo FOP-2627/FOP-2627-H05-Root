@@ -9,7 +9,7 @@ public class SortingRobot extends MyRobot implements Backpack{
     }
 
     @Override
-    public void collect() {
+    public void collectIfSave() {
 
     }
 
