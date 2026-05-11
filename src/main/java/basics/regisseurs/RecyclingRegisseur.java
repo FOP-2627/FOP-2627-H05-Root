@@ -21,6 +21,76 @@ public class RecyclingRegisseur extends BaseRegisseur{
 
     public RobotCollector robot;
 
+    @DoNotTouch
+    @Override
+    protected void spawnRobots() {
+        robot = new RobotCollector(0,0, Direction.RIGHT);
+    }
+
+    /**
+     * Drives the robot across the entire world, collecting every safe item it encounters along the way.
+     */
+    @StudentImplementationRequired
+    protected void run(){
+        robot.faceInGivenDirection(Direction.RIGHT);
+
+        for (int i = 0; i < DEFAULT_WORLD_HEIGHT; i++) {
+            for (int j = 0; j < DEFAULT_WORLD_WIDTH; j++) {
+                if (robot.isOnItem()) {
+                    robot.collectIfSave();
+                }
+
+                if (j < DEFAULT_WORLD_WIDTH - 1) {
+                    robot.move();
+                }
+            }
+
+            if (i < DEFAULT_WORLD_HEIGHT - 1) {
+                robot.faceInGivenDirection(Direction.UP);
+                robot.move();
+
+                if (i % 2 == 0) {
+                    robot.faceInGivenDirection(Direction.LEFT);
+                } else {
+                    robot.faceInGivenDirection(Direction.RIGHT);
+                }
+            }
+        }
+    }
+
+    /**
+     * Returns true once every Trash entity has been removed from the world, indicating that the collection phase is complete.
+     *
+     * @return true if no Trash remains on any field; false otherwise
+     */
+    @DoNotTouch
+    @Override
+    protected boolean isFinished() {
+        return world.getAllFieldEntities().stream().noneMatch(e -> e instanceof Trash);
+    }
+
+    /**
+     * Called when the last piece of trash has been collected.
+     * Prints a completion message to the console.
+     */
+    @DoNotTouch
+    @Override
+    protected void onFinish() {
+        System.out.println("Phu, it was hard start !");
+    }
+
+
+    // <editor-fold defaultstate="collapsed" desc="========== [ SYSTEM INTERNAL: DO NOT MODIFY BEYOND THIS POINT ] ==========">
+
+    // ............................................................................
+    // .                                                                          .
+    // .    /\_/\  USER-LAND ENDS HERE                                            .
+    // .   ( o.o ) Below lies the Abyss of Implementation Details.                .
+    // .    > ^ <  No changes needed beyond this point.                           .
+    // .                                                                          .
+    // .                           ≽^•⩊•^≼                                        .
+    // ............................................................................
+
     /**
      * Populates the world with a randomized mix of trash and items.
      * Each field receives at most one entity;
@@ -86,7 +156,7 @@ public class RecyclingRegisseur extends BaseRegisseur{
                         Map.entry(Trash.class, new TrashDrawing())
                     )
                 ).build(Comparator.comparingInt(this::getDrawingPriority)
-        ));
+                ));
     }
 
 
@@ -108,62 +178,5 @@ public class RecyclingRegisseur extends BaseRegisseur{
         };
     }
 
-
-    @DoNotTouch
-    @Override
-    protected void spawnRobots() {
-        robot = new RobotCollector(0,0, Direction.RIGHT);
-    }
-
-    /**
-     * Drives the robot across the entire world, collecting every safe item it encounters along the way.
-     */
-    @StudentImplementationRequired
-    protected void run(){
-        robot.faceInGivenDirection(Direction.RIGHT);
-
-        for (int i = 0; i < DEFAULT_WORLD_HEIGHT; i++) {
-            for (int j = 0; j < DEFAULT_WORLD_WIDTH; j++) {
-                if (robot.isOnItem()) {
-                    robot.collectIfSave();
-                }
-
-                if (j < DEFAULT_WORLD_WIDTH - 1) {
-                    robot.move();
-                }
-            }
-
-            if (i < DEFAULT_WORLD_HEIGHT - 1) {
-                robot.faceInGivenDirection(Direction.UP);
-                robot.move();
-
-                if (i % 2 == 0) {
-                    robot.faceInGivenDirection(Direction.LEFT);
-                } else {
-                    robot.faceInGivenDirection(Direction.RIGHT);
-                }
-            }
-        }
-    }
-
-    /**
-     * Returns true once every Trash entity has been removed from the world, indicating that the collection phase is complete.
-     *
-     * @return true if no Trash remains on any field; false otherwise
-     */
-    @DoNotTouch
-    @Override
-    protected boolean isFinished() {
-        return world.getAllFieldEntities().stream().noneMatch(e -> e instanceof Trash);
-    }
-
-    /**
-     * Called when the last piece of trash has been collected.
-     * Prints a completion message to the console.
-     */
-    @DoNotTouch
-    @Override
-    protected void onFinish() {
-        System.out.println("Phu, it was hard start !");
-    }
+// </editor-fold>
 }

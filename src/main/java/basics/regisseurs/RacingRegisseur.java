@@ -88,22 +88,6 @@ public class RacingRegisseur extends BaseRegisseur{
     }
 
     /**
-     * Checks the robot's position and returns all items found on that field.
-     *
-     * @param robot a race participant
-     * @return array of items located at the robot's current position
-     */
-    @DoNotTouch
-    private Item[] getAllItemsOnMyField(RacingRobot robot){
-        return World.getGlobalWorld().getField(robot.getX(), robot.getY())
-            .getEntities()
-            .stream()
-            .filter(e -> e instanceof Item)
-            .map(e -> (Item) e)
-            .toArray(Item[]::new);
-    }
-
-    /**
      * Applies a booster effect to the robot.
      *
      * @param robot the robot that found the booster
@@ -202,44 +186,6 @@ public class RacingRegisseur extends BaseRegisseur{
     }
 
     /**
-     * Builds three track rings for the three participating robots.
-     */
-    @DoNotTouch
-    private void buildRoad(){
-        buildTrackRing(MAIN_TRACK);
-        buildTrackRing(FIRST_TRACK);
-        buildTrackRing(SECOND_TRACK);
-
-        int finishLineY = DEFAULT_WORLD_HEIGHT / 2;
-        World.getGlobalWorld().placeFieldEntity(new Track(MAIN_TRACK, finishLineY, TrackFamily.FINISH));
-        World.getGlobalWorld().placeFieldEntity(new Track(FIRST_TRACK, finishLineY, TrackFamily.FINISH));
-        World.getGlobalWorld().placeFieldEntity(new Track(SECOND_TRACK, finishLineY, TrackFamily.FINISH));
-    }
-
-    @DoNotTouch
-    private void buildTrackRing(int offset){
-        int minX = offset;
-        int maxX = DEFAULT_WORLD_WIDTH - 1 - offset;
-        int minY = offset;
-        int maxY = DEFAULT_WORLD_HEIGHT - 1 - offset;
-
-        World.getGlobalWorld().placeFieldEntity(new Track(minX, minY, TrackFamily.TURN_EN));
-        World.getGlobalWorld().placeFieldEntity(new Track(minX, maxY, TrackFamily.TURN_SE));
-        World.getGlobalWorld().placeFieldEntity(new Track(maxX, minY, TrackFamily.TURN_NW));
-        World.getGlobalWorld().placeFieldEntity(new Track(maxX, maxY, TrackFamily.TURN_WS));
-
-        for(int i = minX + 1; i < maxX; i++){
-            World.getGlobalWorld().placeFieldEntity(new Track(minX, i, TrackFamily.STRAIGHT_V));
-            World.getGlobalWorld().placeFieldEntity(new Track(maxX, i, TrackFamily.STRAIGHT_V));
-        }
-
-        for(int i = minY + 1; i < maxY; i++){
-            World.getGlobalWorld().placeFieldEntity(new Track(i, minY, TrackFamily.STRAIGHT_H));
-            World.getGlobalWorld().placeFieldEntity(new Track(i, maxY, TrackFamily.STRAIGHT_H));
-        }
-    }
-
-    /**
      * Spawns the participating robots at their starting positions.
      */
     @DoNotTouch
@@ -275,6 +221,51 @@ public class RacingRegisseur extends BaseRegisseur{
         return winer != null;
     }
 
+    /**
+     * Called when the race ends. Prints the result to the console.
+     */
+    @StudentImplementationRequired
+    @Override
+    protected void onFinish() {
+        System.out.println("The race is over !");
+        if(winer == null) return;
+
+        if(winer.equals(mainRobot)){
+            System.out.println("You won !!!");
+        }
+        else{
+            System.out.println("Oh no, you lost :(");
+        }
+    }
+
+    // <editor-fold defaultstate="collapsed" desc="========== [ SYSTEM INTERNAL: DO NOT MODIFY BEYOND THIS POINT ] ==========">
+
+    // ............................................................................
+    // .                                                                          .
+    // .    /\_/\  USER-LAND ENDS HERE                                            .
+    // .   ( o.o ) Below lies the Abyss of Implementation Details.                .
+    // .    > ^ <  No changes needed beyond this point.                           .
+    // .                                                                          .
+    // .                           ≽^•⩊•^≼                                        .
+    // ............................................................................
+
+
+    /**
+     * Checks the robot's position and returns all items found on that field.
+     *
+     * @param robot a race participant
+     * @return array of items located at the robot's current position
+     */
+    @DoNotTouch
+    private Item[] getAllItemsOnMyField(RacingRobot robot){
+        return World.getGlobalWorld().getField(robot.getX(), robot.getY())
+            .getEntities()
+            .stream()
+            .filter(e -> e instanceof Item)
+            .map(e -> (Item) e)
+            .toArray(Item[]::new);
+    }
+
     @DoNotTouch
     @Override
     protected void registerSprites() {
@@ -300,20 +291,44 @@ public class RacingRegisseur extends BaseRegisseur{
         };
     }
 
-    /**
-     * Called when the race ends. Prints the result to the console.
-     */
-    @StudentImplementationRequired
-    @Override
-    protected void onFinish() {
-        System.out.println("The race is over !");
-        if(winer == null) return;
+    @DoNotTouch
+    private void buildTrackRing(int offset){
+        int minX = offset;
+        int maxX = DEFAULT_WORLD_WIDTH - 1 - offset;
+        int minY = offset;
+        int maxY = DEFAULT_WORLD_HEIGHT - 1 - offset;
 
-        if(winer.equals(mainRobot)){
-            System.out.println("You won !!!");
+        World.getGlobalWorld().placeFieldEntity(new Track(minX, minY, TrackFamily.TURN_EN));
+        World.getGlobalWorld().placeFieldEntity(new Track(minX, maxY, TrackFamily.TURN_SE));
+        World.getGlobalWorld().placeFieldEntity(new Track(maxX, minY, TrackFamily.TURN_NW));
+        World.getGlobalWorld().placeFieldEntity(new Track(maxX, maxY, TrackFamily.TURN_WS));
+
+        for(int i = minX + 1; i < maxX; i++){
+            World.getGlobalWorld().placeFieldEntity(new Track(minX, i, TrackFamily.STRAIGHT_V));
+            World.getGlobalWorld().placeFieldEntity(new Track(maxX, i, TrackFamily.STRAIGHT_V));
         }
-        else{
-            System.out.println("Oh no, you lost :(");
+
+        for(int i = minY + 1; i < maxY; i++){
+            World.getGlobalWorld().placeFieldEntity(new Track(i, minY, TrackFamily.STRAIGHT_H));
+            World.getGlobalWorld().placeFieldEntity(new Track(i, maxY, TrackFamily.STRAIGHT_H));
         }
     }
+
+    /**
+     * Builds three track rings for the three participating robots.
+     */
+    @DoNotTouch
+    private void buildRoad(){
+        buildTrackRing(MAIN_TRACK);
+        buildTrackRing(FIRST_TRACK);
+        buildTrackRing(SECOND_TRACK);
+
+        int finishLineY = DEFAULT_WORLD_HEIGHT / 2;
+        World.getGlobalWorld().placeFieldEntity(new Track(MAIN_TRACK, finishLineY, TrackFamily.FINISH));
+        World.getGlobalWorld().placeFieldEntity(new Track(FIRST_TRACK, finishLineY, TrackFamily.FINISH));
+        World.getGlobalWorld().placeFieldEntity(new Track(SECOND_TRACK, finishLineY, TrackFamily.FINISH));
+    }
+
+
+    // </editor-fold>
 }
