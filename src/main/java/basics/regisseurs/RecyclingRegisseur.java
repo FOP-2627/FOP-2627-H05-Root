@@ -26,7 +26,7 @@ public class RecyclingRegisseur extends BaseRegisseur{
 
         // collect all the tiles and shuffle they randomly
         List<int[]> positions = new ArrayList<>(totalTiles);
-        for(int y = 0; y < width; y++){
+        for(int y = 1; y < width; y++){
             for(int x = 0; x < height; x++){
                 positions.add(new int[]{x, y});
             }
