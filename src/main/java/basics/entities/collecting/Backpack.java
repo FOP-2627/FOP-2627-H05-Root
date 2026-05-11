@@ -1,4 +1,4 @@
-package basics.entities;
+package basics.entities.collecting;
 
 import basics.entities.recycling.Storage;
 import basics.entities.trash.Collectible;
