@@ -17,7 +17,7 @@ public class GlassBottle extends Bottle{
     }
 
     @Override
-    public int getID() {
-        return 0;
+    public int getWeight() {
+        return 1;
     }
 }

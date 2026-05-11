@@ -2,6 +2,7 @@ package h05;
 
 import basics.regisseurs.BaseRegisseur;
 import basics.regisseurs.RacingRegisseur;
+import basics.regisseurs.RecyclingRegisseur;
 import basics.regisseurs.SortingRegisseur;
 import fopbot.*;
 
@@ -29,7 +30,7 @@ public class Main {
          * Complete the assignment fully for it to display correctly.
          */
 
-        BaseRegisseur actualReg = new SortingRegisseur();
+        BaseRegisseur actualReg = new RecyclingRegisseur();
         //BaseRegisseur actualReg = new RacingRegisseur();
 
         actualReg.start();

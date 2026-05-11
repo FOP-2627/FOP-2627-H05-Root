@@ -10,7 +10,7 @@ public class RacingRobot extends MyRobot {
     private int frozenTurns = 0;
 
     public RacingRobot(int x, int y, Direction direction) {
-        super(x, y, direction, 0);
+        super(x, y, direction);
     }
 
     public boolean isFrozen()      { return frozenTurns > 0; }

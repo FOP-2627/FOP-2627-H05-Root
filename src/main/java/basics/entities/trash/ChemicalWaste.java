@@ -20,8 +20,9 @@ public class ChemicalWaste extends Trash implements Poisonous, Flammable, Recycl
         return "Oil";
     }
 
+
     @Override
-    public int getID() {
-        return 0;
+    public int getWeight() {
+        return 100;
     }
 }

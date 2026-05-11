@@ -14,11 +14,6 @@ public class Newspaper extends Trash implements Flammable, Recyclable {
     }
 
     @Override
-    public int getID() {
-        return 0;
-    }
-
-    @Override
     public void burnDown() {
 
     }
@@ -26,5 +21,10 @@ public class Newspaper extends Trash implements Flammable, Recyclable {
     @Override
     public String getMaterial() {
         return "Paper";
+    }
+
+    @Override
+    public int getWeight() {
+        return 0;
     }
 }
