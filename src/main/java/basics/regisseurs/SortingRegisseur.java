@@ -2,7 +2,9 @@ package basics.regisseurs;
 
 import basics.drawingManagers.ContainerDrawing;
 
+import basics.entities.Item;
 import basics.entities.recycling.*;
+import basics.entities.trash.*;
 import fopbot.*;
 import org.jetbrains.annotations.NotNull;
 
@@ -12,16 +14,30 @@ import java.util.Map;
 public class SortingRegisseur extends BaseRegisseur{
     public SortingRobot robot;
 
+    private TrashStorage[] containers;
+
     @Override
     protected void run() {
-        while(!isFinished()){
-            System.out.println("do stuff");
+        for (TrashStorage container : containers) {
+            robot.goToContainer(container);
+            robot.sortInto();
         }
     }
 
     @Override
     protected void spawnRobots() {
         robot = new SortingRobot(0,0, Direction.RIGHT);
+
+        robot.loadBackpack(new Item[]{
+            new Newspaper(0, 0),
+            new Apple(0, 0),
+            new GlassBottle(0, 0),
+            new OldBattery(0, 0),
+            new PlasticBottle(0, 0),
+            new ChemicalWaste(0, 0),
+            new Banana(0, 0),
+            new Newspaper(0, 0)
+        });
     }
 
     @Override
@@ -70,11 +86,24 @@ public class SortingRegisseur extends BaseRegisseur{
 
     @Override
     protected void setupWorld() {
-        World.getGlobalWorld().placeFieldEntity(new BlueContainer(0, 3));
-        World.getGlobalWorld().placeFieldEntity(new BrownContainer(1, 3));
-        World.getGlobalWorld().placeFieldEntity(new GreenContainer(2, 3));
-        World.getGlobalWorld().placeFieldEntity(new TrashCan(3, 3, 10));
-        World.getGlobalWorld().placeFieldEntity(new BioHazardContainer(4, 3));
+        containers = new TrashStorage[5];
+        containers[0] = new BlueContainer(2, 2);
+        containers[1] = new BrownContainer(3, 2);
+        containers[2] = new GreenContainer(4, 2);
+        containers[3] = new TrashCan(5, 2, 10);
+        containers[4] = new BioHazardContainer(7, 2);
+
+        World.getGlobalWorld().placeFieldEntity(containers[0]);
+        World.getGlobalWorld().placeFieldEntity(containers[1]);
+        World.getGlobalWorld().placeFieldEntity(containers[2]);
+        World.getGlobalWorld().placeFieldEntity(containers[3]);
+        World.getGlobalWorld().placeFieldEntity(containers[4]);
+    }
+
+    @Override
+    protected void initWorld() {
+        World.setSize(10, 4);
+        World.setVisible(true);
     }
 
     // </editor-fold>

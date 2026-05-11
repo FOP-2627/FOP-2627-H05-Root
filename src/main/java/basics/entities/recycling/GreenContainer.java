@@ -1,5 +1,8 @@
 package basics.entities.recycling;
 
+import basics.entities.trash.GlassBottle;
+import basics.entities.trash.Trash;
+
 public class GreenContainer extends TrashContainer{
 
     /**
@@ -10,6 +13,11 @@ public class GreenContainer extends TrashContainer{
      */
     public GreenContainer(int x, int y) {
         super(x, y);
+    }
+
+    @Override
+    public boolean accepts(Trash trash){
+        return trash instanceof GlassBottle;
     }
 
     @Override

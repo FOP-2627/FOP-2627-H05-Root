@@ -30,7 +30,7 @@ public class Main {
          * Complete the assignment fully for it to display correctly.
          */
 
-        BaseRegisseur actualReg = new RecyclingRegisseur();
+        BaseRegisseur actualReg = new SortingRegisseur();
         //BaseRegisseur actualReg = new RacingRegisseur();
 
         actualReg.start();
