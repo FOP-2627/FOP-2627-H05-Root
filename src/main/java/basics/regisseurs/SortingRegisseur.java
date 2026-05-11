@@ -2,7 +2,7 @@ package basics.regisseurs;
 
 import basics.drawingManagers.ContainerDrawing;
 
-import basics.entities.SortingRobot;
+import basics.entities.recycling.SortingRobot;
 import basics.entities.recycling.*;
 import fopbot.*;
 import org.jetbrains.annotations.NotNull;

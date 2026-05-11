@@ -6,7 +6,7 @@ import basics.entities.recycling.BlueContainer;
 import basics.entities.recycling.TrashStorage;
 import basics.entities.trash.*;
 import fopbot.*;
-import basics.entities.RobotCollector;
+import basics.entities.collecting.RobotCollector;
 import basics.entities.Item;
 import org.jetbrains.annotations.NotNull;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;

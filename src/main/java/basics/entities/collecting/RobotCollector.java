@@ -1,5 +1,7 @@
-package basics.entities;
+package basics.entities.collecting;
 
+import basics.entities.Item;
+import basics.entities.MyRobot;
 import basics.entities.trash.*;
 import fopbot.Direction;
 import fopbot.FieldEntity;
@@ -8,7 +10,6 @@ import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.Forbidden;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
-import java.util.Arrays;
 import java.util.List;
 
 public class RobotCollector extends MyRobot implements Backpack {
