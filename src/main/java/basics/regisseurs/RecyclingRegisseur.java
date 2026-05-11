@@ -9,14 +9,27 @@ import fopbot.*;
 import basics.entities.RobotCollector;
 import basics.entities.Item;
 import org.jetbrains.annotations.NotNull;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 import java.util.*;
 import java.util.function.BiFunction;
 
+/**
+ * Sets up a world where a robot collects recyclable trash scattered across the field.
+ * The robot must identify safe items and avoid hazardous ones.
+ */
 public class RecyclingRegisseur extends BaseRegisseur{
 
     public RobotCollector robot;
 
+    /**
+     * Populates the world with a randomized mix of trash and items.
+     * Each field receives at most one entity;
+     * the robot's starting position at (0, 0) is always left empty.
+     * Items are drawn cyclically from a fixed factory list, so every type appears roughly the same number of times.
+     */
+    @DoNotTouch
     @Override
     protected void setupWorld() {
 
@@ -26,11 +39,14 @@ public class RecyclingRegisseur extends BaseRegisseur{
 
         // collect all the tiles and shuffle they randomly
         List<int[]> positions = new ArrayList<>(totalTiles);
-        for(int y = 1; y < width; y++){
+        for(int y = 0; y < width; y++){
             for(int x = 0; x < height; x++){
                 positions.add(new int[]{x, y});
             }
         }
+
+        // so the item can't spawn on starting robot position
+        positions.removeFirst();
 
         Collections.shuffle(positions);
 
@@ -58,6 +74,10 @@ public class RecyclingRegisseur extends BaseRegisseur{
         }
     }
 
+    /**
+     * Registers sprite renderers for all entity types that appear in this world.
+     */
+    @DoNotTouch
     protected void registerSprites(){
         world.setDrawingRegistry(
             DrawingRegistry.builder(DrawingRegistry.DEFAULT)
@@ -72,6 +92,14 @@ public class RecyclingRegisseur extends BaseRegisseur{
     }
 
 
+    /**
+     * Returns the drawing priority for a given field entity.
+     * Higher values are rendered on top of lower ones.
+     *
+     * @param entity the entity whose priority is requested
+     * @return the integer draw priority
+     */
+    @DoNotTouch
     private int getDrawingPriority(@NotNull FieldEntity entity) {
         return switch (entity) {
             case Trash w -> 0;
@@ -82,11 +110,17 @@ public class RecyclingRegisseur extends BaseRegisseur{
         };
     }
 
+
+    @DoNotTouch
     @Override
     protected void spawnRobots() {
         robot = new RobotCollector(0,0, Direction.RIGHT);
     }
 
+    /**
+     * Drives the robot across the entire world, collecting every safe item it encounters along the way.
+     */
+    @StudentImplementationRequired
     protected void run(){
         robot.faceInGivenDirection(Direction.RIGHT);
 
@@ -114,11 +148,22 @@ public class RecyclingRegisseur extends BaseRegisseur{
         }
     }
 
+    /**
+     * Returns true once every Trash entity has been removed from the world, indicating that the collection phase is complete.
+     *
+     * @return true if no Trash remains on any field; false otherwise
+     */
+    @DoNotTouch
     @Override
     protected boolean isFinished() {
-        return world.getAllFieldEntities().stream().noneMatch(e -> e instanceof Item);
+        return world.getAllFieldEntities().stream().noneMatch(e -> e instanceof Trash);
     }
 
+    /**
+     * Called when the last piece of trash has been collected.
+     * Prints a completion message to the console.
+     */
+    @DoNotTouch
     @Override
     protected void onFinish() {
         System.out.println("Phu, it was hard start !");

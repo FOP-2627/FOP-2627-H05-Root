@@ -31,7 +31,7 @@ public class SortingRegisseur extends BaseRegisseur{
 
     @Override
     protected void spawnRobots() {
-        robot = new SortingRobot(0,0, Direction.RIGHT, 0);
+        robot = new SortingRobot(0,0, Direction.RIGHT);
     }
 
     @Override
