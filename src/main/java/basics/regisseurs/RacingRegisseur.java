@@ -1,14 +1,12 @@
 package basics.regisseurs;
 
-import basics.drawingManagers.BoosterDrawing;
-import basics.drawingManagers.TrackDrawing;
+import basics.drawingManagers.*;
 import basics.entities.racing.*;
-import basics.entities.Item;
-import basics.entities.MyRobot;
+import basics.entities.*;
 import fopbot.*;
+
 import org.jetbrains.annotations.NotNull;
-import org.tudalgo.algoutils.student.annotation.DoNotTouch;
-import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
+import org.tudalgo.algoutils.student.annotation.*;
 
 import java.util.Comparator;
 import java.util.Map;
@@ -54,6 +52,7 @@ public class RacingRegisseur extends BaseRegisseur{
      * Checks whether the robot is under a booster effect.
      * Checks whether the robot is standing on a booster it can pick up.
      * Moves the robot along its path if nothing is blocking it.
+     *
      * @param robot the participating robot
      * @param offset the track the robot is moving along
      */
@@ -69,6 +68,7 @@ public class RacingRegisseur extends BaseRegisseur{
 
     /**
      * Calls {@code getAllItemsOnMyField} and decides whether a booster can be applied to the given robot.
+     *
      * @param robot the robot checking its current position
      * @param offset the track the robot is moving along
      */
@@ -89,6 +89,7 @@ public class RacingRegisseur extends BaseRegisseur{
 
     /**
      * Checks the robot's position and returns all items found on that field.
+     *
      * @param robot a race participant
      * @return array of items located at the robot's current position
      */
@@ -104,6 +105,7 @@ public class RacingRegisseur extends BaseRegisseur{
 
     /**
      * Applies a booster effect to the robot.
+     *
      * @param robot the robot that found the booster
      * @param booster the booster found on the field
      * @param offset the track the robot is moving along
@@ -118,16 +120,17 @@ public class RacingRegisseur extends BaseRegisseur{
             }
 
             case FREEZE -> {
-                firstEnemy.freeze(3);
-                secondEnemy.freeze(3);
+                firstEnemy.freeze(FREEZE_EFFECT_TIME);
+                secondEnemy.freeze(FREEZE_EFFECT_TIME);
             }
 
-            case SHOOT -> secondEnemy.freeze(5);
+            case SHOOT -> secondEnemy.freeze(SHOOT_EFFECT_TIME);
         }
     }
 
     /**
      * Moves the robot forward along its track.
+     *
      * @param robot a race participant
      * @param offset the track number
      */
@@ -143,6 +146,7 @@ public class RacingRegisseur extends BaseRegisseur{
 
     /**
      * Decides whether the robot should turn or move straight.
+     *
      * @param robot the robot about to take a step
      * @param offset the track number
      * @return true if the robot should turn, false if it should move forward
@@ -164,6 +168,7 @@ public class RacingRegisseur extends BaseRegisseur{
 
     /**
      * Returns the direction after a clockwise (right) turn.
+     *
      * @param dir the robot's current facing direction
      * @return the direction the robot faces after turning right
      */
@@ -250,6 +255,7 @@ public class RacingRegisseur extends BaseRegisseur{
 
     /**
      * Checks whether any participant has crossed the finish line.
+     *
      * @return true if any robot has finished the race, false otherwise
      */
     @StudentImplementationRequired

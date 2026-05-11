@@ -1,9 +1,6 @@
 package basics.drawingManagers;
 
-import fopbot.DrawingContext;
-import fopbot.FieldEntity;
-import fopbot.PaintUtils;
-import fopbot.SvgBasedDrawing;
+import fopbot.*;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;

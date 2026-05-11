@@ -3,15 +3,9 @@ package basics.drawingManagers;
 import basics.entities.racing.Booster;
 import basics.entities.racing.BoosterFamily;
 
-import fopbot.DrawingContext;
-import fopbot.PaintUtils;
-import fopbot.SvgBasedDrawing;
-
-import org.jetbrains.annotations.NotNull;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
 import java.awt.*;
-import java.util.Objects;
 
 @DoNotTouch
 public class BoosterDrawing extends FamilyBasedDrawing<Booster, BoosterFamily> {

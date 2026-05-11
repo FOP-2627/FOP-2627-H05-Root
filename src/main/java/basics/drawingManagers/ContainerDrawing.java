@@ -1,13 +1,8 @@
 package basics.drawingManagers;
 
 import basics.entities.recycling.*;
-import fopbot.DrawingContext;
-import fopbot.PaintUtils;
-import fopbot.SvgBasedDrawing;
-import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;
-import java.util.Objects;
 
 public class ContainerDrawing extends FamilyBasedDrawing<TrashStorage, StorageFamily> {
 

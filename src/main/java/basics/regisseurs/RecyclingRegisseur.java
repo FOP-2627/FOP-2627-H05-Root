@@ -1,16 +1,14 @@
 package basics.regisseurs;
 
-import basics.drawingManagers.ContainerDrawing;
-import basics.drawingManagers.TrashDrawing;
-import basics.entities.recycling.BlueContainer;
-import basics.entities.recycling.TrashStorage;
+import basics.drawingManagers.*;
+import basics.entities.recycling.*;
 import basics.entities.trash.*;
 import fopbot.*;
 import basics.entities.collecting.RobotCollector;
 import basics.entities.Item;
+
 import org.jetbrains.annotations.NotNull;
-import org.tudalgo.algoutils.student.annotation.DoNotTouch;
-import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
+import org.tudalgo.algoutils.student.annotation.*;
 
 import java.util.*;
 import java.util.function.BiFunction;

@@ -1,8 +1,7 @@
 package basics.entities;
 
 import fopbot.*;
-import org.tudalgo.algoutils.student.annotation.DoNotTouch;
-import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
+import org.tudalgo.algoutils.student.annotation.*;
 
 public abstract class MyRobot extends Robot {
 

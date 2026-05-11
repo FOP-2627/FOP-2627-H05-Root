@@ -3,12 +3,9 @@ package basics.entities.collecting;
 import basics.entities.Item;
 import basics.entities.MyRobot;
 import basics.entities.trash.*;
-import fopbot.Direction;
-import fopbot.FieldEntity;
-import fopbot.World;
-import org.tudalgo.algoutils.student.annotation.DoNotTouch;
-import org.tudalgo.algoutils.student.annotation.Forbidden;
-import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
+
+import fopbot.*;
+import org.tudalgo.algoutils.student.annotation.*;
 
 import java.util.List;
 
