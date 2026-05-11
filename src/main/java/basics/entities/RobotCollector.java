@@ -1,11 +1,10 @@
 package basics.entities;
 
-import basics.entities.trash.Collectible;
-import basics.entities.trash.OldBattery;
-import basics.entities.trash.Poisonous;
+import basics.entities.trash.*;
 import fopbot.Direction;
 import fopbot.FieldEntity;
 import fopbot.World;
+import org.tudalgo.algoutils.student.annotation.Forbidden;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 import java.util.Arrays;
@@ -35,11 +34,22 @@ public class RobotCollector extends MyRobot implements Backpack {
                 continue;
             }
 
-            extendBackpack();
             Item newItem = (Item) World.getGlobalWorld().getField(this.getX(), this.getY()).getEntities().getFirst();
-            items[items.length - 1] = newItem;
-            World.getGlobalWorld().removeFieldEntity(newItem);
+            add(newItem);
         }
+    }
+
+    @Override
+    public int getCurrentWeight() {
+        int res = 0;
+
+        for(int i = 0; i < items.length; i++){
+            if(items[i] instanceof Collectible item){
+                res += item.getWeight();
+            }
+        }
+
+        return res;
     }
 
     @StudentImplementationRequired
@@ -47,52 +57,70 @@ public class RobotCollector extends MyRobot implements Backpack {
         if(entity instanceof OldBattery){
             return true;
         }
-        if(!(entity instanceof Collectible)){
+        if(entity instanceof Flammable && hasChemicalNearby(entity.getX(), entity.getY())){
+            return false;
+        }
+        if(!(entity instanceof Collectible item)){
             return false;
         }
         if(entity instanceof Poisonous){
             return false;
         }
-
-        return true;
+        if(!canCarry(item)){
+            System.out.println("Its no more space in my backpack !");
+        }
+        return canCarry(item);
     }
 
-    @Override
-    public void removeItem(Item item) {
-        for(int i = 0; i < items.length; i++){
-            if(item == items[i]){
-                items[i] = null;
-                reorderItems(i);
-                break;
+    private boolean hasChemicalNearby(int x, int y){
+        int maxWidth = World.getWidth();
+        int maxHeight = World.getWidth();
+
+        for(int dy = -1; dy <= 1; dy++){
+            for(int dx = -1; dx <= 1; dx++){
+                if(dx == 0 && dy == 0){
+                    continue;
+                }
+
+                int targetX = x + dx;
+                int targetY = y + dy;
+
+                if(targetX >= 0 && targetX < maxWidth && targetY >= 0 && targetY < maxHeight){
+                    Item item = getItemOnGivenField(targetX, targetY);
+
+                    if(item instanceof ChemicalWaste){
+                        System.out.println("Chemical waste was found and its paper nearby !");
+                        return true;
+                    }
+                }
             }
         }
+
+        return false;
     }
+    private Item getItemOnGivenField(int x, int y){
+        List<FieldEntity> items = World.getGlobalWorld().getField(x, y).getEntities();
+        if(items.isEmpty()){
+            return null;
+        }
 
-    @Override
-    public void removeItem(int idx) {
-        items[idx] = null;
+        if(items.getFirst() instanceof Item item){
+            return item;
+        }
 
-        reorderItems(idx);
+        return null;
     }
 
     private void reorderItems(int idx){
-        while(idx < items.length - 1 && items[ idx+1 ] != null){
-            items[idx] = items[idx++];
+        while(idx < items.length - 1 && items[idx + 1] != null){
+            items[idx] = items[idx + 1];
+            idx++;
         }
     }
 
+    @Forbidden("System.arraycopy")
     private void extendBackpack(){
         Item[] tmp = new Item[items.length + 1];
-
-        for(int i = 0; i < items.length; i++){
-            tmp[i] = items[i];
-        }
-
-        items = tmp;
-    }
-
-    private void efficientExtendBackpack(){
-        Item[] tmp = new Item[items.length * 2];
 
         System.arraycopy(items, 0, tmp, 0, items.length);
 
@@ -101,21 +129,34 @@ public class RobotCollector extends MyRobot implements Backpack {
 
     @Override
     public boolean add(Item item) {
-        return false;
+
+        extendBackpack();
+        items[items.length - 1] = item;
+        World.getGlobalWorld().removeFieldEntity(item);
+
+        return true;
     }
 
     @Override
     public boolean remove(Item item) {
+        for(int i = 0; i < items.length; i++){
+            if(item == items[i]){
+                items[i] = null;
+                reorderItems(i);
+                return true;
+            }
+        }
+
         return false;
     }
 
     @Override
     public Item[] getItems() {
-        return new Item[0];
+        return items;
     }
 
     @Override
     public int getCapacity() {
-        return 0;
+        return items.length;
     }
 }

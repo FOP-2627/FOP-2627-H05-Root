@@ -24,8 +24,9 @@ public class Snake extends Item implements Poisonous, Collectible {
         robot.turnOff();
     }
 
+
     @Override
-    public int getID() {
-        return 0;
+    public int getWeight() {
+        return 10;
     }
 }

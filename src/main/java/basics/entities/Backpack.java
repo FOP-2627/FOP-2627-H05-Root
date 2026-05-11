@@ -1,19 +1,20 @@
 package basics.entities;
 
 import basics.entities.recycling.Storage;
+import basics.entities.trash.Collectible;
 
 public interface Backpack extends Storage {
-    int MAX_SPACE = 42;
+    int MAX_LIFTING_CAPACITY = 42;
 
-    default boolean isFull(Item[] items){
-        return
-            (items.length >= MAX_SPACE)
-                &&
-            (items[MAX_SPACE-1] != null);
+    default boolean canCarry(Collectible itemToPick){
+        if(itemToPick instanceof Collectible item){
+            return getCurrentWeight() + item.getWeight()  <= MAX_LIFTING_CAPACITY;
+        }
+
+        // light items are always pickable
+        return true;
     }
 
     void collectIfSave();
-
-    void removeItem(Item item);
-    void removeItem(int idx);
+    int getCurrentWeight();
 }

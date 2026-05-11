@@ -36,7 +36,7 @@ public class SortingRegisseur extends BaseRegisseur{
 
     @Override
     protected boolean isFinished() {
-        return robot.getCapacity() == 0;
+        return true;
     }
 
     @Override

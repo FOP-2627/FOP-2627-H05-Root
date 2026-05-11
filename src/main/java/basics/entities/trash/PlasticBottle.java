@@ -14,12 +14,12 @@ public class PlasticBottle extends Bottle{
     }
 
     @Override
-    public int getID() {
-        return 0;
+    public String getMaterial() {
+        return "Plastic";
     }
 
     @Override
-    public String getMaterial() {
-        return "Plastic";
+    public int getWeight() {
+        return 1;
     }
 }

@@ -16,8 +16,9 @@ public class Apple extends Trash implements Compostable{
         return "";
     }
 
+
     @Override
-    public int getID() {
-        return 0;
+    public int getWeight() {
+        return 5;
     }
 }
