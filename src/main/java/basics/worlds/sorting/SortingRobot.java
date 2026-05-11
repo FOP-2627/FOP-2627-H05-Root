@@ -1,7 +1,8 @@
-package basics.entities.recycling;
+package basics.worlds.sorting;
 
-import basics.entities.Item;
-import basics.entities.MyRobot;
+import basics.core.Item;
+import basics.core.MyRobot;
+import basics.entities.recycling.TrashStorage;
 import basics.entities.trash.Trash;
 import fopbot.Direction;
 import fopbot.World;

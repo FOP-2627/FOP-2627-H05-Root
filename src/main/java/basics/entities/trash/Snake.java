@@ -1,9 +1,7 @@
 package basics.entities.trash;
 
-import basics.entities.Item;
-import basics.entities.MyRobot;
-
-import java.awt.*;
+import basics.core.Item;
+import basics.core.MyRobot;
 
 public class Snake extends Item implements Poisonous, Collectible {
     /**

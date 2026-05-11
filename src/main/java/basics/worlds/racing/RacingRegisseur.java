@@ -1,8 +1,10 @@
-package basics.regisseurs;
+package basics.worlds.racing;
 
+import basics.core.Item;
+import basics.core.MyRobot;
 import basics.drawingManagers.*;
 import basics.entities.racing.*;
-import basics.entities.*;
+import basics.core.BaseRegisseur;
 import fopbot.*;
 
 import org.jetbrains.annotations.NotNull;
@@ -14,7 +16,7 @@ import java.util.Map;
 /**
  * Sets up a world where robots compete in a race. The world contains boosters for the robots.
  */
-public class RacingRegisseur extends BaseRegisseur{
+public class RacingRegisseur extends BaseRegisseur {
 
     // Constants describing the wall distance for each track ring
     private static final int MAIN_TRACK     = 0;

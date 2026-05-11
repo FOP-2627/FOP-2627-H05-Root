@@ -1,6 +1,6 @@
 package basics.entities.trash;
 
-import basics.entities.Item;
+import basics.core.Item;
 
 public class Trash extends Item {
 

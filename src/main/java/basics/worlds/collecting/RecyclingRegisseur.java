@@ -1,11 +1,11 @@
-package basics.regisseurs;
+package basics.worlds.collecting;
 
 import basics.drawingManagers.*;
 import basics.entities.recycling.*;
 import basics.entities.trash.*;
+import basics.core.BaseRegisseur;
 import fopbot.*;
-import basics.entities.collecting.RobotCollector;
-import basics.entities.Item;
+import basics.core.Item;
 
 import org.jetbrains.annotations.NotNull;
 import org.tudalgo.algoutils.student.annotation.*;
@@ -17,7 +17,7 @@ import java.util.function.BiFunction;
  * Sets up a world where a robot collects recyclable trash scattered across the field.
  * The robot must identify safe items and avoid hazardous ones.
  */
-public class RecyclingRegisseur extends BaseRegisseur{
+public class RecyclingRegisseur extends BaseRegisseur {
 
     public RobotCollector robot;
 

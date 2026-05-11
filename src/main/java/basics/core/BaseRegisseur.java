@@ -1,4 +1,4 @@
-package basics.regisseurs;
+package basics.core;
 
 import fopbot.KarelWorld;
 import fopbot.World;

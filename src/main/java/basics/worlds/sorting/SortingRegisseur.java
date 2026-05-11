@@ -1,17 +1,18 @@
-package basics.regisseurs;
+package basics.worlds.sorting;
 
 import basics.drawingManagers.ContainerDrawing;
 
-import basics.entities.Item;
+import basics.core.Item;
 import basics.entities.recycling.*;
 import basics.entities.trash.*;
+import basics.core.BaseRegisseur;
 import fopbot.*;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Comparator;
 import java.util.Map;
 
-public class SortingRegisseur extends BaseRegisseur{
+public class SortingRegisseur extends BaseRegisseur {
     public SortingRobot robot;
 
     private TrashStorage[] containers;
@@ -42,7 +43,7 @@ public class SortingRegisseur extends BaseRegisseur{
 
     @Override
     protected boolean isFinished() {
-        return true;
+        return robot.isBackpackEmpty();
     }
 
     @Override
