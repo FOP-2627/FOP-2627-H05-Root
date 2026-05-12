@@ -8,15 +8,23 @@ import basics.entities.trash.*;
 import basics.core.BaseRegisseur;
 import fopbot.*;
 import org.jetbrains.annotations.NotNull;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 import java.util.Comparator;
 import java.util.Map;
 
 public class SortingRegisseur extends BaseRegisseur {
+
+    // The robot performing the sorting task
     public SortingRobot robot;
 
     private TrashStorage[] containers;
 
+    /**
+     * Drives the robot to each container in sequence and attempts to deposit matching backpack items into it.
+     */
+    @StudentImplementationRequired
     @Override
     protected void run() {
         for (TrashStorage container : containers) {
@@ -25,6 +33,10 @@ public class SortingRegisseur extends BaseRegisseur {
         }
     }
 
+    /**
+     * Spawns the SortingRobot at position (0, 0) and pre-loads its backpack
+     * with a fixed set of mixed trash items that represent the output of the collection phase from World 1.
+     */
     @Override
     protected void spawnRobots() {
         robot = new SortingRobot(0,0, Direction.RIGHT);
@@ -41,11 +53,16 @@ public class SortingRegisseur extends BaseRegisseur {
         });
     }
 
+    @DoNotTouch
     @Override
     protected boolean isFinished() {
         return robot.isBackpackEmpty();
     }
 
+    /**
+     * Called when all items have been sorted.
+     * Prints a completion message to the console.
+     */
     @Override
     protected void onFinish() {
         System.out.println("Sorting process is over !");
@@ -64,6 +81,10 @@ public class SortingRegisseur extends BaseRegisseur {
     // ............................................................................
 
 
+    /**
+     * Registers sprite renderers for all entity types that appear in this world.
+     */
+    @DoNotTouch
     @Override
     protected void registerSprites() {
         world.setDrawingRegistry(
@@ -77,6 +98,14 @@ public class SortingRegisseur extends BaseRegisseur {
                 ));
     }
 
+    /**
+     * Returns the drawing priority for a given field entity.
+     * Higher values are rendered on top of lower ones.
+     *
+     * @param entity the entity whose priority is requested
+     * @return the integer draw priority
+     */
+    @DoNotTouch
     private int getDrawingPriority(@NotNull FieldEntity entity) {
         return switch (entity) {
             case TrashStorage i -> 0;
@@ -85,6 +114,9 @@ public class SortingRegisseur extends BaseRegisseur {
         };
     }
 
+    /**
+     * Places five recycling containers in a row.
+     */
     @Override
     protected void setupWorld() {
         containers = new TrashStorage[5];
@@ -101,6 +133,10 @@ public class SortingRegisseur extends BaseRegisseur {
         World.getGlobalWorld().placeFieldEntity(containers[4]);
     }
 
+    /**
+     * Initializes the world dimensions and enables the visual display.
+     * The world is 10 fields wide and 4 fields tall, giving the robot enough room to navigate to all containers from its starting position.
+     */
     @Override
     protected void initWorld() {
         World.setSize(10, 4);

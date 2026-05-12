@@ -10,6 +10,10 @@ import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.Forbidden;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
+/**
+ * A robot that carries a backpack of pre-collected trash items and sorts them
+ * into the correct recycling containers placed in the world.
+ */
 public class SortingRobot extends MyRobot {
 
     private Item[] backpack;
@@ -19,14 +23,33 @@ public class SortingRobot extends MyRobot {
         backpack = new Item[0];
     }
 
+    /**
+     * Pre-loads the robot's backpack with the given items.
+     * This simulates the result of the collection phase from World 1.
+     */
+    @DoNotTouch
     public void loadBackpack(Item[] items){
         this.backpack = items;
     }
 
+    /**
+     * Returns the current contents of the backpack.
+     * Slots that have been sorted out are null.
+     *
+     * @return the backpack array; never null
+     */
+    @DoNotTouch
     public Item[] getBackpack(){
         return backpack;
     }
 
+    /**
+     * Returns true if every slot in the backpack is null,
+     * indicating that all items have been successfully sorted.
+     *
+     * @return true if no items remain in the backpack; false otherwise
+     */
+    @DoNotTouch
     public boolean isBackpackEmpty(){
         for(Item item : backpack){
             if(item != null){
@@ -36,6 +59,12 @@ public class SortingRobot extends MyRobot {
         return true;
     }
 
+    /**
+     * Attempts to deposit every item in the backpack into the container
+     * located on the field directly in front of the robot (one step in the
+     * direction the robot is currently facing).
+     * Successfully deposited items are set to null in the backpack.
+     */
     @StudentImplementationRequired
     public void sortInto(){
         for(int i = 0; i < backpack.length; i++){
@@ -57,6 +86,11 @@ public class SortingRobot extends MyRobot {
         }
     }
 
+    /**
+     * Navigates the robot to the field directly in front of the given container, then turns to face it.
+     *
+     * @param storage the target container to navigate to
+     */
     @StudentImplementationRequired
     @Forbidden("setX() and setY()")
     public void goToContainer(TrashStorage storage){
@@ -100,8 +134,11 @@ public class SortingRobot extends MyRobot {
     // ............................................................................
 
     /**
-     * Checks the given position and returns all items found on that field.
+     * Returns the first Item found on the specified field.
      *
+     * @param x the x-coordinate of the field to inspect
+     * @param y the y-coordinate of the field to inspect
+     * @return the first Item present on that field
      */
     @DoNotTouch
     private Item getItemOnField(int x, int y){
