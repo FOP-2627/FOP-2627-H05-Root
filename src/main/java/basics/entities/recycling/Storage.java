@@ -1,7 +1,7 @@
 package basics.entities.recycling;
 
 
-import basics.entities.Item;
+import basics.core.Item;
 
 public interface Storage {
     boolean add(Item item);

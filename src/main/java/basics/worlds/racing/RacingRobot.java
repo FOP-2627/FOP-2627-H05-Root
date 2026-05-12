@@ -1,6 +1,6 @@
-package basics.entities.racing;
+package basics.worlds.racing;
 
-import basics.entities.MyRobot;
+import basics.core.MyRobot;
 import fopbot.Direction;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 

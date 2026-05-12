@@ -1,4 +1,4 @@
-package basics.entities;
+package basics.core;
 
 import fopbot.*;
 import org.tudalgo.algoutils.student.annotation.*;

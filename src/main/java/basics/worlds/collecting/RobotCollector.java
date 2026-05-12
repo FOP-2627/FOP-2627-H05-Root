@@ -1,7 +1,8 @@
-package basics.entities.collecting;
+package basics.worlds.collecting;
 
-import basics.entities.Item;
-import basics.entities.MyRobot;
+import basics.core.Item;
+import basics.core.MyRobot;
+import basics.core.Backpack;
 import basics.entities.trash.*;
 import fopbot.Direction;
 import fopbot.FieldEntity;

@@ -1,6 +1,6 @@
 package basics.entities.recycling;
 
-import basics.entities.Item;
+import basics.core.Item;
 import basics.entities.trash.Poisonous;
 import basics.entities.trash.Trash;
 
