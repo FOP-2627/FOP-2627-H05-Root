@@ -1,5 +1,5 @@
 package basics.entities.racing;
-import basics.entities.Item;
+import basics.core.Item;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
 @DoNotTouch

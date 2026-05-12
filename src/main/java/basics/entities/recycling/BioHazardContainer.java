@@ -1,6 +1,7 @@
 package basics.entities.recycling;
 
-import basics.entities.Item;
+import basics.core.Item;
+import basics.entities.trash.Poisonous;
 import basics.entities.trash.Trash;
 
 public class BioHazardContainer extends TrashStorage {
@@ -17,7 +18,7 @@ public class BioHazardContainer extends TrashStorage {
 
     @Override
     public boolean accepts(Trash trash) {
-        return false;
+        return trash instanceof Poisonous;
     }
 
     @Override
