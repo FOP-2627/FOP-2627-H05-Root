@@ -1,4 +1,4 @@
-package basics.entities.trash;
+package basics.entities.items;
 
 public class ChemicalWaste extends Trash implements Poisonous, Flammable, Recyclable {
     public ChemicalWaste(int x, int y) {

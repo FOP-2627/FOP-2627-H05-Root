@@ -1,7 +1,7 @@
 package basics.entities.recycling;
 
 import basics.core.Item;
-import basics.entities.trash.Trash;
+import basics.entities.items.Trash;
 
 public abstract class TrashContainer extends TrashStorage{
 

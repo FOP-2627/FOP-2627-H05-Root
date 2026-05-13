@@ -2,7 +2,7 @@ package basics.worlds.collecting;
 
 import basics.drawingManagers.*;
 import basics.entities.recycling.*;
-import basics.entities.trash.*;
+import basics.entities.items.*;
 import basics.core.BaseRegisseur;
 import fopbot.*;
 import basics.core.Item;
@@ -17,14 +17,14 @@ import java.util.function.BiFunction;
  * Sets up a world where a robot collects recyclable trash scattered across the field.
  * The robot must identify safe items and avoid hazardous ones.
  */
-public class RecyclingRegisseur extends BaseRegisseur {
+public class CollectingRegisseur extends BaseRegisseur {
 
-    public RobotCollector robot;
+    public CollectingRobot robot;
 
     @DoNotTouch
     @Override
     protected void spawnRobots() {
-        robot = new RobotCollector(0,0, Direction.RIGHT);
+        robot = new CollectingRobot(0,0, Direction.RIGHT);
     }
 
     /**
@@ -37,7 +37,7 @@ public class RecyclingRegisseur extends BaseRegisseur {
         for (int i = 0; i < DEFAULT_WORLD_HEIGHT; i++) {
             for (int j = 0; j < DEFAULT_WORLD_WIDTH; j++) {
                 if (robot.isOnItem()) {
-                    robot.collectIfSave();
+                    robot.collect();
                 }
 
                 if (j < DEFAULT_WORLD_WIDTH - 1) {

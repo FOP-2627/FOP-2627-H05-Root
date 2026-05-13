@@ -1,16 +1,21 @@
 package basics.worlds.racing;
 
-import basics.core.MyRobot;
+import basics.core.BaseRobot;
+import basics.core.GrippingArm;
 import fopbot.Direction;
+import fopbot.FieldEntity;
+import fopbot.RobotFamily;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
+import java.awt.*;
+
 @StudentCreationRequired
-public class RacingRobot extends MyRobot {
+public class RacingRobot extends BaseRobot  {
 
     private int frozenTurns = 0;
 
-    public RacingRobot(int x, int y, Direction direction) {
-        super(x, y, direction);
+    public RacingRobot(int x, int y, Direction direction, RobotFamily color) {
+        super(x, y, direction,  color);
     }
 
     public boolean isFrozen()      { return frozenTurns > 0; }
@@ -19,4 +24,5 @@ public class RacingRobot extends MyRobot {
     public void tickStatus() {
         if (frozenTurns > 0) frozenTurns--;
     }
+
 }

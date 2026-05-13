@@ -1,21 +1,21 @@
 package basics.worlds.collecting;
 
+import basics.core.GrippingArm;
 import basics.core.Item;
-import basics.core.MyRobot;
+import basics.core.BaseRobot;
 import basics.core.Backpack;
-import basics.entities.trash.*;
+import basics.entities.items.*;
 import fopbot.Direction;
 import fopbot.FieldEntity;
 import fopbot.World;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
-import org.tudalgo.algoutils.student.annotation.Forbidden;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 import java.util.List;
 
-public class RobotCollector extends MyRobot implements Backpack {
+public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm {
 
-    private Item[] items;
+    private Item[] backpack;
 
     /**
      * Constructs a new RobotCollector at the specified position facing the given direction.
@@ -25,10 +25,10 @@ public class RobotCollector extends MyRobot implements Backpack {
      * @param direction the initial direction the robot is facing
      */
     @DoNotTouch
-    public RobotCollector(int x, int y, Direction direction) {
+    public CollectingRobot(int x, int y, Direction direction) {
         super(x, y, direction);
 
-        items = new Item[0];
+        backpack = new Item[0];
     }
 
     /**
@@ -38,47 +38,79 @@ public class RobotCollector extends MyRobot implements Backpack {
      * @param y the initial y-coordinate of the robot
      */
     @DoNotTouch
-    public RobotCollector(int x, int y) {
+    public CollectingRobot(int x, int y) {
         super(x, y, Direction.RIGHT);
 
-        items = new Item[0];
+        backpack = new Item[0];
     }
 
     /**
      * Scans all entities on the robot's current field and collects those that pass the safety check defined in isThatSave(FieldEntity).
-     * Unsafe or non-collectible entities are silently skipped.
+     * Unsafe or non-collectible entities are silently skipped. Removes the item from the world.
      */
-    @DoNotTouch
-    public void collectIfSave(){
-        List<FieldEntity> myPos = World.getGlobalWorld().getField(getX(), getY()).getEntities();
+    @Override
+    public void collect(){
+        Item item = scanItemOnCurrentField();
 
-        for(FieldEntity entity : myPos){
-            if(!isThatSave(entity)){
-                continue;
-            }
-
-            add((Item) entity);
+        if(isItSave(item)){
+            addItem(item);
         }
     }
 
     /**
-     * Returns the total weight of all items currently stored in the backpack.
-     * Only items that implement Collectible and therefore have a defined weight are included in the calculation.
+     * Appends the given items as array to the backpack.
+     * The internal array is extended by one slot before insertion.
      *
-     * @return the sum of weights of all Collectible items in the backpack
+     * @param items the items to add as an array; must already exist as a field entity in the world
+     * @return true always, indicating the item was successfully added
      */
-    @StudentImplementationRequired
+    @DoNotTouch
     @Override
-    public int getCurrentWeight() {
-        int res = 0;
+    public boolean addItem(Item... items) {
+        int length = backpack.length;
 
-        for (Item value : items) {
-            if (value instanceof Collectible item) {
-                res += item.getWeight();
+        if(hasWeightCapacityFor(items)) {
+            extendBackpack(items.length);
+
+            for (int i = 0; i < items.length; i++) {
+                backpack[length + i] = items[i];
+                World.getGlobalWorld().removeFieldEntity(items[i]);
+                System.out.println(getCurrentWeight());
             }
+
+            return true;
+        } else return false;
+    }
+
+    /**
+     * Extends the backpack array by the number of items being added
+     * @param amountOfNewItems the number of additional slots to create
+     * @return a new extended backpack array
+     */
+    private void extendBackpack(int amountOfNewItems){
+        Item[] tmp = new Item[backpack.length + amountOfNewItems];
+
+        for(int i = 0; i < backpack.length; i++){
+            tmp[i] = backpack[i];
         }
 
-        return res;
+        backpack = tmp;
+    }
+
+    /**
+     * Removes the first occurrence of the given item from the backpack and closes the resulting gap by shifting subsequent elements left.
+     *
+     * @return true if the item was found and removed; false otherwise
+     */
+    @DoNotTouch
+    @Override
+    public boolean remove() {
+        return false;
+    }
+
+    @Override
+    public Item[] getItems() {
+        return backpack;
     }
 
     /**
@@ -96,11 +128,8 @@ public class RobotCollector extends MyRobot implements Backpack {
      * @return {@code true} if the entity can safely be added to the backpack;
      *         {@code false} otherwise
      */
-    @StudentImplementationRequired
-    private boolean isThatSave(FieldEntity entity){
-        if(entity instanceof OldBattery){
-            return true;
-        }
+    @DoNotTouch
+    private boolean isItSave(FieldEntity entity){
         if(entity instanceof Flammable && hasChemicalNearby(entity.getX(), entity.getY())){
             return false;
         }
@@ -111,11 +140,7 @@ public class RobotCollector extends MyRobot implements Backpack {
             return false;
         }
 
-        boolean doesItFits = canCarry(item);
-        if(!doesItFits){
-            System.out.println("Its no more space in my backpack !");
-        }
-        return doesItFits;
+        return true;
     }
 
     /**
@@ -182,86 +207,9 @@ public class RobotCollector extends MyRobot implements Backpack {
      */
     @DoNotTouch
     private void reorderItems(int idx){
-        while(idx < items.length - 1 && items[idx + 1] != null){
-            items[idx] = items[idx + 1];
+        while(idx < backpack.length - 1 && backpack[idx + 1] != null){
+            backpack[idx] = backpack[idx + 1];
             idx++;
         }
-    }
-
-    /**
-     * Grows the internal items array by one slot, preserving all existing elements.
-     */
-    @StudentImplementationRequired
-    @Forbidden("System.arraycopy")
-    private void extendBackpack(){
-        Item[] tmp = new Item[items.length + 1];
-
-        for(int i = 0; i < items.length; i++){
-            tmp[i] = items[i];
-        }
-
-        items = tmp;
-    }
-
-    /**
-     * Appends the given item to the backpack and removes it from the world.
-     * The internal array is extended by one slot before insertion.
-     *
-     * @param item the item to add; must already exist as a field entity in the world
-     * @return true always, indicating the item was successfully added
-     */
-    @DoNotTouch
-    @Override
-    public boolean add(Item item) {
-
-        extendBackpack();
-        items[items.length - 1] = item;
-        World.getGlobalWorld().removeFieldEntity(item);
-
-        return true;
-    }
-
-    /**
-     * Removes the first occurrence of the given item from the backpack and closes the resulting gap by shifting subsequent elements left.
-     *
-     * @param item the item to remove
-     * @return true if the item was found and removed; false otherwise
-     */
-    @DoNotTouch
-    @Override
-    public boolean remove(Item item) {
-        for(int i = 0; i < items.length; i++){
-            if(item == items[i]){
-                items[i] = null;
-                reorderItems(i);
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    /**
-     * Returns the internal array of items currently stored in the backpack.
-     * The array may contain null slots if items have been removed.
-     *
-     * @return the items array; never null
-     */
-    @DoNotTouch
-    @Override
-    public Item[] getItems() {
-        return items;
-    }
-
-    /**
-     * Returns the current capacity of the backpack, i.e. the length of the internal items array.
-     * Capacity grows dynamically as items are added.
-     *
-     * @return the current number of slots in the backpack
-     */
-    @DoNotTouch
-    @Override
-    public int getCapacity() {
-        return items.length;
     }
 }

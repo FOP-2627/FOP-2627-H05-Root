@@ -1,7 +1,7 @@
-package basics.entities.trash;
+package basics.entities.items;
 
 import basics.core.Item;
-import basics.core.MyRobot;
+import basics.core.BaseRobot;
 
 public class Snake extends Item implements Poisonous, Collectible {
     /**
@@ -18,7 +18,7 @@ public class Snake extends Item implements Poisonous, Collectible {
         System.out.println("Oh, its getting dangerous here !");
     }
 
-    public void poison(MyRobot robot) {
+    public void poison(BaseRobot robot) {
         robot.turnOff();
     }
 

@@ -1,4 +1,4 @@
-package basics.entities.trash;
+package basics.entities.items;
 
 public enum TrashFamily {
     APPLE(0, "/trash/apple.svg"),

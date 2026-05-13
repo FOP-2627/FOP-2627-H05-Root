@@ -1,9 +1,9 @@
 package basics.entities.recycling;
 
-import basics.entities.trash.Bottle;
-import basics.entities.trash.ChemicalWaste;
-import basics.entities.trash.Recyclable;
-import basics.entities.trash.Trash;
+import basics.entities.items.Bottle;
+import basics.entities.items.ChemicalWaste;
+import basics.entities.items.Recyclable;
+import basics.entities.items.Trash;
 
 public class BlueContainer extends TrashContainer{
 

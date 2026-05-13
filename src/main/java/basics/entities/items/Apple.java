@@ -1,4 +1,4 @@
-package basics.entities.trash;
+package basics.entities.items;
 
 public class Apple extends Trash implements Compostable{
     /**

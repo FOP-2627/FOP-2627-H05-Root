@@ -1,7 +1,7 @@
 package basics.entities.recycling;
 
-import basics.entities.trash.GlassBottle;
-import basics.entities.trash.Trash;
+import basics.entities.items.GlassBottle;
+import basics.entities.items.Trash;
 
 public class GreenContainer extends TrashContainer{
 

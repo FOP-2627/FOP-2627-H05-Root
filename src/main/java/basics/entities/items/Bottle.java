@@ -1,4 +1,4 @@
-package basics.entities.trash;
+package basics.entities.items;
 
 public abstract class Bottle extends Trash implements Collectible, Recyclable  {
     /**

@@ -1,15 +1,18 @@
 package basics.worlds.racing;
 
 import basics.core.Item;
-import basics.core.MyRobot;
+import basics.core.BaseRobot;
 import basics.drawingManagers.*;
+import basics.entities.items.Newspaper;
 import basics.entities.racing.*;
 import basics.core.BaseRegisseur;
 import fopbot.*;
 
+import fopbot.Robot;
 import org.jetbrains.annotations.NotNull;
 import org.tudalgo.algoutils.student.annotation.*;
 
+import java.awt.*;
 import java.util.Comparator;
 import java.util.Map;
 
@@ -41,7 +44,6 @@ public class RacingRegisseur extends BaseRegisseur {
     @DoNotTouch
     @Override
     protected void run() {
-
         do{
             doStep(mainRobot, MAIN_TRACK);
             doStep(firstEnemy, FIRST_TRACK);
@@ -65,27 +67,24 @@ public class RacingRegisseur extends BaseRegisseur {
         if (robot.isFrozen() || robot.isTurnedOff()) return;
 
         moveAlongTrack(robot, offset);
-        checkBooster(robot, offset);
+        checkItemForBooster(robot, offset);
     }
 
     /**
-     * Calls {@code getAllItemsOnMyField} and decides whether a booster can be applied to the given robot.
+     * Detects items and decides whether a booster can be applied to the given robot.
      *
      * @param robot the robot checking its current position
      * @param offset the track the robot is moving along
      */
     @StudentImplementationRequired
-    private void checkBooster(RacingRobot robot, int offset) {
-        Item[] items = getAllItemsOnMyField(robot);
+    private void checkItemForBooster(RacingRobot robot, int offset) {
+        Item item = robot.scanItemOnCurrentField();
 
-        for(int i = 0; i < items.length; i++){
+        if(item instanceof Booster) {
+            World.getGlobalWorld().removeFieldEntity(item);
+            applyBooster(robot, (Booster) item, offset);
+            System.out.println("Booster found !");
 
-            if(items[i] instanceof Booster){
-                applyBooster(robot, (Booster) items[i], offset);
-                World.getGlobalWorld().removeFieldEntity(items[i]);
-
-                System.out.println("Booster found !");
-            }
         }
     }
 
@@ -121,7 +120,7 @@ public class RacingRegisseur extends BaseRegisseur {
      * @param offset the track number
      */
     @DoNotTouch
-    private void moveAlongTrack(MyRobot robot, int offset){
+    private void moveAlongTrack(BaseRobot robot, int offset){
         if(shouldTurn(robot, offset)){
             robot.faceInGivenDirection(clockwise(robot.getDirection()));
         }
@@ -138,7 +137,7 @@ public class RacingRegisseur extends BaseRegisseur {
      * @return true if the robot should turn, false if it should move forward
      */
     @DoNotTouch
-    private boolean shouldTurn(MyRobot robot, int offset){
+    private boolean shouldTurn(BaseRobot robot, int offset){
         int x = robot.getX();
         int y = robot.getY();
         int maxX = DEFAULT_WORLD_WIDTH - 1 - offset;
@@ -196,9 +195,9 @@ public class RacingRegisseur extends BaseRegisseur {
 
         int initialY = DEFAULT_WORLD_HEIGHT / 2;
 
-        mainRobot = new RacingRobot(0, initialY, Direction.UP);
-        firstEnemy = new RacingRobot(1, initialY, Direction.UP);
-        secondEnemy = new RacingRobot(2, initialY, Direction.UP);
+        mainRobot = new RacingRobot(0, initialY, Direction.UP, RobotFamily.TRIANGLE_BLUE);
+        firstEnemy = new RacingRobot(1, initialY, Direction.UP, RobotFamily.SQUARE_ORANGE);
+        secondEnemy = new RacingRobot(2, initialY, Direction.UP, RobotFamily.SQUARE_PURPLE);
     }
 
     /**
@@ -250,23 +249,6 @@ public class RacingRegisseur extends BaseRegisseur {
     // .                                                                          .
     // .                           ≽^•⩊•^≼                                        .
     // ............................................................................
-
-
-    /**
-     * Checks the robot's position and returns all items found on that field.
-     *
-     * @param robot a race participant
-     * @return array of items located at the robot's current position
-     */
-    @DoNotTouch
-    private Item[] getAllItemsOnMyField(RacingRobot robot){
-        return World.getGlobalWorld().getField(robot.getX(), robot.getY())
-            .getEntities()
-            .stream()
-            .filter(e -> e instanceof Item)
-            .map(e -> (Item) e)
-            .toArray(Item[]::new);
-    }
 
     @DoNotTouch
     @Override

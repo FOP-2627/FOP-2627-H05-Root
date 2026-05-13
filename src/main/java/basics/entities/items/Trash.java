@@ -1,4 +1,4 @@
-package basics.entities.trash;
+package basics.entities.items;
 
 import basics.core.Item;
 

@@ -1,6 +1,6 @@
 package basics.drawingManagers;
 
-import basics.entities.trash.*;
+import basics.entities.items.*;
 import fopbot.DrawingContext;
 import fopbot.PaintUtils;
 import fopbot.SvgBasedDrawing;

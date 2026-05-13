@@ -1,24 +1,30 @@
-package basics.entities.trash;
+package basics.entities.items;
 
-public class Banana extends Trash implements Compostable{
+public class Newspaper extends Trash implements Flammable, Recyclable {
+
+
     /**
      * Constructs a new {@code FieldEntity} at the specified (x, y) coordinates.
      *
      * @param x the initial x-coordinate of this entity
      * @param y the initial y-coordinate of this entity
      */
-    public Banana(int x, int y) {
+    public Newspaper(int x, int y) {
         super(x, y);
     }
 
     @Override
-    public String getUseCase() {
-        return "";
+    public void burnDown() {
+
     }
 
+    @Override
+    public String getMaterial() {
+        return "Paper";
+    }
 
     @Override
     public int getWeight() {
-        return 3;
+        return 0;
     }
 }

@@ -4,7 +4,7 @@ import basics.drawingManagers.ContainerDrawing;
 
 import basics.core.Item;
 import basics.entities.recycling.*;
-import basics.entities.trash.*;
+import basics.entities.items.*;
 import basics.core.BaseRegisseur;
 import fopbot.*;
 import org.jetbrains.annotations.NotNull;
@@ -41,7 +41,7 @@ public class SortingRegisseur extends BaseRegisseur {
     protected void spawnRobots() {
         robot = new SortingRobot(0,0, Direction.RIGHT);
 
-        robot.loadBackpack(new Item[]{
+        robot.addItem(
             new Newspaper(0, 0),
             new Apple(0, 0),
             new GlassBottle(0, 0),
@@ -50,7 +50,7 @@ public class SortingRegisseur extends BaseRegisseur {
             new ChemicalWaste(0, 0),
             new Banana(0, 0),
             new Newspaper(0, 0)
-        });
+        );
     }
 
     @DoNotTouch

@@ -1,4 +1,4 @@
-package basics.entities.trash;
+package basics.entities.items;
 
 public class OldBattery extends Trash implements Poisonous, Recyclable {
 

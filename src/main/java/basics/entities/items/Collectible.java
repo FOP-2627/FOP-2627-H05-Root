@@ -1,4 +1,4 @@
-package basics.entities.trash;
+package basics.entities.items;
 
 public interface Collectible {
     int getWeight();

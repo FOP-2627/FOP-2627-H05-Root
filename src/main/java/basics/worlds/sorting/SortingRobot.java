@@ -1,20 +1,21 @@
 package basics.worlds.sorting;
 
+import basics.core.Backpack;
 import basics.core.Item;
-import basics.core.MyRobot;
+import basics.core.BaseRobot;
+import basics.entities.items.Collectible;
 import basics.entities.recycling.TrashStorage;
-import basics.entities.trash.Trash;
+import basics.entities.items.Trash;
 import fopbot.Direction;
 import fopbot.World;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
-import org.tudalgo.algoutils.student.annotation.Forbidden;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**
  * A robot that carries a backpack of pre-collected trash items and sorts them
  * into the correct recycling containers placed in the world.
  */
-public class SortingRobot extends MyRobot {
+public class SortingRobot extends BaseRobot implements Backpack {
 
     private Item[] backpack;
 
@@ -23,24 +24,40 @@ public class SortingRobot extends MyRobot {
         backpack = new Item[0];
     }
 
-    /**
-     * Pre-loads the robot's backpack with the given items.
-     * This simulates the result of the collection phase from World 1.
-     */
-    @DoNotTouch
-    public void loadBackpack(Item[] items){
-        this.backpack = items;
+    @Override
+    public boolean addItem(Item... items) {
+        if(hasWeightCapacityFor(items)) {
+            this.backpack = items;
+            return true;
+        } else return false;
     }
 
-    /**
-     * Returns the current contents of the backpack.
-     * Slots that have been sorted out are null.
-     *
-     * @return the backpack array; never null
-     */
-    @DoNotTouch
-    public Item[] getBackpack(){
+    @Override
+    public boolean remove() {
+        if(!isBackpackEmpty()) {
+            shrinkBackpack();
+            return true;
+        } else return false;
+    }
+
+    @Override
+    public Item[] getItems() {
         return backpack;
+    }
+
+
+    /**
+     * shrinks the Backpack by one slot. The Last item gets lost.
+     * @return a new backpack with one slot less
+     */
+    private void shrinkBackpack(){
+        Item[] tmp = new Item[backpack.length - 1];
+
+        for(int i = 0; i < tmp.length; i++){
+            tmp[i] = backpack[i];
+        }
+
+        backpack = tmp;
     }
 
     /**
@@ -66,22 +83,21 @@ public class SortingRobot extends MyRobot {
      * Successfully deposited items are set to null in the backpack.
      */
     @StudentImplementationRequired
-    public void sortInto(){
-        for(int i = 0; i < backpack.length; i++){
-            if(backpack[i] == null){
+    public void sortInto() {
+        for (int i = 0; i < backpack.length; i++) {
+            if (backpack[i] == null) {
                 continue;
             }
 
-            if(
+            if (
                 getY() < World.getHeight() - 1 &&
-                    getItemOnField(getX(), getY() + 1) instanceof TrashStorage container &&
+                    scanItemInFront() instanceof TrashStorage container &&
                     backpack[i] instanceof Trash trash &&
                     container.accepts(trash)
-
-            ){
+            ) {
                 container.add(backpack[i]);
                 System.out.println("Put " + backpack[i].getClass().getSimpleName() + " into " + container.getClass().getSimpleName());
-                backpack[i] = null;
+                remove();
             }
         }
     }
@@ -91,8 +107,6 @@ public class SortingRobot extends MyRobot {
      *
      * @param storage the target container to navigate to
      */
-    @StudentImplementationRequired
-    @Forbidden("setX() and setY()")
     public void goToContainer(TrashStorage storage){
         int targetX = storage.getX();
         int targetY = storage.getY() - 1;
@@ -132,24 +146,6 @@ public class SortingRobot extends MyRobot {
     // .                                                                          .
     // .                           ≽^•⩊•^≼                                        .
     // ............................................................................
-
-    /**
-     * Returns the first Item found on the specified field.
-     *
-     * @param x the x-coordinate of the field to inspect
-     * @param y the y-coordinate of the field to inspect
-     * @return the first Item present on that field
-     */
-    @DoNotTouch
-    private Item getItemOnField(int x, int y){
-        return World.getGlobalWorld().getField(x, y)
-            .getEntities()
-            .stream()
-            .filter(e -> e instanceof Item)
-            .map(e -> (Item) e)
-            .toList()
-            .getFirst();
-    }
 
     // </editor-fold>
 }

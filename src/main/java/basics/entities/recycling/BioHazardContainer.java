@@ -1,8 +1,8 @@
 package basics.entities.recycling;
 
 import basics.core.Item;
-import basics.entities.trash.Poisonous;
-import basics.entities.trash.Trash;
+import basics.entities.items.Poisonous;
+import basics.entities.items.Trash;
 
 public class BioHazardContainer extends TrashStorage {
 
