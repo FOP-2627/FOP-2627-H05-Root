@@ -3,16 +3,17 @@ package basics.worlds.racing;
 import basics.core.Item;
 import basics.core.BaseRobot;
 import basics.drawingManagers.*;
-import basics.entities.items.Newspaper;
-import basics.entities.racing.*;
 import basics.core.BaseRegisseur;
+import basics.worlds.racing.booster.Booster;
+import basics.worlds.racing.booster.BoosterFamily;
+import basics.worlds.racing.track.Track;
+import basics.worlds.racing.track.TrackFamily;
 import fopbot.*;
 
 import fopbot.Robot;
 import org.jetbrains.annotations.NotNull;
 import org.tudalgo.algoutils.student.annotation.*;
 
-import java.awt.*;
 import java.util.Comparator;
 import java.util.Map;
 

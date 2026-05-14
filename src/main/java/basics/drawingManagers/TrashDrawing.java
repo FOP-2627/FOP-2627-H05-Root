@@ -1,6 +1,6 @@
 package basics.drawingManagers;
 
-import basics.entities.items.*;
+import basics.worlds.collecting.items.trash.*;
 import fopbot.DrawingContext;
 import fopbot.PaintUtils;
 import fopbot.SvgBasedDrawing;
@@ -14,11 +14,9 @@ public class TrashDrawing extends SvgBasedDrawing<Trash> {
     private enum TrashRenderType {
         APPLE("/trash/apple.svg"),
         BANANA("/trash/banana.svg"),
-        CHEMICAL_WASTE("/trash/chemical_waste.svg"),
-        GLASS_BOTTLE("/trash/glass_bottle.svg"),
         NEWSPAPER("/trash/newspaper.svg"),
         OLD_BATTERY("/trash/old_battery.svg"),
-        PLASTIC_BOTTLE("/trash/plastic_bottle.svg");
+        PETROL("/trash/petrol.svg");
 
         final String path;
 
@@ -35,11 +33,9 @@ public class TrashDrawing extends SvgBasedDrawing<Trash> {
     protected Image getCurrentDrawingImage(Trash entity) {
         if (entity instanceof Apple)            return getImage(0);
         if (entity instanceof Banana)           return getImage(1);
-        if (entity instanceof ChemicalWaste)    return getImage(2);
-        if (entity instanceof GlassBottle)      return getImage(3);
-        if (entity instanceof Newspaper)        return getImage(4);
-        if (entity instanceof OldBattery)       return getImage(5);
-        if (entity instanceof PlasticBottle)    return getImage(6);
+        if (entity instanceof Newspaper)        return getImage(2);
+        if (entity instanceof OldBattery)       return getImage(3);
+        if (entity instanceof Petrol)           return getImage(4);
         throw new IllegalArgumentException("Unknown: " + entity.getClass());
     }
 

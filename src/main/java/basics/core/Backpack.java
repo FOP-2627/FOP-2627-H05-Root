@@ -1,6 +1,6 @@
 package basics.core;
 
-import basics.entities.items.Collectible;
+import basics.worlds.collecting.items.trash.Trash;
 
 public interface Backpack{
     int MAX_WEIGHT_CAPACITY = 42;
@@ -9,7 +9,7 @@ public interface Backpack{
         int totalWeight = 0;
 
         for(Item item : getItems()){
-            if(item instanceof Collectible collectible)
+            if(item instanceof Trash collectible)
                 totalWeight += collectible.getWeight();
         }
 
@@ -20,16 +20,23 @@ public interface Backpack{
         int totalWeight = 0;
 
         for(Item item : items){
-            if(item instanceof Collectible collectible)
+            if(item instanceof Trash collectible)
                 totalWeight += collectible.getWeight();
         }
 
         return getCurrentWeight() + totalWeight <= MAX_WEIGHT_CAPACITY;
     }
 
+
     boolean addItem(Item... items);
 
-    boolean remove();
+    /**
+     * removes a specific item from the array.
+     *
+     * @param item the item to remove
+     * @return an array without the provided item
+     */
+    boolean remove(Item item);
 
     Item[] getItems();
 }

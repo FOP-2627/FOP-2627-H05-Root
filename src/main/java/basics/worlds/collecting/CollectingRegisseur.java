@@ -1,9 +1,11 @@
 package basics.worlds.collecting;
 
 import basics.drawingManagers.*;
-import basics.entities.recycling.*;
-import basics.entities.items.*;
 import basics.core.BaseRegisseur;
+import basics.worlds.collecting.items.NonTrash.Snake;
+import basics.worlds.collecting.items.trash.*;
+import basics.worlds.sorting.container.GreenContainer;
+import basics.worlds.sorting.container.TrashStorage;
 import fopbot.*;
 import basics.core.Item;
 
@@ -121,12 +123,10 @@ public class CollectingRegisseur extends BaseRegisseur {
         List<BiFunction<Integer, Integer, Item>> factories = List.of(
             Apple::new,
             Banana::new,
-            GlassBottle::new,
             Newspaper::new,
-            PlasticBottle::new,
-            BlueContainer::new,
-            ChemicalWaste::new,
-            OldBattery::new
+            OldBattery::new,
+            Petrol::new,
+            Snake::new
         );
 
 
@@ -153,12 +153,12 @@ public class CollectingRegisseur extends BaseRegisseur {
                     Map.ofEntries(
                         Map.entry(Robot.class, new RobotDrawing()),
                         Map.entry(TrashStorage.class, new ContainerDrawing()),
-                        Map.entry(Trash.class, new TrashDrawing())
+                        Map.entry(Trash.class, new TrashDrawing()),
+                        Map.entry(Item.class, new OtherDrawing())
                     )
-                ).build(Comparator.comparingInt(this::getDrawingPriority)
-                ));
+                ).build(Comparator.comparingInt(this::getDrawingPriority))
+                );
     }
-
 
     /**
      * Returns the drawing priority for a given field entity.

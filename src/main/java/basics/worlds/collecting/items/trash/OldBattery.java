@@ -1,0 +1,32 @@
+package basics.worlds.collecting.items.trash;
+
+import basics.worlds.collecting.items.trash.types.Recyclable;
+import basics.worlds.collecting.items.trash.types.RecyclingType;
+import basics.worlds.collecting.items.trash.types.Toxic;
+
+public class OldBattery extends Trash implements Toxic, Recyclable {
+
+    public OldBattery(int x, int y) {
+        super(x, y);
+    }
+
+    @Override
+    public int getWarningLevel() {
+        return 1;
+    }
+
+    @Override
+    public String warning() {
+        return "Could leak acid!";
+    }
+
+    @Override
+    public int getWeight() {
+        return 2;
+    }
+
+    @Override
+    public RecyclingType getRecyclingType() {
+        return RecyclingType.BATTERY;
+    }
+}

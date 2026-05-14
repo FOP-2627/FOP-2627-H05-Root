@@ -1,8 +1,7 @@
 package basics.drawingManagers;
 
-import basics.entities.recycling.*;
-
-import java.awt.*;
+import basics.worlds.sorting.container.StorageFamily;
+import basics.worlds.sorting.container.TrashStorage;
 
 public class ContainerDrawing extends FamilyBasedDrawing<TrashStorage, StorageFamily> {
 
@@ -18,11 +17,9 @@ public class ContainerDrawing extends FamilyBasedDrawing<TrashStorage, StorageFa
     @Override
     protected String getPath(StorageFamily family) {
         return switch (family) {
-            case BLUE_TRASH_CONTAINER   -> "/containers/blue_container_optimized.svg";
             case BROWN_TRASH_CONTAINER  -> "/containers/brown_container_optimized.svg";
             case GREEN_TRASH_CONTAINER  -> "/containers/green_container.svg";
-            case TRASH_CAN              -> "/containers/trash_can.svg";
-            case BIO_HAZARD_CONTAINER   -> "/containers/nuclear_waste_optimized.svg";
+            case HAZARD_CONTAINER -> "/containers/nuclear_waste_optimized.svg";
         };
     }
 }

@@ -29,7 +29,7 @@ public class Main {
          * Complete the assignment fully for it to display correctly.
          */
 
-        BaseRegisseur actualReg = new CollectingRegisseur();
+        BaseRegisseur actualReg = new RacingRegisseur();
         //BaseRegisseur actualReg = new RacingRegisseur();
 
         actualReg.start();

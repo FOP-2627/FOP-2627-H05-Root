@@ -1,11 +1,9 @@
 package basics.drawingManagers;
 
-import basics.entities.racing.Booster;
-import basics.entities.racing.BoosterFamily;
+import basics.worlds.racing.booster.Booster;
+import basics.worlds.racing.booster.BoosterFamily;
 
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
-
-import java.awt.*;
 
 @DoNotTouch
 public class BoosterDrawing extends FamilyBasedDrawing<Booster, BoosterFamily> {

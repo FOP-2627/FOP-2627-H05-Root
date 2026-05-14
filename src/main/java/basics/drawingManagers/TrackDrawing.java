@@ -1,10 +1,8 @@
 package basics.drawingManagers;
 
-import basics.entities.racing.Track;
-import basics.entities.racing.TrackFamily;
+import basics.worlds.racing.track.Track;
+import basics.worlds.racing.track.TrackFamily;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
-
-import java.awt.*;
 
 @DoNotTouch
 public class TrackDrawing extends FamilyBasedDrawing<Track, TrackFamily> {
