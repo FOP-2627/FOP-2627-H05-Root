@@ -43,7 +43,7 @@ public class SortingRegisseur extends BaseRegisseur {
     protected void spawnRobots() {
         robot = new SortingRobot(0,0, Direction.RIGHT);
 
-        robot.addItem(
+        robot.addItems(
             new Newspaper(0, 0),
             new Apple(0, 0),
             new Banana(0, 0),

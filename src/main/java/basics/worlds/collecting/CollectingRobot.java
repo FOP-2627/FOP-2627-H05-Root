@@ -10,6 +10,7 @@ import fopbot.Direction;
 import fopbot.FieldEntity;
 import fopbot.World;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm {
 
@@ -38,13 +39,14 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
         Item item = scanItemOnCurrentField();
 
         if (isItemSaveToPick(item)) {
-            if(addItem(item))
+            if(addItems(item))
                 World.getGlobalWorld().removeFieldEntity(item);
         }
 
     }
 
-    @Override public boolean addItem (Item... items){
+    @StudentImplementationRequired
+    public boolean addItems(Item... items){
         int length = backpack.length;
 
         if(hasWeightCapacityFor(items))
@@ -63,6 +65,7 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
      *
      * @return a new extended backpack array
      */
+    @DoNotTouch
     private void extendBackpack(){
         Item[] tmp = new Item[backpack.length + 1];
 
@@ -78,12 +81,13 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
      *
      * @return true if the item was found and removed; false otherwise
      */
-    @DoNotTouch
+    @StudentImplementationRequired
     @Override
     public boolean remove(Item item) {
         return false;
     }
 
+    @StudentImplementationRequired
     @Override
     public Item[] getItems() {
         return backpack;
@@ -102,7 +106,7 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
      * @return {@code true} if the entity can safely be added to the backpack;
      *         {@code false} otherwise
      */
-    @DoNotTouch
+    @StudentImplementationRequired
     private boolean isItemSaveToPick(FieldEntity entity) {
         if(!(entity instanceof Trash)){
             return false;

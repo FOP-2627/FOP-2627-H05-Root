@@ -3,6 +3,8 @@ package basics.worlds.sorting.container;
 import basics.core.Item;
 import basics.worlds.collecting.items.trash.types.Dangerous;
 import basics.worlds.collecting.items.trash.Trash;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 public class HazardContainer extends TrashStorage {
 
@@ -16,16 +18,19 @@ public class HazardContainer extends TrashStorage {
         super(x, y);
     }
 
+    @StudentImplementationRequired
     @Override
     public boolean accepts(Trash trash) {
         return trash instanceof Dangerous;
     }
 
+    @DoNotTouch
     @Override
     public StorageFamily getFamily() {
         return StorageFamily.HAZARD_CONTAINER;
     }
 
+    @DoNotTouch
     @Override
     public boolean add(Item item) {
         return false;

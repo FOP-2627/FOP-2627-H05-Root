@@ -2,7 +2,9 @@ package basics.worlds.sorting.container;
 
 import basics.core.Item;
 import basics.worlds.collecting.items.trash.Trash;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
+@DoNotTouch
 public abstract class TrashStorage extends Item {
     /**
      * Constructs a new {@code FieldEntity} at the specified (x, y) coordinates.

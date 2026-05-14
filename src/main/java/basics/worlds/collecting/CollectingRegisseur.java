@@ -32,7 +32,7 @@ public class CollectingRegisseur extends BaseRegisseur {
     /**
      * Drives the robot across the entire world, collecting every safe item it encounters along the way.
      */
-    @StudentImplementationRequired
+    @DoNotTouch
     protected void run(){
         robot.faceInGivenDirection(Direction.RIGHT);
 

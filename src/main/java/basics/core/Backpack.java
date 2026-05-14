@@ -1,5 +1,6 @@
 package basics.core;
 
+import basics.worlds.collecting.items.trash.Collectible;
 import basics.worlds.collecting.items.trash.Trash;
 
 public interface Backpack{
@@ -9,7 +10,7 @@ public interface Backpack{
         int totalWeight = 0;
 
         for(Item item : getItems()){
-            if(item instanceof Trash collectible)
+            if(item instanceof Collectible collectible)
                 totalWeight += collectible.getWeight();
         }
 
@@ -28,7 +29,7 @@ public interface Backpack{
     }
 
 
-    boolean addItem(Item... items);
+    boolean addItems(Item... items);
 
     /**
      * removes a specific item from the array.

@@ -1,7 +1,9 @@
 package basics.worlds.collecting.items.NonTrash;
 
 import basics.core.Item;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
+@DoNotTouch
 public class Snake extends Item {
     /**
      * Constructs a new {@code FieldEntity} at the specified (x, y) coordinates.

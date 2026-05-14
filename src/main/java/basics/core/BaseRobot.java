@@ -84,7 +84,7 @@ public abstract class BaseRobot extends Robot {
      *
      * @param dir the desired direction the robot should face after the call
      */
-    @StudentImplementationRequired
+    @DoNotTouch
     public void faceInGivenDirection(Direction dir){
         while(!getDirection().equals(dir)){
             turnLeft();

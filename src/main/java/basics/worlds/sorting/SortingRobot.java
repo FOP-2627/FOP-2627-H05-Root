@@ -24,14 +24,16 @@ public class SortingRobot extends BaseRobot implements Backpack {
         backpack = new Item[0];
     }
 
+    @StudentImplementationRequired
     @Override
-    public boolean addItem(Item... items) {
+    public boolean addItems(Item... items) {
         if(hasWeightCapacityFor(items)) {
             this.backpack = items;
             return true;
         } else return false;
     }
 
+    @DoNotTouch
     @Override
     public boolean remove(Item item) {
         boolean found = false;
@@ -54,6 +56,7 @@ public class SortingRobot extends BaseRobot implements Backpack {
         } else return false;
     }
 
+    @DoNotTouch
     @Override
     public Item[] getItems() {
         return backpack;
@@ -64,6 +67,7 @@ public class SortingRobot extends BaseRobot implements Backpack {
      * shrinks the Backpack by one slot. The Last item gets lost.
      * @return a new backpack with one slot less
      */
+    @DoNotTouch
     private void shrinkBackpack(){
         Item[] tmp = new Item[backpack.length - 1];
 
@@ -94,21 +98,24 @@ public class SortingRobot extends BaseRobot implements Backpack {
      * If in front of a container, this method deposits all matching trash into the container..
      * The first Item removed is the last item added.
      */
-    @StudentImplementationRequired
+    @DoNotTouch
     public void sortInto() {
         for (int i = backpack.length - 1; i >= 0; i--) {
             Item item = backpack[i];
 
-            if (
-                    scanItemInFront() instanceof TrashStorage container &&
-                    item instanceof Trash trash &&
-                    container.accepts(trash)
-            ) {
-                container.add(item);
-                remove(item);
-                System.out.println("Put " + item.getTypeName() + " into " + container.getClass().getSimpleName());
+            if(scanItemInFront() instanceof TrashStorage container) {
+                if (isCorrectContainer(item, container)) {
+                    container.add(item);
+                    remove(item);
+                    System.out.println("Put " + item.getTypeName() + " into " + container.getClass().getSimpleName());
+                }
             }
         }
+    }
+
+    @StudentImplementationRequired
+    private boolean isCorrectContainer(Item item, TrashStorage container){
+            return item instanceof Trash trash && container.accepts(trash);
     }
 
     /**

@@ -1,8 +1,10 @@
 package basics.worlds.collecting.items.trash;
 
 import basics.core.Item;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
-public abstract class Trash extends Item {
+@DoNotTouch
+public abstract class Trash extends Item implements Collectible{
 
     /**
      * Constructs a new {@code FieldEntity} at the specified (x, y) coordinates.
@@ -13,6 +15,4 @@ public abstract class Trash extends Item {
     public Trash(int x, int y) {
         super(x, y);
     }
-
-    public abstract int getWeight();
 }
