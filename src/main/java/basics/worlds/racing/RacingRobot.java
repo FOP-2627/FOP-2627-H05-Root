@@ -10,7 +10,7 @@ import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 import java.awt.*;
 
 @StudentCreationRequired
-public class RacingRobot extends BaseRobot  {
+public class RacingRobot extends BaseRobot implements GrippingArm {
 
     private int frozenTurns = 0;
 
@@ -25,4 +25,8 @@ public class RacingRobot extends BaseRobot  {
         if (frozenTurns > 0) frozenTurns--;
     }
 
+    @Override
+    public void collect() {
+
+    }
 }

@@ -21,7 +21,7 @@ public interface Backpack{
         int totalWeight = 0;
 
         for(Item item : items){
-            if(item instanceof Trash collectible)
+            if(item instanceof Collectible collectible)
                 totalWeight += collectible.getWeight();
         }
 
