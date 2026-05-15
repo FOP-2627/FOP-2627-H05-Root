@@ -1,17 +1,17 @@
 package basics.worlds.racing;
 
-import basics.core.BaseRobot;
-import basics.drawingManagers.*;
 import basics.core.BaseRegisseur;
+import basics.core.BaseRobot;
+import basics.drawingManagers.BoosterDrawing;
+import basics.drawingManagers.TrackDrawing;
 import basics.worlds.racing.booster.Booster;
 import basics.worlds.racing.booster.BoosterFamily;
 import basics.worlds.racing.track.Track;
 import basics.worlds.racing.track.TrackFamily;
 import fopbot.*;
-
-import fopbot.Robot;
 import org.jetbrains.annotations.NotNull;
-import org.tudalgo.algoutils.student.annotation.*;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 import java.util.Comparator;
 import java.util.Map;
@@ -22,13 +22,13 @@ import java.util.Map;
 public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
 
     // Constants describing the wall distance for each track ring
-    private static final int MAIN_TRACK     = 0;
-    private static final int FIRST_TRACK    = 1;
-    private static final int SECOND_TRACK   = 2;
+    private static final int MAIN_TRACK = 0;
+    private static final int FIRST_TRACK = 1;
+    private static final int SECOND_TRACK = 2;
 
     // How many turns the booster stays active
-    private static final int FREEZE_EFFECT_TIME   = 3;
-    private static final int SHOOT_EFFECT_TIME    = 5;
+    private static final int FREEZE_EFFECT_TIME = 3;
+    private static final int SHOOT_EFFECT_TIME = 5;
 
     // Robots participating in the race
     private RacingRobot mainRobot;
@@ -44,12 +44,12 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     @DoNotTouch
     @Override
     protected void run() {
-        do{
+        do {
             doStep(mainRobot, MAIN_TRACK);
             doStep(firstEnemy, FIRST_TRACK);
             doStep(secondEnemy, SECOND_TRACK);
         }
-        while(!isFinished());
+        while (!isFinished());
     }
 
     /**
@@ -57,41 +57,31 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
      * Checks whether the robot is standing on a booster it can pick up.
      * Moves the robot along its path if nothing is blocking it.
      *
-     * @param robot the participating robot
+     * @param robot  the participating robot
      * @param offset the track the robot is moving along
      */
     @DoNotTouch
-    private void doStep(RacingRobot robot, int offset){
+    private void doStep(RacingRobot robot, int offset) {
         robot.tickStatus();
 
         if (robot.isFrozen() || robot.isTurnedOff()) return;
 
         moveAlongTrack(robot, offset);
-        checkItemForBooster(robot);
-    }
-
-    /**
-     * Detects items and decides whether a booster can be applied to the given robot.
-     *
-     * @param robot the robot checking its current position
-     */
-    @StudentImplementationRequired
-    private void checkItemForBooster(RacingRobot robot) {
         robot.collect();
     }
 
     /**
      * Applies a booster effect to the robot.
      *
-     * @param robot the robot that found the booster
+     * @param robot   the robot that found the booster
      * @param booster the booster found on the field
-     * @param offset the track the robot is moving along
+     * @param offset  the track the robot is moving along
      */
     @StudentImplementationRequired
     private void applyBooster(@NotNull RacingRobot robot, @NotNull Booster booster, int offset) {
         switch (booster.getFamily()) {
 
-            case SPEED ->  {
+            case SPEED -> {
                 doStep(robot, offset);
                 doStep(robot, offset);
             }
@@ -108,15 +98,14 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     /**
      * Moves the robot forward along its track.
      *
-     * @param robot a race participant
+     * @param robot  a race participant
      * @param offset the track number
      */
     @DoNotTouch
-    private void moveAlongTrack(BaseRobot robot, int offset){
-        if(shouldTurn(robot, offset)){
+    private void moveAlongTrack(BaseRobot robot, int offset) {
+        if (shouldTurn(robot, offset)) {
             robot.faceInGivenDirection(clockwise(robot.getDirection()));
-        }
-        else{
+        } else {
             robot.move();
         }
     }
@@ -124,18 +113,18 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     /**
      * Decides whether the robot should turn or move straight.
      *
-     * @param robot the robot about to take a step
+     * @param robot  the robot about to take a step
      * @param offset the track number
      * @return true if the robot should turn, false if it should move forward
      */
     @DoNotTouch
-    private boolean shouldTurn(BaseRobot robot, int offset){
+    private boolean shouldTurn(BaseRobot robot, int offset) {
         int x = robot.getX();
         int y = robot.getY();
         int maxX = DEFAULT_WORLD_WIDTH - 1 - offset;
         int maxY = DEFAULT_WORLD_HEIGHT - 1 - offset;
 
-        return switch (robot.getDirection()){
+        return switch (robot.getDirection()) {
             case UP -> y == maxY;
             case RIGHT -> x == maxX;
             case DOWN -> y == offset;
@@ -150,7 +139,7 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
      * @return the direction the robot faces after turning right
      */
     @DoNotTouch
-    private Direction clockwise(Direction dir){
+    private Direction clockwise(Direction dir) {
         return switch (dir) {
             case UP -> Direction.RIGHT;
             case RIGHT -> Direction.DOWN;
@@ -172,7 +161,7 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
         World.getGlobalWorld().placeFieldEntity(new Booster(5, 0, BoosterFamily.SPEED));
         World.getGlobalWorld().placeFieldEntity(new Booster(0, 6, BoosterFamily.SPEED));
 
-        World.getGlobalWorld().placeFieldEntity(new Booster(5, DEFAULT_WORLD_HEIGHT-1, BoosterFamily.SHOOT));
+        World.getGlobalWorld().placeFieldEntity(new Booster(5, DEFAULT_WORLD_HEIGHT - 1, BoosterFamily.SHOOT));
         World.getGlobalWorld().placeFieldEntity(new Booster(3, 0, BoosterFamily.SHOOT));
 
         buildRoad();
@@ -205,13 +194,11 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     @Override
     protected boolean isFinished() {
 
-        if(mainRobot.getX() == MAIN_TRACK && mainRobot.getY() == DEFAULT_WORLD_HEIGHT / 2){
+        if (mainRobot.getX() == MAIN_TRACK && mainRobot.getY() == DEFAULT_WORLD_HEIGHT / 2) {
             winer = mainRobot;
-        }
-        else if(firstEnemy.getX() == FIRST_TRACK && firstEnemy.getY() == DEFAULT_WORLD_HEIGHT / 2){
+        } else if (firstEnemy.getX() == FIRST_TRACK && firstEnemy.getY() == DEFAULT_WORLD_HEIGHT / 2) {
             winer = firstEnemy;
-        }
-        else if(secondEnemy.getX() == SECOND_TRACK && secondEnemy.getY() == DEFAULT_WORLD_HEIGHT / 2){
+        } else if (secondEnemy.getX() == SECOND_TRACK && secondEnemy.getY() == DEFAULT_WORLD_HEIGHT / 2) {
             winer = secondEnemy;
         }
 
@@ -225,12 +212,11 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     @Override
     protected void onFinish() {
         System.out.println("The race is over !");
-        if(winer == null) return;
+        if (winer == null) return;
 
-        if(winer.equals(mainRobot)){
+        if (winer.equals(mainRobot)) {
             System.out.println("You won !!!");
-        }
-        else{
+        } else {
             System.out.println("Oh no, you lost :(");
         }
     }
@@ -272,7 +258,7 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     }
 
     @DoNotTouch
-    private void buildTrackRing(int offset){
+    private void buildTrackRing(int offset) {
         int minX = offset;
         int maxX = DEFAULT_WORLD_WIDTH - 1 - offset;
         int minY = offset;
@@ -283,12 +269,12 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
         World.getGlobalWorld().placeFieldEntity(new Track(maxX, minY, TrackFamily.TURN_NW));
         World.getGlobalWorld().placeFieldEntity(new Track(maxX, maxY, TrackFamily.TURN_WS));
 
-        for(int i = minX + 1; i < maxX; i++){
+        for (int i = minX + 1; i < maxX; i++) {
             World.getGlobalWorld().placeFieldEntity(new Track(minX, i, TrackFamily.STRAIGHT_V));
             World.getGlobalWorld().placeFieldEntity(new Track(maxX, i, TrackFamily.STRAIGHT_V));
         }
 
-        for(int i = minY + 1; i < maxY; i++){
+        for (int i = minY + 1; i < maxY; i++) {
             World.getGlobalWorld().placeFieldEntity(new Track(i, minY, TrackFamily.STRAIGHT_H));
             World.getGlobalWorld().placeFieldEntity(new Track(i, maxY, TrackFamily.STRAIGHT_H));
         }
@@ -298,7 +284,7 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
      * Builds three track rings for the three participating robots.
      */
     @DoNotTouch
-    private void buildRoad(){
+    private void buildRoad() {
         buildTrackRing(MAIN_TRACK);
         buildTrackRing(FIRST_TRACK);
         buildTrackRing(SECOND_TRACK);
@@ -312,14 +298,15 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     @DoNotTouch
     @Override
     public void onBoosterCollected(RacingRobot robot, Booster booster) {
+        World.getGlobalWorld().removeFieldEntity(booster);
         applyBooster(robot, booster, getOffsetForRobot(robot));
     }
 
     @DoNotTouch
     private int getOffsetForRobot(RacingRobot robot) {
-        if (robot == mainRobot)    return MAIN_TRACK;
-        if (robot == firstEnemy)   return FIRST_TRACK;
-        if (robot == secondEnemy)  return SECOND_TRACK;
+        if (robot == mainRobot) return MAIN_TRACK;
+        if (robot == firstEnemy) return FIRST_TRACK;
+        if (robot == secondEnemy) return SECOND_TRACK;
         throw new IllegalArgumentException("Unknown robot");
     }
 

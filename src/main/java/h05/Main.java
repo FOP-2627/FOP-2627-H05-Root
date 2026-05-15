@@ -2,7 +2,6 @@ package h05;
 
 import basics.core.BaseRegisseur;
 import basics.worlds.racing.RacingRegisseur;
-import basics.worlds.sorting.SortingRegisseur;
 
 /**
  * Main entry point in executing the program.
