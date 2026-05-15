@@ -1,5 +1,6 @@
 package basics.worlds.racing;
 
+import basics.core.BoosterListener;
 import basics.core.Item;
 import basics.core.BaseRobot;
 import basics.drawingManagers.*;
@@ -20,7 +21,7 @@ import java.util.Map;
 /**
  * Sets up a world where robots compete in a race. The world contains boosters for the robots.
  */
-public class RacingRegisseur extends BaseRegisseur {
+public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
 
     // Constants describing the wall distance for each track ring
     private static final int MAIN_TRACK     = 0;
@@ -68,25 +69,17 @@ public class RacingRegisseur extends BaseRegisseur {
         if (robot.isFrozen() || robot.isTurnedOff()) return;
 
         moveAlongTrack(robot, offset);
-        checkItemForBooster(robot, offset);
+        checkItemForBooster(robot);
     }
 
     /**
      * Detects items and decides whether a booster can be applied to the given robot.
      *
      * @param robot the robot checking its current position
-     * @param offset the track the robot is moving along
      */
     @StudentImplementationRequired
-    private void checkItemForBooster(RacingRobot robot, int offset) {
-        Item item = robot.scanItemOnCurrentField();
-
-        if(item instanceof Booster) {
-            World.getGlobalWorld().removeFieldEntity(item);
-            applyBooster(robot, (Booster) item, offset);
-            System.out.println("Booster found !");
-
-        }
+    private void checkItemForBooster(RacingRobot robot) {
+        robot.collect();
     }
 
     /**
@@ -199,6 +192,10 @@ public class RacingRegisseur extends BaseRegisseur {
         mainRobot = new RacingRobot(0, initialY, Direction.UP, RobotFamily.TRIANGLE_BLUE);
         firstEnemy = new RacingRobot(1, initialY, Direction.UP, RobotFamily.SQUARE_ORANGE);
         secondEnemy = new RacingRobot(2, initialY, Direction.UP, RobotFamily.SQUARE_PURPLE);
+
+        mainRobot.setBoosterListener(this);
+        firstEnemy.setBoosterListener(this);
+        secondEnemy.setBoosterListener(this);
     }
 
     /**
@@ -312,6 +309,20 @@ public class RacingRegisseur extends BaseRegisseur {
         World.getGlobalWorld().placeFieldEntity(new Track(MAIN_TRACK, finishLineY, TrackFamily.FINISH));
         World.getGlobalWorld().placeFieldEntity(new Track(FIRST_TRACK, finishLineY, TrackFamily.FINISH));
         World.getGlobalWorld().placeFieldEntity(new Track(SECOND_TRACK, finishLineY, TrackFamily.FINISH));
+    }
+
+    @DoNotTouch
+    @Override
+    public void onBoosterCollected(RacingRobot robot, Booster booster) {
+        applyBooster(robot, booster, getOffsetForRobot(robot));
+    }
+
+    @DoNotTouch
+    private int getOffsetForRobot(RacingRobot robot) {
+        if (robot == mainRobot)    return MAIN_TRACK;
+        if (robot == firstEnemy)   return FIRST_TRACK;
+        if (robot == secondEnemy)  return SECOND_TRACK;
+        throw new IllegalArgumentException("Unknown robot");
     }
 
 

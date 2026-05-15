@@ -1,7 +1,6 @@
 package h05;
 
 import basics.core.BaseRegisseur;
-import basics.worlds.collecting.CollectingRegisseur;
 import basics.worlds.racing.RacingRegisseur;
 import basics.worlds.sorting.SortingRegisseur;
 
@@ -29,8 +28,8 @@ public class Main {
          * Complete the assignment fully for it to display correctly.
          */
 
-        BaseRegisseur actualReg = new CollectingRegisseur();
-        //BaseRegisseur actualReg = new RacingRegisseur();
+        //BaseRegisseur actualReg = new SortingRegisseur();
+        BaseRegisseur actualReg = new RacingRegisseur();
 
         actualReg.start();
     }
