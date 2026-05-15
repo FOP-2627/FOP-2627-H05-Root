@@ -1,7 +1,6 @@
 package basics.worlds.racing;
 
 import basics.core.BaseRobot;
-import basics.core.BoosterListener;
 import basics.core.GrippingArm;
 import basics.core.Item;
 import basics.worlds.racing.booster.Booster;

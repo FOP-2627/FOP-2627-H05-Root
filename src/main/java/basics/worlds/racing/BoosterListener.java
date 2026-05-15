@@ -1,6 +1,5 @@
-package basics.core;
+package basics.worlds.racing;
 
-import basics.worlds.racing.RacingRobot;
 import basics.worlds.racing.booster.Booster;
 
 public interface BoosterListener {

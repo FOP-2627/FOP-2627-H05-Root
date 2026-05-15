@@ -1,7 +1,5 @@
 package basics.worlds.racing;
 
-import basics.core.BoosterListener;
-import basics.core.Item;
 import basics.core.BaseRobot;
 import basics.drawingManagers.*;
 import basics.core.BaseRegisseur;
