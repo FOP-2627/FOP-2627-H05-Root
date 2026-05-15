@@ -1,12 +1,17 @@
 package basics.worlds.racing;
 
+import basics.core.BoosterListener;
 import basics.core.Item;
-import basics.core.MyRobot;
+import basics.core.BaseRobot;
 import basics.drawingManagers.*;
-import basics.entities.racing.*;
 import basics.core.BaseRegisseur;
+import basics.worlds.racing.booster.Booster;
+import basics.worlds.racing.booster.BoosterFamily;
+import basics.worlds.racing.track.Track;
+import basics.worlds.racing.track.TrackFamily;
 import fopbot.*;
 
+import fopbot.Robot;
 import org.jetbrains.annotations.NotNull;
 import org.tudalgo.algoutils.student.annotation.*;
 
@@ -16,7 +21,7 @@ import java.util.Map;
 /**
  * Sets up a world where robots compete in a race. The world contains boosters for the robots.
  */
-public class RacingRegisseur extends BaseRegisseur {
+public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
 
     // Constants describing the wall distance for each track ring
     private static final int MAIN_TRACK     = 0;
@@ -41,7 +46,6 @@ public class RacingRegisseur extends BaseRegisseur {
     @DoNotTouch
     @Override
     protected void run() {
-
         do{
             doStep(mainRobot, MAIN_TRACK);
             doStep(firstEnemy, FIRST_TRACK);
@@ -65,28 +69,17 @@ public class RacingRegisseur extends BaseRegisseur {
         if (robot.isFrozen() || robot.isTurnedOff()) return;
 
         moveAlongTrack(robot, offset);
-        checkBooster(robot, offset);
+        checkItemForBooster(robot);
     }
 
     /**
-     * Calls {@code getAllItemsOnMyField} and decides whether a booster can be applied to the given robot.
+     * Detects items and decides whether a booster can be applied to the given robot.
      *
      * @param robot the robot checking its current position
-     * @param offset the track the robot is moving along
      */
     @StudentImplementationRequired
-    private void checkBooster(RacingRobot robot, int offset) {
-        Item[] items = getAllItemsOnMyField(robot);
-
-        for(int i = 0; i < items.length; i++){
-
-            if(items[i] instanceof Booster){
-                applyBooster(robot, (Booster) items[i], offset);
-                World.getGlobalWorld().removeFieldEntity(items[i]);
-
-                System.out.println("Booster found !");
-            }
-        }
+    private void checkItemForBooster(RacingRobot robot) {
+        robot.collect();
     }
 
     /**
@@ -121,7 +114,7 @@ public class RacingRegisseur extends BaseRegisseur {
      * @param offset the track number
      */
     @DoNotTouch
-    private void moveAlongTrack(MyRobot robot, int offset){
+    private void moveAlongTrack(BaseRobot robot, int offset){
         if(shouldTurn(robot, offset)){
             robot.faceInGivenDirection(clockwise(robot.getDirection()));
         }
@@ -138,7 +131,7 @@ public class RacingRegisseur extends BaseRegisseur {
      * @return true if the robot should turn, false if it should move forward
      */
     @DoNotTouch
-    private boolean shouldTurn(MyRobot robot, int offset){
+    private boolean shouldTurn(BaseRobot robot, int offset){
         int x = robot.getX();
         int y = robot.getY();
         int maxX = DEFAULT_WORLD_WIDTH - 1 - offset;
@@ -196,9 +189,13 @@ public class RacingRegisseur extends BaseRegisseur {
 
         int initialY = DEFAULT_WORLD_HEIGHT / 2;
 
-        mainRobot = new RacingRobot(0, initialY, Direction.UP);
-        firstEnemy = new RacingRobot(1, initialY, Direction.UP);
-        secondEnemy = new RacingRobot(2, initialY, Direction.UP);
+        mainRobot = new RacingRobot(0, initialY, Direction.UP, RobotFamily.TRIANGLE_BLUE);
+        firstEnemy = new RacingRobot(1, initialY, Direction.UP, RobotFamily.SQUARE_ORANGE);
+        secondEnemy = new RacingRobot(2, initialY, Direction.UP, RobotFamily.SQUARE_PURPLE);
+
+        mainRobot.setBoosterListener(this);
+        firstEnemy.setBoosterListener(this);
+        secondEnemy.setBoosterListener(this);
     }
 
     /**
@@ -250,23 +247,6 @@ public class RacingRegisseur extends BaseRegisseur {
     // .                                                                          .
     // .                           ≽^•⩊•^≼                                        .
     // ............................................................................
-
-
-    /**
-     * Checks the robot's position and returns all items found on that field.
-     *
-     * @param robot a race participant
-     * @return array of items located at the robot's current position
-     */
-    @DoNotTouch
-    private Item[] getAllItemsOnMyField(RacingRobot robot){
-        return World.getGlobalWorld().getField(robot.getX(), robot.getY())
-            .getEntities()
-            .stream()
-            .filter(e -> e instanceof Item)
-            .map(e -> (Item) e)
-            .toArray(Item[]::new);
-    }
 
     @DoNotTouch
     @Override
@@ -329,6 +309,20 @@ public class RacingRegisseur extends BaseRegisseur {
         World.getGlobalWorld().placeFieldEntity(new Track(MAIN_TRACK, finishLineY, TrackFamily.FINISH));
         World.getGlobalWorld().placeFieldEntity(new Track(FIRST_TRACK, finishLineY, TrackFamily.FINISH));
         World.getGlobalWorld().placeFieldEntity(new Track(SECOND_TRACK, finishLineY, TrackFamily.FINISH));
+    }
+
+    @DoNotTouch
+    @Override
+    public void onBoosterCollected(RacingRobot robot, Booster booster) {
+        applyBooster(robot, booster, getOffsetForRobot(robot));
+    }
+
+    @DoNotTouch
+    private int getOffsetForRobot(RacingRobot robot) {
+        if (robot == mainRobot)    return MAIN_TRACK;
+        if (robot == firstEnemy)   return FIRST_TRACK;
+        if (robot == secondEnemy)  return SECOND_TRACK;
+        throw new IllegalArgumentException("Unknown robot");
     }
 
 

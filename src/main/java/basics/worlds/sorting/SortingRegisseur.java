@@ -2,10 +2,12 @@ package basics.worlds.sorting;
 
 import basics.drawingManagers.ContainerDrawing;
 
-import basics.core.Item;
-import basics.entities.recycling.*;
-import basics.entities.trash.*;
 import basics.core.BaseRegisseur;
+import basics.worlds.collecting.items.trash.*;
+import basics.worlds.sorting.container.BrownContainer;
+import basics.worlds.sorting.container.GreenContainer;
+import basics.worlds.sorting.container.HazardContainer;
+import basics.worlds.sorting.container.TrashStorage;
 import fopbot.*;
 import org.jetbrains.annotations.NotNull;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
@@ -41,16 +43,13 @@ public class SortingRegisseur extends BaseRegisseur {
     protected void spawnRobots() {
         robot = new SortingRobot(0,0, Direction.RIGHT);
 
-        robot.loadBackpack(new Item[]{
+        robot.addItems(
             new Newspaper(0, 0),
             new Apple(0, 0),
-            new GlassBottle(0, 0),
-            new OldBattery(0, 0),
-            new PlasticBottle(0, 0),
-            new ChemicalWaste(0, 0),
             new Banana(0, 0),
-            new Newspaper(0, 0)
-        });
+            new OldBattery(0, 0),
+            new Petrol(0, 0)
+        );
     }
 
     @DoNotTouch
@@ -119,18 +118,14 @@ public class SortingRegisseur extends BaseRegisseur {
      */
     @Override
     protected void setupWorld() {
-        containers = new TrashStorage[5];
-        containers[0] = new BlueContainer(2, 2);
-        containers[1] = new BrownContainer(3, 2);
-        containers[2] = new GreenContainer(4, 2);
-        containers[3] = new TrashCan(5, 2, 10);
-        containers[4] = new BioHazardContainer(7, 2);
+        containers = new TrashStorage[3];
+        containers[0] = new BrownContainer(2, 2);
+        containers[1] = new GreenContainer(3, 2);
+        containers[2] = new HazardContainer(5, 2);
 
         World.getGlobalWorld().placeFieldEntity(containers[0]);
         World.getGlobalWorld().placeFieldEntity(containers[1]);
         World.getGlobalWorld().placeFieldEntity(containers[2]);
-        World.getGlobalWorld().placeFieldEntity(containers[3]);
-        World.getGlobalWorld().placeFieldEntity(containers[4]);
     }
 
     /**

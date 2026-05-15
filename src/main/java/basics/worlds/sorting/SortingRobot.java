@@ -1,20 +1,21 @@
 package basics.worlds.sorting;
 
+import basics.core.Backpack;
 import basics.core.Item;
-import basics.core.MyRobot;
-import basics.entities.recycling.TrashStorage;
-import basics.entities.trash.Trash;
+import basics.core.BaseRobot;
+import basics.worlds.sorting.container.TrashStorage;
+import basics.worlds.collecting.items.trash.Trash;
 import fopbot.Direction;
-import fopbot.World;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
-import org.tudalgo.algoutils.student.annotation.Forbidden;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
+
+import java.util.Arrays;
 
 /**
  * A robot that carries a backpack of pre-collected trash items and sorts them
  * into the correct recycling containers placed in the world.
  */
-public class SortingRobot extends MyRobot {
+public class SortingRobot extends BaseRobot implements Backpack {
 
     private Item[] backpack;
 
@@ -23,24 +24,58 @@ public class SortingRobot extends MyRobot {
         backpack = new Item[0];
     }
 
-    /**
-     * Pre-loads the robot's backpack with the given items.
-     * This simulates the result of the collection phase from World 1.
-     */
-    @DoNotTouch
-    public void loadBackpack(Item[] items){
-        this.backpack = items;
+    @StudentImplementationRequired
+    @Override
+    public boolean addItems(Item... items) {
+        if(hasWeightCapacityFor(items)) {
+            this.backpack = items;
+            return true;
+        } else return false;
     }
 
+    @DoNotTouch
+    @Override
+    public boolean remove(Item item) {
+        boolean found = false;
+        if (backpack[backpack.length-1] == item){
+            found = true;
+        } else {
+            for (int i = 0; i < backpack.length - 1; i++) {
+                if (backpack[i] == item)
+                    found = true;
+
+                if (found)
+                    backpack[i] = backpack[i + 1];
+
+            }
+        }
+
+        if(found) {
+            shrinkBackpack();
+            return true;
+        } else return false;
+    }
+
+    @DoNotTouch
+    @Override
+    public Item[] getItems() {
+        return backpack;
+    }
+
+
     /**
-     * Returns the current contents of the backpack.
-     * Slots that have been sorted out are null.
-     *
-     * @return the backpack array; never null
+     * shrinks the Backpack by one slot. The Last item gets lost.
+     * @return a new backpack with one slot less
      */
     @DoNotTouch
-    public Item[] getBackpack(){
-        return backpack;
+    private void shrinkBackpack(){
+        Item[] tmp = new Item[backpack.length - 1];
+
+        for(int i = 0; i < tmp.length; i++){
+            tmp[i] = backpack[i];
+        }
+
+        backpack = tmp;
     }
 
     /**
@@ -60,30 +95,27 @@ public class SortingRobot extends MyRobot {
     }
 
     /**
-     * Attempts to deposit every item in the backpack into the container
-     * located on the field directly in front of the robot (one step in the
-     * direction the robot is currently facing).
-     * Successfully deposited items are set to null in the backpack.
+     * If in front of a container, this method deposits all matching trash into the container..
+     * The first Item removed is the last item added.
      */
-    @StudentImplementationRequired
-    public void sortInto(){
-        for(int i = 0; i < backpack.length; i++){
-            if(backpack[i] == null){
-                continue;
-            }
+    @DoNotTouch
+    public void sortInto() {
+        for (int i = backpack.length - 1; i >= 0; i--) {
+            Item item = backpack[i];
 
-            if(
-                getY() < World.getHeight() - 1 &&
-                    getItemOnField(getX(), getY() + 1) instanceof TrashStorage container &&
-                    backpack[i] instanceof Trash trash &&
-                    container.accepts(trash)
-
-            ){
-                container.add(backpack[i]);
-                System.out.println("Put " + backpack[i].getClass().getSimpleName() + " into " + container.getClass().getSimpleName());
-                backpack[i] = null;
+            if(scanItemInFront() instanceof TrashStorage container) {
+                if (isCorrectContainer(item, container)) {
+                    container.add(item);
+                    remove(item);
+                    System.out.println("Put " + item.getTypeName() + " into " + container.getClass().getSimpleName());
+                }
             }
         }
+    }
+
+    @StudentImplementationRequired
+    private boolean isCorrectContainer(Item item, TrashStorage container){
+            return item instanceof Trash trash && container.accepts(trash);
     }
 
     /**
@@ -91,8 +123,6 @@ public class SortingRobot extends MyRobot {
      *
      * @param storage the target container to navigate to
      */
-    @StudentImplementationRequired
-    @Forbidden("setX() and setY()")
     public void goToContainer(TrashStorage storage){
         int targetX = storage.getX();
         int targetY = storage.getY() - 1;
@@ -132,24 +162,6 @@ public class SortingRobot extends MyRobot {
     // .                                                                          .
     // .                           ≽^•⩊•^≼                                        .
     // ............................................................................
-
-    /**
-     * Returns the first Item found on the specified field.
-     *
-     * @param x the x-coordinate of the field to inspect
-     * @param y the y-coordinate of the field to inspect
-     * @return the first Item present on that field
-     */
-    @DoNotTouch
-    private Item getItemOnField(int x, int y){
-        return World.getGlobalWorld().getField(x, y)
-            .getEntities()
-            .stream()
-            .filter(e -> e instanceof Item)
-            .map(e -> (Item) e)
-            .toList()
-            .getFirst();
-    }
 
     // </editor-fold>
 }

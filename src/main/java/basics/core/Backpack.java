@@ -1,20 +1,43 @@
 package basics.core;
 
-import basics.entities.recycling.Storage;
-import basics.entities.trash.Collectible;
+import basics.worlds.collecting.items.trash.Collectible;
+import basics.worlds.collecting.items.trash.Trash;
 
-public interface Backpack extends Storage {
-    int MAX_LIFTING_CAPACITY = 42;
+public interface Backpack{
+    int MAX_WEIGHT_CAPACITY = 42;
 
-    default boolean canCarry(Collectible itemToPick){
-        if(itemToPick instanceof Collectible item){
-            return getCurrentWeight() + item.getWeight()  <= MAX_LIFTING_CAPACITY;
+    default int getCurrentWeight() {
+        int totalWeight = 0;
+
+        for(Item item : getItems()){
+            if(item instanceof Collectible collectible)
+                totalWeight += collectible.getWeight();
         }
 
-        // light items are always pickable
-        return true;
+        return totalWeight;
     }
 
-    void collectIfSave();
-    int getCurrentWeight();
+    default boolean hasWeightCapacityFor(Item... items){
+        int totalWeight = 0;
+
+        for(Item item : items){
+            if(item instanceof Collectible collectible)
+                totalWeight += collectible.getWeight();
+        }
+
+        return getCurrentWeight() + totalWeight <= MAX_WEIGHT_CAPACITY;
+    }
+
+
+    boolean addItems(Item... items);
+
+    /**
+     * removes a specific item from the array.
+     *
+     * @param item the item to remove
+     * @return an array without the provided item
+     */
+    boolean remove(Item item);
+
+    Item[] getItems();
 }
