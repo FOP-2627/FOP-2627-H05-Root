@@ -1,15 +1,13 @@
 package basics.worlds.sorting;
 
 import basics.core.Backpack;
-import basics.core.Item;
 import basics.core.BaseRobot;
-import basics.worlds.sorting.container.TrashStorage;
+import basics.core.Item;
 import basics.worlds.collecting.items.trash.Trash;
+import basics.worlds.sorting.container.TrashStorage;
 import fopbot.Direction;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
-
-import java.util.Arrays;
 
 /**
  * A robot that carries a backpack of pre-collected trash items and sorts them
@@ -17,6 +15,7 @@ import java.util.Arrays;
  */
 public class SortingRobot extends BaseRobot implements Backpack {
 
+    // Storage space inside the backpack. Belongs to a specific robot
     private Item[] backpack;
 
     public SortingRobot(int x, int y, Direction direction) {
@@ -24,20 +23,33 @@ public class SortingRobot extends BaseRobot implements Backpack {
         backpack = new Item[0];
     }
 
+    /**
+     * Attempts to add items to the backpack if the weight capacity allows it.
+     *
+     * @param items the items to be placed into the backpack
+     * @return true if there is enough capacity and items are added, false otherwise
+     */
     @StudentImplementationRequired
     @Override
     public boolean addItems(Item... items) {
-        if(hasWeightCapacityFor(items)) {
+        if (hasWeightCapacityFor(items)) {
             this.backpack = items;
             return true;
         } else return false;
     }
 
+    /**
+     * Removes the specified item from the backpack, shifting subsequent elements
+     * to fill the gap, and shrinks the backpack size if successful.
+     *
+     * @param item the item to be removed
+     * @return true if the item was found and removed, false if it wasn't in the backpack
+     */
     @DoNotTouch
     @Override
     public boolean remove(Item item) {
         boolean found = false;
-        if (backpack[backpack.length-1] == item){
+        if (backpack[backpack.length - 1] == item) {
             found = true;
         } else {
             for (int i = 0; i < backpack.length - 1; i++) {
@@ -50,12 +62,17 @@ public class SortingRobot extends BaseRobot implements Backpack {
             }
         }
 
-        if(found) {
+        if (found) {
             shrinkBackpack();
             return true;
         } else return false;
     }
 
+    /**
+     * Returns the current state of the backpack.
+     *
+     * @return an array of items currently held by the robot, including null elements
+     */
     @DoNotTouch
     @Override
     public Item[] getItems() {
@@ -64,14 +81,13 @@ public class SortingRobot extends BaseRobot implements Backpack {
 
 
     /**
-     * shrinks the Backpack by one slot. The Last item gets lost.
-     * @return a new backpack with one slot less
+     * Shrinks the Backpack by one slot. The Last item gets lost.
      */
     @DoNotTouch
-    private void shrinkBackpack(){
+    private void shrinkBackpack() {
         Item[] tmp = new Item[backpack.length - 1];
 
-        for(int i = 0; i < tmp.length; i++){
+        for (int i = 0; i < tmp.length; i++) {
             tmp[i] = backpack[i];
         }
 
@@ -85,9 +101,9 @@ public class SortingRobot extends BaseRobot implements Backpack {
      * @return true if no items remain in the backpack; false otherwise
      */
     @DoNotTouch
-    public boolean isBackpackEmpty(){
-        for(Item item : backpack){
-            if(item != null){
+    public boolean isBackpackEmpty() {
+        for (Item item : backpack) {
+            if (item != null) {
                 return false;
             }
         }
@@ -103,7 +119,7 @@ public class SortingRobot extends BaseRobot implements Backpack {
         for (int i = backpack.length - 1; i >= 0; i--) {
             Item item = backpack[i];
 
-            if(scanItemInFront() instanceof TrashStorage container) {
+            if (scanItemInFront() instanceof TrashStorage container) {
                 if (isCorrectContainer(item, container)) {
                     container.add(item);
                     remove(item);
@@ -113,9 +129,16 @@ public class SortingRobot extends BaseRobot implements Backpack {
         }
     }
 
+    /**
+     * Determines whether the given item can be disposed of in the specified container.
+     *
+     * @param item      the item being checked for compatibility with the container
+     * @param container the target container for disposing of the item
+     * @return true if the item can be disposed of in this container, false otherwise
+     */
     @StudentImplementationRequired
-    private boolean isCorrectContainer(Item item, TrashStorage container){
-            return item instanceof Trash trash && container.accepts(trash);
+    private boolean isCorrectContainer(Item item, TrashStorage container) {
+        return item instanceof Trash trash && container.accepts(trash);
     }
 
     /**
@@ -123,45 +146,30 @@ public class SortingRobot extends BaseRobot implements Backpack {
      *
      * @param storage the target container to navigate to
      */
-    public void goToContainer(TrashStorage storage){
+    @DoNotTouch
+    public void goToContainer(TrashStorage storage) {
         int targetX = storage.getX();
         int targetY = storage.getY() - 1;
 
-        if(getX() < targetX){
+        if (getX() < targetX) {
             faceInGivenDirection(Direction.RIGHT);
-        }
-        else if(getX() > targetX){
+        } else if (getX() > targetX) {
             faceInGivenDirection(Direction.LEFT);
         }
 
-        while(getX() != targetX){
+        while (getX() != targetX) {
             move();
         }
 
-        if(getY() < targetY){
+        if (getY() < targetY) {
             faceInGivenDirection(Direction.UP);
-        }
-        else if(getY() > targetY){
+        } else if (getY() > targetY) {
             faceInGivenDirection(Direction.DOWN);
         }
-        while(getY() != targetY){
+        while (getY() != targetY) {
             move();
         }
 
         faceInGivenDirection(Direction.UP);
     }
-
-
-    // <editor-fold defaultstate="collapsed" desc="========== [ SYSTEM INTERNAL: DO NOT MODIFY BEYOND THIS POINT ] ==========">
-
-    // ............................................................................
-    // .                                                                          .
-    // .    /\_/\  USER-LAND ENDS HERE                                            .
-    // .   ( o.o ) Below lies the Abyss of Implementation Details.                .
-    // .    > ^ <  No changes needed beyond this point.                           .
-    // .                                                                          .
-    // .                           ≽^•⩊•^≼                                        .
-    // ............................................................................
-
-    // </editor-fold>
 }

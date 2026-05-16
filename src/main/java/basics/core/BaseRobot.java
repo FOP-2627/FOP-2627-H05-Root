@@ -1,10 +1,10 @@
 package basics.core;
 
-import fopbot.*;
+import fopbot.Direction;
 import fopbot.Robot;
-import org.tudalgo.algoutils.student.annotation.*;
-
-import java.awt.*;
+import fopbot.RobotFamily;
+import fopbot.World;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
 public abstract class BaseRobot extends Robot {
 
@@ -14,15 +14,15 @@ public abstract class BaseRobot extends Robot {
      * to detect whether an Item is present on the robot's current field
      * and to scan an Item in front of him.
      *
-     * @param x the initial x-coordinate of the robot in the world
-     * @param y the initial y-coordinate of the robot in the world
+     * @param x         the initial x-coordinate of the robot in the world
+     * @param y         the initial y-coordinate of the robot in the world
      * @param direction the direction the robot is facing at spawn
      */
     public BaseRobot(int x, int y, Direction direction) {
         super(x, y, direction, 0);
     }
 
-    public BaseRobot(int x, int y, Direction direction, RobotFamily test ){
+    public BaseRobot(int x, int y, Direction direction, RobotFamily test) {
         super(x, y, direction, 0, test);
     }
 
@@ -32,7 +32,7 @@ public abstract class BaseRobot extends Robot {
      * @return true if the robot shares its field with at least one Item; false otherwise
      */
     @DoNotTouch
-    public boolean isOnItem(){
+    public boolean isOnItem() {
         return World.getGlobalWorld().getField(this.getX(), this.getY()).getEntities().stream()
             .anyMatch(Item.class::isInstance);
     }
@@ -43,7 +43,7 @@ public abstract class BaseRobot extends Robot {
      * @return the first Item present on that field
      */
     @DoNotTouch
-    public Item scanItemOnCurrentField(){
+    public Item scanItemOnCurrentField() {
         return World.getGlobalWorld().getField(this.getX(), this.getY())
             .getEntities()
             .stream()
@@ -59,11 +59,11 @@ public abstract class BaseRobot extends Robot {
      * @return the first Item present on that field
      */
     @DoNotTouch
-    public Item scanItemInFront(){
+    public Item scanItemInFront() {
         int x = getX();
         int y = getY();
 
-        switch(getDirection()){
+        switch (getDirection()) {
             case UP -> y += 1;
             case RIGHT -> x += 1;
             case DOWN -> y -= 1;
@@ -85,8 +85,8 @@ public abstract class BaseRobot extends Robot {
      * @param dir the desired direction the robot should face after the call
      */
     @DoNotTouch
-    public void faceInGivenDirection(Direction dir){
-        while(!getDirection().equals(dir)){
+    public void faceInGivenDirection(Direction dir) {
+        while (!getDirection().equals(dir)) {
             turnLeft();
         }
     }

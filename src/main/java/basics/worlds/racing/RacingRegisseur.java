@@ -295,6 +295,15 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
         World.getGlobalWorld().placeFieldEntity(new Track(SECOND_TRACK, finishLineY, TrackFamily.FINISH));
     }
 
+    /**
+     * This method is a so-called "event handler".
+     * It is triggered automatically as soon as a robot collects a booster and reports this via the interface.
+     * <p>
+     * The system takes over the heavy lifting here, which the robot itself doesn't know anything about.
+     *
+     * @param robot   The specific robot that just picked up the booster.
+     * @param booster The booster object found on the field.
+     */
     @DoNotTouch
     @Override
     public void onBoosterCollected(RacingRobot robot, Booster booster) {
@@ -310,6 +319,15 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
         throw new IllegalArgumentException("Unknown robot");
     }
 
+    /**
+     * Spawns a given booster object onto the game field.
+     * <p>
+     * This method serves as an intermediary abstraction layer.
+     * It wraps the internal FOP World API to shield students from unnecessary framework complexity,
+     * allowing them to focus entirely on the core logic of the assignment.
+     *
+     * @param object The booster entity to be placed in the world.
+     */
     @DoNotTouch
     private void spawnBoosterOnField(Booster object) {
         World.getGlobalWorld().placeFieldEntity(object);

@@ -1,8 +1,7 @@
 package basics.worlds.sorting;
 
-import basics.drawingManagers.ContainerDrawing;
-
 import basics.core.BaseRegisseur;
+import basics.drawingManagers.ContainerDrawing;
 import basics.worlds.collecting.items.trash.*;
 import basics.worlds.sorting.container.BrownContainer;
 import basics.worlds.sorting.container.GreenContainer;
@@ -11,7 +10,6 @@ import basics.worlds.sorting.container.TrashStorage;
 import fopbot.*;
 import org.jetbrains.annotations.NotNull;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
-import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 import java.util.Comparator;
 import java.util.Map;
@@ -26,7 +24,6 @@ public class SortingRegisseur extends BaseRegisseur {
     /**
      * Drives the robot to each container in sequence and attempts to deposit matching backpack items into it.
      */
-    @StudentImplementationRequired
     @Override
     protected void run() {
         for (TrashStorage container : containers) {
@@ -41,7 +38,7 @@ public class SortingRegisseur extends BaseRegisseur {
      */
     @Override
     protected void spawnRobots() {
-        robot = new SortingRobot(0,0, Direction.RIGHT);
+        robot = new SortingRobot(0, 0, Direction.RIGHT);
 
         robot.addItems(
             new Newspaper(0, 0),
