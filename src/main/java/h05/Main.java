@@ -13,7 +13,7 @@ public class Main {
      *
      * @param args program arguments, currently ignored
      */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         /*
          * To launch a specific world, use the corresponding world-class as the dynamic type of the actualReg variable.

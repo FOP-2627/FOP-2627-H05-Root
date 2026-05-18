@@ -48,24 +48,18 @@ public class SortingRobot extends BaseRobot implements Backpack {
     @DoNotTouch
     @Override
     public boolean remove(Item item) {
-        boolean found = false;
-        if (backpack[backpack.length - 1] == item) {
-            found = true;
-        } else {
-            for (int i = 0; i < backpack.length - 1; i++) {
-                if (backpack[i] == item)
-                    found = true;
+        for(int i = 0; i < backpack.length; i++){
+            if(backpack[i] == item){
+                for(int j = i; j < backpack.length - 1; j++){
+                    backpack[j] = backpack[j + 1];
+                }
 
-                if (found)
-                    backpack[i] = backpack[i + 1];
-
+                shrinkBackpack();
+                return true;
             }
         }
 
-        if (found) {
-            shrinkBackpack();
-            return true;
-        } else return false;
+        return false;
     }
 
     /**
