@@ -116,9 +116,9 @@ public class SortingRegisseur extends BaseRegisseur {
     @Override
     protected void setupWorld() {
         containers = new TrashStorage[3];
-        containers[0] = new BrownContainer(2, 2);
-        containers[1] = new GreenContainer(3, 2);
-        containers[2] = new HazardContainer(5, 2);
+        containers[0] = new BrownContainer(3, 2);
+        containers[1] = new GreenContainer(4, 2);
+        containers[2] = new HazardContainer(6, 2);
 
         World.getGlobalWorld().placeFieldEntity(containers[0]);
         World.getGlobalWorld().placeFieldEntity(containers[1]);
