@@ -1,7 +1,9 @@
 package h05;
 
-import basics.core.BaseRegisseur;
-import basics.worlds.sorting.SortingRegisseur;
+import h05.core.BaseRegisseur;
+import h05.worlds.collecting.CollectingRegisseur;
+import h05.worlds.racing.RacingRegisseur;
+import h05.worlds.sorting.SortingRegisseur;
 
 /**
  * Main entry point in executing the program.
@@ -27,7 +29,7 @@ public class Main {
          * Complete the assignment fully for it to display correctly.
          */
 
-        BaseRegisseur actualReg = new SortingRegisseur();
+        BaseRegisseur actualReg = new CollectingRegisseur();
         // BaseRegisseur actualReg = new RacingRegisseur();
 
         actualReg.start();
