@@ -6,9 +6,10 @@ import h05.core.Item;
 import h05.worlds.racing.booster.Booster;
 import fopbot.Direction;
 import fopbot.RobotFamily;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
-@StudentCreationRequired
+@DoNotTouch
 public class RacingRobot extends BaseRobot implements GrippingArm {
 
     private int frozenTurns = 0;
@@ -34,9 +35,7 @@ public class RacingRobot extends BaseRobot implements GrippingArm {
         this.boosterListener = boosterListener;
     }
 
-    /**
-     * Detects items and decides whether a booster can be applied to the given robot.
-     */
+    @StudentCreationRequired
     @Override
     public void collect() {
         Item item = scanItemOnCurrentField();

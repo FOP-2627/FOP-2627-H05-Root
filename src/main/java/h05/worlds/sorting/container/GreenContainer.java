@@ -40,16 +40,4 @@ public class GreenContainer extends TrashStorage {
     public StorageFamily getFamily() {
         return StorageFamily.GREEN_TRASH_CONTAINER;
     }
-
-    /**
-     * Attempts to add an item. Currently defaults to rejecting all additions directly.
-     *
-     * @param item the item to add
-     * @return always false in the current implementation
-     */
-    @DoNotTouch
-    @Override
-    public boolean add(Item item) {
-        return false;
-    }
 }

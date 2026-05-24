@@ -105,7 +105,7 @@ public class SortingRobot extends BaseRobot implements Backpack {
     }
 
     /**
-     * If in front of a container, this method deposits all matching trash into the container..
+     * If in front of a container, this method deposits all matching trash into the container.
      * The first Item removed is the last item added.
      */
     @DoNotTouch
@@ -124,7 +124,7 @@ public class SortingRobot extends BaseRobot implements Backpack {
     }
 
     /**
-     * Determines whether the given item can be disposed of in the specified container.
+     * Determines whether the given item can be disposed in the specified container.
      *
      * @param item      the item being checked for compatibility with the container
      * @param container the target container for disposing of the item

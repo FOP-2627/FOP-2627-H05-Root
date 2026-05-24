@@ -12,7 +12,7 @@ public abstract class BaseRobot extends Robot {
      * Represents the base robot class shared across all three worlds.
      * Provides the ability to turn towards a given direction,
      * to detect whether an Item is present on the robot's current field
-     * and to scan an Item in front of him.
+     * and to scan Items on his spot and directly in front of him.
      *
      * @param x         the initial x-coordinate of the robot in the world
      * @param y         the initial y-coordinate of the robot in the world

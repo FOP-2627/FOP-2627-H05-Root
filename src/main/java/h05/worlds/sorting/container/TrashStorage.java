@@ -11,6 +11,8 @@ import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 @DoNotTouch
 public abstract class TrashStorage extends Item {
 
+    private Item[] storage = new Item[0];
+
     /**
      * Constructs a new {@code FieldEntity} at the specified (x, y) coordinates.
      *
@@ -37,10 +39,17 @@ public abstract class TrashStorage extends Item {
     public abstract StorageFamily getFamily();
 
     /**
-     * Attempts to add an item to the storage.
+     * Adds all given items to storage.
      *
      * @param item the item to be added
-     * @return true if the item was successfully added, false otherwise
      */
-    public abstract boolean add(Item item);
+    public void add(Item item){
+        Item[] tmp = new Item[storage.length + 1];
+        tmp[storage.length] = item;
+        storage = tmp;
+    }
+
+    public Item[] getStorage(){
+        return storage;
+    }
 }

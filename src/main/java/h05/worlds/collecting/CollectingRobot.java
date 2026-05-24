@@ -17,13 +17,13 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
     private Item[] backpack;
 
     /**
-     * Constructs a new RobotCollector at the specified position facing the given direction.
+     * Constructs a new CollectingRobt at the specified position facing the given direction.
+     * It has additional functionality: Collecting and storing.
      *
      * @param x the initial x-coordinate of the robot
      * @param y the initial y-coordinate of the robot
      * @param direction the initial direction the robot is facing
      */
-    @DoNotTouch
     public CollectingRobot(int x, int y, Direction direction) {
         super(x, y, direction);
 
@@ -31,7 +31,7 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
     }
 
     /**
-     * Scans all entities on the robot's current field and collects those that pass the safety check defined in isThatSave(FieldEntity).
+     * Scans 1 entity on the robot's current field and collects it if it passes the safety check defined in isItemSafeToPick(FieldEntity).
      * Unsafe or non-collectible entities are silently skipped. Removes the item from the world.
      */
     @Override
@@ -47,6 +47,7 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
     }
 
     @StudentImplementationRequired
+    @Override
     public boolean addItems(Item... items){
         int length = backpack.length;
 
@@ -63,8 +64,6 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
 
     /**
      * Extends the backpack array by the exact number of provided items.
-     *
-     * @return a new extended backpack array containing the old items.
      */
     @DoNotTouch
     private void extendBackpack(Item... items){
@@ -77,11 +76,6 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
         backpack = tmp;
     }
 
-    /**
-     * Removes the first occurrence of the given item from the backpack and closes the resulting gap by shifting subsequent elements left.
-     *
-     * @return true if the item was found and removed; false otherwise
-     */
     @StudentImplementationRequired
     @Override
     public boolean remove(Item item) {
@@ -96,12 +90,9 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
 
     /**
      * Determines whether a given field entity is safe to pick up.
-     *
-     * <p>An entity is considered safe if all the following conditions hold:
-     * <ul>
-     *   <li>it does not implement {@link Dangerous}</li>
-     *   <li>carrying it would not exceed the backpack's weight limit</li>
-     * </ul>
+     * An entity is considered safe if all the following conditions hold:
+     *   - If it does implement {@link Dangerous}, warningLevel does not exceed 1.
+     *   - It is of type {@link Trash}.
      *
      * @param entity the field entity to evaluate
      * @return {@code true} if the entity can safely be added to the backpack;
