@@ -31,7 +31,7 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
     }
 
     /**
-     * Scans 1 entity on the robot's current field and collects it if it passes the safety check defined in isItemSafeToPick(FieldEntity).
+     * Scans an entity on the robot's current field and collects it if it passes the safety check defined in isItemSafeToPick(FieldEntity).
      * Unsafe or non-collectible entities are silently skipped. Removes the item from the world.
      */
     @Override
@@ -43,7 +43,6 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
             if(addItems(item))
                 World.getGlobalWorld().removeFieldEntity(item);
         }
-
     }
 
     @StudentImplementationRequired
@@ -64,6 +63,10 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
 
     /**
      * Extends the backpack array by the exact number of provided items.
+     * The additional slots are appended to the end of the array.
+     *
+     * @param items the items used to determine how many additional slots to add to the backpack
+     *              (their values are not copied here)
      */
     @DoNotTouch
     private void extendBackpack(Item... items){

@@ -29,8 +29,10 @@ public class Main {
          * Complete the assignment fully for it to display correctly.
          */
 
-        BaseRegisseur actualReg = new SortingRegisseur();
+        BaseRegisseur actualReg = new CollectingRegisseur();
+        // BaseRegisseur actualReg = new SortingRegisseur();
         // BaseRegisseur actualReg = new RacingRegisseur();
+
 
         actualReg.start();
     }
