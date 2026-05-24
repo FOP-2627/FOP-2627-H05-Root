@@ -2,7 +2,9 @@ package h05.worlds.collecting.items.trash;
 
 import h05.worlds.collecting.items.trash.types.Recyclable;
 import h05.worlds.collecting.items.trash.types.RecyclingType;
+import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
+@StudentCreationRequired
 public class Banana extends Trash implements Recyclable {
     /**
      * Constructs a new {@code FieldEntity} at the specified (x, y) coordinates.

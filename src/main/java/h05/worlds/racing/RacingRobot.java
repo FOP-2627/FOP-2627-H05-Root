@@ -9,30 +9,29 @@ import fopbot.RobotFamily;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
-@DoNotTouch
 public class RacingRobot extends BaseRobot implements GrippingArm {
 
     private int frozenTurns = 0;
-    private BoosterListener boosterListener;
+    private final BoosterListener boosterListener;
 
-    public RacingRobot(int x, int y, Direction direction, RobotFamily color) {
+    public RacingRobot(int x, int y, Direction direction, RobotFamily color, BoosterListener boosterListener) {
         super(x, y, direction, color);
+        this.boosterListener = boosterListener;
     }
 
+    @DoNotTouch
     public boolean isFrozen() {
         return frozenTurns > 0;
     }
 
+    @DoNotTouch
     public void freeze(int turns) {
         this.frozenTurns = turns;
     }
 
+    @DoNotTouch
     public void tickStatus() {
         if (frozenTurns > 0) frozenTurns--;
-    }
-
-    public void setBoosterListener(BoosterListener boosterListener) {
-        this.boosterListener = boosterListener;
     }
 
     @StudentCreationRequired
@@ -42,7 +41,7 @@ public class RacingRobot extends BaseRobot implements GrippingArm {
 
         if (item instanceof Booster) {
             System.out.println("Booster found !");
-            boosterListener.onBoosterCollected(this, (Booster) item);
+            boosterListener.boosterCollected(this, (Booster) item);
         }
     }
 }

@@ -1,7 +1,9 @@
 package h05.worlds.collecting.items.trash;
 
 import h05.worlds.collecting.items.trash.types.Flammable;
+import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
+@StudentCreationRequired
 public class Petrol extends Trash implements Flammable {
     /**
      * Constructs a new {@code FieldEntity} at the specified (x, y) coordinates.

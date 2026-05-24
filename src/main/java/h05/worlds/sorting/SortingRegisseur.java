@@ -25,6 +25,7 @@ public class SortingRegisseur extends BaseRegisseur {
     /**
      * Drives the robot to each container in sequence and attempts to deposit matching backpack items into it.
      */
+    @DoNotTouch
     @Override
     protected void run() {
         for (TrashStorage container : containers) {
@@ -37,6 +38,7 @@ public class SortingRegisseur extends BaseRegisseur {
      * Spawns the SortingRobot at position (0, 0) and pre-loads its backpack
      * with a fixed set of mixed trash items that represent the output of the collection phase from World 1.
      */
+    @DoNotTouch
     @Override
     protected void spawnRobots() {
         robot = new SortingRobot(0, 0, Direction.RIGHT);
@@ -60,6 +62,7 @@ public class SortingRegisseur extends BaseRegisseur {
      * Called when all items have been sorted.
      * Prints a completion message to the console.
      */
+    @DoNotTouch
     @Override
     protected void onFinish() {
         System.out.println("Sorting process is over !");

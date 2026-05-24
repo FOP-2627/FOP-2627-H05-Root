@@ -11,6 +11,7 @@ import h05.worlds.racing.track.TrackFamily;
 import fopbot.*;
 import org.jetbrains.annotations.NotNull;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 import java.util.Comparator;
@@ -36,7 +37,28 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     private RacingRobot secondEnemy;
 
     // Variable that determines the winner
-    private RacingRobot winer;
+    private RacingRobot winner;
+
+
+    @StudentCreationRequired
+    @Override
+    public void boosterCollected(RacingRobot robot, Booster booster) {
+        applyBooster(robot, booster, getOffsetForRobot(robot));
+    }
+
+    /**
+     * Spawns the participating robots at their starting positions.
+     */
+    @StudentImplementationRequired
+    @Override
+    protected void spawnRobots() {
+
+        int initialY = DEFAULT_WORLD_HEIGHT / 2;
+
+        mainRobot = new RacingRobot(0, initialY, Direction.UP, RobotFamily.TRIANGLE_BLUE, this);
+        firstEnemy = new RacingRobot(1, initialY, Direction.UP, RobotFamily.SQUARE_ORANGE, this);
+        secondEnemy = new RacingRobot(2, initialY, Direction.UP, RobotFamily.SQUARE_PURPLE, this);
+    }
 
     /**
      * Makes all participating robots run in circles.
@@ -71,14 +93,15 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     }
 
     /**
-     * Applies a booster effect to the robot.
+     * Applies a booster effect to the robot and removes the booster from the track.
      *
      * @param robot   the robot that found the booster
      * @param booster the booster found on the field
      * @param offset  the track the robot is moving along
      */
-    @StudentImplementationRequired
+    @DoNotTouch
     private void applyBooster(@NotNull RacingRobot robot, @NotNull Booster booster, int offset) {
+        World.getGlobalWorld().removeFieldEntity(booster);
         switch (booster.getFamily()) {
 
             case SPEED -> {
@@ -151,7 +174,7 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     /**
      * Places boosters on the track.
      */
-    @StudentImplementationRequired
+    @DoNotTouch
     @Override
     protected void setupWorld() {
         spawnBoosterOnField(new Booster(0, 2, BoosterFamily.FREEZE));
@@ -168,53 +191,35 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     }
 
     /**
-     * Spawns the participating robots at their starting positions.
-     */
-    @DoNotTouch
-    @Override
-    protected void spawnRobots() {
-
-        int initialY = DEFAULT_WORLD_HEIGHT / 2;
-
-        mainRobot = new RacingRobot(0, initialY, Direction.UP, RobotFamily.TRIANGLE_BLUE);
-        firstEnemy = new RacingRobot(1, initialY, Direction.UP, RobotFamily.SQUARE_ORANGE);
-        secondEnemy = new RacingRobot(2, initialY, Direction.UP, RobotFamily.SQUARE_PURPLE);
-
-        mainRobot.setBoosterListener(this);
-        firstEnemy.setBoosterListener(this);
-        secondEnemy.setBoosterListener(this);
-    }
-
-    /**
      * Checks whether any participant has crossed the finish line.
      *
      * @return true if any robot has finished the race, false otherwise
      */
-    @StudentImplementationRequired
+    @DoNotTouch
     @Override
     protected boolean isFinished() {
 
         if (mainRobot.getX() == MAIN_TRACK && mainRobot.getY() == DEFAULT_WORLD_HEIGHT / 2) {
-            winer = mainRobot;
+            winner = mainRobot;
         } else if (firstEnemy.getX() == FIRST_TRACK && firstEnemy.getY() == DEFAULT_WORLD_HEIGHT / 2) {
-            winer = firstEnemy;
+            winner = firstEnemy;
         } else if (secondEnemy.getX() == SECOND_TRACK && secondEnemy.getY() == DEFAULT_WORLD_HEIGHT / 2) {
-            winer = secondEnemy;
+            winner = secondEnemy;
         }
 
-        return winer != null;
+        return winner != null;
     }
 
     /**
      * Called when the race ends. Prints the result to the console.
      */
-    @StudentImplementationRequired
+    @DoNotTouch
     @Override
     protected void onFinish() {
         System.out.println("The race is over !");
-        if (winer == null) return;
+        if (winner == null) return;
 
-        if (winer.equals(mainRobot)) {
+        if (winner.equals(mainRobot)) {
             System.out.println("You won !!!");
         } else {
             System.out.println("Oh no, you lost :(");
@@ -293,22 +298,6 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
         World.getGlobalWorld().placeFieldEntity(new Track(MAIN_TRACK, finishLineY, TrackFamily.FINISH));
         World.getGlobalWorld().placeFieldEntity(new Track(FIRST_TRACK, finishLineY, TrackFamily.FINISH));
         World.getGlobalWorld().placeFieldEntity(new Track(SECOND_TRACK, finishLineY, TrackFamily.FINISH));
-    }
-
-    /**
-     * This method is a so-called "event handler".
-     * It is triggered automatically as soon as a robot collects a booster and reports this via the interface.
-     * <p>
-     * The system takes over the heavy lifting here, which the robot itself doesn't know anything about.
-     *
-     * @param robot   The specific robot that just picked up the booster.
-     * @param booster The booster object found on the field.
-     */
-    @DoNotTouch
-    @Override
-    public void onBoosterCollected(RacingRobot robot, Booster booster) {
-        World.getGlobalWorld().removeFieldEntity(booster);
-        applyBooster(robot, booster, getOffsetForRobot(robot));
     }
 
     @DoNotTouch

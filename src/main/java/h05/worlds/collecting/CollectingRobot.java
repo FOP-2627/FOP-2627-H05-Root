@@ -10,6 +10,7 @@ import fopbot.Direction;
 import fopbot.FieldEntity;
 import fopbot.World;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm {
@@ -45,7 +46,7 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
         }
     }
 
-    @StudentImplementationRequired
+    @StudentCreationRequired
     @Override
     public boolean addItems(Item... items){
         int length = backpack.length;
@@ -79,13 +80,13 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
         backpack = tmp;
     }
 
-    @StudentImplementationRequired
+    @StudentCreationRequired
     @Override
     public boolean remove(Item item) {
         return false;
     }
 
-    @StudentImplementationRequired
+    @StudentCreationRequired
     @Override
     public Item[] getItems() {
         return backpack;

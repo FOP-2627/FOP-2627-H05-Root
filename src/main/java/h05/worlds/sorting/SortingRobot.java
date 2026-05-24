@@ -7,6 +7,7 @@ import h05.worlds.collecting.items.trash.Trash;
 import h05.worlds.sorting.container.TrashStorage;
 import fopbot.Direction;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**
@@ -29,7 +30,7 @@ public class SortingRobot extends BaseRobot implements Backpack {
      * @param items the items to be placed into the backpack
      * @return true if there is enough capacity and items are added, false otherwise
      */
-    @StudentImplementationRequired
+    @StudentCreationRequired
     @Override
     public boolean addItems(Item... items) {
         if (hasWeightCapacityFor(items)) {

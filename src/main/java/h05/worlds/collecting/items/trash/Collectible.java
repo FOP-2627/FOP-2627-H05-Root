@@ -1,8 +1,8 @@
 package h05.worlds.collecting.items.trash;
 
-import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
-@DoNotTouch
+@StudentCreationRequired
 public interface Collectible {
     int getWeight();
 }

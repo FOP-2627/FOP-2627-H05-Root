@@ -7,6 +7,7 @@ import h05.worlds.collecting.items.trash.types.RecyclingType;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
+
 /**
  * A specialized container designed specifically for organic or bio-waste materials.
  */

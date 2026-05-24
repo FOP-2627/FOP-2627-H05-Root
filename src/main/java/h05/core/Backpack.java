@@ -1,7 +1,9 @@
 package h05.core;
 
 import h05.worlds.collecting.items.trash.Collectible;
+import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
+@StudentCreationRequired
 public interface Backpack{
     int MAX_WEIGHT_CAPACITY = 42;
 
