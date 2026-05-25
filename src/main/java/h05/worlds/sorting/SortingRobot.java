@@ -1,6 +1,5 @@
 package h05.worlds.sorting;
 
-import h05.core.Backpack;
 import h05.core.BaseRobot;
 import h05.core.Item;
 import h05.worlds.collecting.items.trash.Trash;

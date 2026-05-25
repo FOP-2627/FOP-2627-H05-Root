@@ -1,13 +1,10 @@
 package h05.worlds.collecting;
 
-import h05.core.GrippingArm;
 import h05.core.Item;
 import h05.core.BaseRobot;
-import h05.core.Backpack;
 import h05.worlds.collecting.items.trash.Trash;
 import h05.worlds.collecting.items.trash.types.Dangerous;
 import fopbot.Direction;
-import fopbot.FieldEntity;
 import fopbot.World;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;

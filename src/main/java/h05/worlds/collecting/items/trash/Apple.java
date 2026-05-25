@@ -2,6 +2,7 @@ package h05.worlds.collecting.items.trash;
 
 import h05.worlds.collecting.items.trash.types.Recyclable;
 import h05.worlds.collecting.items.trash.types.RecyclingType;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
 public class Apple extends Trash implements Recyclable {
@@ -15,7 +16,7 @@ public class Apple extends Trash implements Recyclable {
         super(x, y);
     }
 
-    @StudentCreationRequired
+    @DoNotTouch
     @Override
     public int getWeight() {
         return 3;

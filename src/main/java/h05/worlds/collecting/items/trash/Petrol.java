@@ -1,6 +1,7 @@
 package h05.worlds.collecting.items.trash;
 
 import h05.worlds.collecting.items.trash.types.Flammable;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
 @StudentCreationRequired
@@ -15,7 +16,7 @@ public class Petrol extends Trash implements Flammable {
         super(x, y);
     }
 
-    @StudentCreationRequired
+    @DoNotTouch
     @Override
     public int getWeight() {
         return 5;
