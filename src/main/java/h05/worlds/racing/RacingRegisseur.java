@@ -89,7 +89,8 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
         if (robot.isFrozen() || robot.isTurnedOff()) return;
 
         moveAlongTrack(robot, offset);
-        robot.collect();
+        if(robot.isOnItem())
+            robot.collect();
     }
 
     /**

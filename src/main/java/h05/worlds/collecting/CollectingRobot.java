@@ -32,17 +32,36 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
     }
 
     /**
-     * Scans an entity on the robot's current field and collects it if it passes the safety check defined in isItemSafeToPick(FieldEntity).
-     * Unsafe or non-collectible entities are silently skipped. Removes the item from the world.
+     * Determines whether a given item is safe to pick up.
+     * An item is considered safe if the following conditions hold:
+     *   - If it does implement {@link Dangerous}, warningLevel does not exceed 1.
+     *   - It is of type {@link Trash}.
+     *
+     * @param item the item to evaluate
+     * @return {@code true} if the item can safely be added to the backpack;
+     *         {@code false} otherwise
      */
+    @StudentImplementationRequired
+    private boolean isItemSafeToPick(Item item) {
+        if(!(item instanceof Trash)){
+            return false;
+        }
+
+        if (item instanceof Dangerous dangerousItem) {
+            return dangerousItem.getWarningLevel() <= 1;
+        }
+
+        return true;
+    }
+
     @Override
-    @DoNotTouch
+    @StudentCreationRequired
     public void collect() {
         Item item = scanItemOnCurrentField();
 
         if (isItemSafeToPick(item)) {
             if(addItems(item))
-                World.getGlobalWorld().removeFieldEntity(item);
+                removeItemFromWorld(item);
         }
     }
 
@@ -52,7 +71,7 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
         int length = backpack.length;
 
         if(hasWeightCapacityFor(items))
-            extendBackpack(items);
+            backpack = extendBackpack(backpack, items);
         else return false;
 
         for (int i = 0; i < items.length; i++) {
@@ -62,27 +81,9 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
         return true;
     }
 
-    /**
-     * Extends the backpack array by the exact number of provided items.
-     * The additional slots are appended to the end of the array.
-     *
-     * @param items the items used to determine how many additional slots to add to the backpack
-     *              (their values are not copied here)
-     */
-    @DoNotTouch
-    private void extendBackpack(Item... items){
-        Item[] tmp = new Item[backpack.length + items.length];
-
-        for(int i = 0; i < backpack.length; i++){
-            tmp[i] = backpack[i];
-        }
-
-        backpack = tmp;
-    }
-
     @StudentCreationRequired
     @Override
-    public boolean remove(Item item) {
+    public boolean removeItem(Item item) {
         return false;
     }
 
@@ -93,25 +94,29 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
     }
 
     /**
-     * Determines whether a given field entity is safe to pick up.
-     * An entity is considered safe if all the following conditions hold:
-     *   - If it does implement {@link Dangerous}, warningLevel does not exceed 1.
-     *   - It is of type {@link Trash}.
+     * Extends the backpack array by the exact number of provided items.
+     * The additional slots are appended to the end of the array.
      *
-     * @param entity the field entity to evaluate
-     * @return {@code true} if the entity can safely be added to the backpack;
-     *         {@code false} otherwise
+     * @param items the items used to determine how many additional slots to add to the backpack
+     *              (their values are not copied here)
      */
-    @StudentImplementationRequired
-    private boolean isItemSafeToPick(FieldEntity entity) {
-        if(!(entity instanceof Trash)){
-            return false;
+    @DoNotTouch
+    private Item[] extendBackpack(Item[] backpack, Item... items){
+        Item[] tmp = new Item[backpack.length + items.length];
+
+        for(int i = 0; i < backpack.length; i++){
+            tmp[i] = backpack[i];
         }
 
-        if (entity instanceof Dangerous item) {
-            return item.getWarningLevel() <= 1;
-        }
+        return tmp;
+    }
 
-        return true;
+    /**
+     * removes an item from the world
+     * @param item the item to remove
+     */
+    @DoNotTouch
+    private void removeItemFromWorld(Item item){
+        World.getGlobalWorld().removeFieldEntity(item);
     }
 }

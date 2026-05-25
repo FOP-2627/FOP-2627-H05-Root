@@ -16,11 +16,13 @@ public class Banana extends Trash implements Recyclable {
         super(x, y);
     }
 
+    @StudentCreationRequired
     @Override
     public RecyclingType getRecyclingType() {
         return RecyclingType.BIO;
     }
 
+    @StudentCreationRequired
     @Override
     public int getWeight() {
         return 3;

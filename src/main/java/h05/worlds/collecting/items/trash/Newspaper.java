@@ -11,11 +11,13 @@ public class Newspaper extends Trash implements Recyclable {
         super(x, y);
     }
 
+    @StudentCreationRequired
     @Override
     public int getWeight() {
         return 1;
     }
 
+    @StudentCreationRequired
     @Override
     public RecyclingType getRecyclingType() {
         return RecyclingType.PAPER;

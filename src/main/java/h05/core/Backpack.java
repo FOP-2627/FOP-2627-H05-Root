@@ -29,16 +29,9 @@ public interface Backpack{
         return getCurrentWeight() + totalWeight <= MAX_WEIGHT_CAPACITY;
     }
 
-
     boolean addItems(Item... items);
 
-    /**
-     * removes a specific item from the array.
-     *
-     * @param item the item to remove
-     * @return an array without the provided item
-     */
-    boolean remove(Item item);
+    boolean removeItem(Item item);
 
     Item[] getItems();
 }

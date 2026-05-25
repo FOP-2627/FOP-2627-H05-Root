@@ -15,11 +15,13 @@ public class Petrol extends Trash implements Flammable {
         super(x, y);
     }
 
+    @StudentCreationRequired
     @Override
     public int getWeight() {
         return 5;
     }
 
+    @StudentCreationRequired
     @Override
     public int getWarningLevel() {
         return 2;

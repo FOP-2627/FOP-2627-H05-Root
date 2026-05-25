@@ -14,6 +14,10 @@ public class Item extends FieldEntity {
         super(x, y);
     }
 
+    /**
+     * returns the type of the item
+     * @return type as String
+     */
     public String getTypeName(){
         return this.getClass().getSimpleName();
     }

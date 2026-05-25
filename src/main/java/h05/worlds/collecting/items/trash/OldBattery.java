@@ -12,21 +12,25 @@ public class OldBattery extends Trash implements Toxic, Recyclable {
         super(x, y);
     }
 
+    @StudentCreationRequired
     @Override
     public int getWarningLevel() {
         return 1;
     }
 
+    @StudentCreationRequired
     @Override
     public String warning() {
         return "Could leak acid!";
     }
 
+    @StudentCreationRequired
     @Override
     public int getWeight() {
         return 2;
     }
 
+    @StudentCreationRequired
     @Override
     public RecyclingType getRecyclingType() {
         return RecyclingType.BATTERY;

@@ -19,6 +19,17 @@ public class RacingRobot extends BaseRobot implements GrippingArm {
         this.boosterListener = boosterListener;
     }
 
+    @StudentCreationRequired
+    @Override
+    public void collect() {
+        Item item = scanItemOnCurrentField();
+
+        if (item instanceof Booster) {
+            System.out.println("Booster found !");
+            boosterListener.boosterCollected(this, (Booster) item);
+        }
+    }
+
     @DoNotTouch
     public boolean isFrozen() {
         return frozenTurns > 0;
@@ -32,16 +43,5 @@ public class RacingRobot extends BaseRobot implements GrippingArm {
     @DoNotTouch
     public void tickStatus() {
         if (frozenTurns > 0) frozenTurns--;
-    }
-
-    @StudentCreationRequired
-    @Override
-    public void collect() {
-        Item item = scanItemOnCurrentField();
-
-        if (item instanceof Booster) {
-            System.out.println("Booster found !");
-            boosterListener.boosterCollected(this, (Booster) item);
-        }
     }
 }

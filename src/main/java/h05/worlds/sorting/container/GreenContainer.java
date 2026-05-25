@@ -1,6 +1,5 @@
 package h05.worlds.sorting.container;
 
-import h05.core.Item;
 import h05.worlds.collecting.items.trash.Trash;
 import h05.worlds.collecting.items.trash.types.Recyclable;
 import h05.worlds.collecting.items.trash.types.RecyclingType;

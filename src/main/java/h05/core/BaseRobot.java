@@ -1,9 +1,6 @@
 package h05.core;
 
-import fopbot.Direction;
-import fopbot.Robot;
-import fopbot.RobotFamily;
-import fopbot.World;
+import fopbot.*;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
 public abstract class BaseRobot extends Robot {
@@ -39,6 +36,7 @@ public abstract class BaseRobot extends Robot {
 
     /**
      * Returns the first Item found on the robot's current field.
+     *{@link #isOnItem()} should always be called beforehand.
      *
      * @return the first Item present on that field
      */
@@ -55,22 +53,13 @@ public abstract class BaseRobot extends Robot {
 
     /**
      * Returns the first Item found on the field directly in front of the robot.
+     * {@link #isItemInFront()} should always be called beforehand.
      *
-     * @return the first Item present on that field
+     * @return the first Item present directly in front of the robot.
      */
     @DoNotTouch
     public Item scanItemInFront() {
-        int x = getX();
-        int y = getY();
-
-        switch (getDirection()) {
-            case UP -> y += 1;
-            case RIGHT -> x += 1;
-            case DOWN -> y -= 1;
-            case LEFT -> x -= 1;
-        }
-
-        return World.getGlobalWorld().getField(x, y)
+        return getFieldInFront()
             .getEntities()
             .stream()
             .filter(e -> e instanceof Item)
@@ -90,4 +79,37 @@ public abstract class BaseRobot extends Robot {
             turnLeft();
         }
     }
+
+    /**
+     * checks whether at least one Item is present directly in front of the robot
+     *
+     * @return true if item is found, otherwise false
+     */
+    @DoNotTouch
+    public boolean isItemInFront(){
+        return getFieldInFront().getEntities().stream()
+            .anyMatch(Item.class::isInstance);
+    }
+
+    /**
+     * returns the field directly in front of the robot.
+     *
+     * @return the field
+     */
+    private Field getFieldInFront(){
+        int x = getX();
+        int y = getY();
+
+        switch (getDirection()) {
+            case UP -> y += 1;
+            case RIGHT -> x += 1;
+            case DOWN -> y -= 1;
+            case LEFT -> x -= 1;
+        }
+
+        return World.getGlobalWorld().getField(x, y);
+    }
+
+
+
 }

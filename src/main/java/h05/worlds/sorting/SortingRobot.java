@@ -25,6 +25,18 @@ public class SortingRobot extends BaseRobot implements Backpack {
     }
 
     /**
+     * Determines whether the given item can be disposed in the specified container.
+     *
+     * @param item      the item being checked for compatibility with the container
+     * @param container the target container for disposing of the item
+     * @return true if the item can be disposed of in this container, false otherwise
+     */
+    @StudentImplementationRequired
+    private boolean isCorrectContainer(Item item, TrashStorage container) {
+        return item instanceof Trash trash && container.accepts(trash);
+    }
+
+    /**
      * Attempts to add items to the backpack if the weight capacity allows it.
      *
      * @param items the items to be placed into the backpack
@@ -48,7 +60,7 @@ public class SortingRobot extends BaseRobot implements Backpack {
      */
     @DoNotTouch
     @Override
-    public boolean remove(Item item) {
+    public boolean removeItem(Item item) {
         for(int i = 0; i < backpack.length; i++){
             if(backpack[i] == item){
                 for(int j = i; j < backpack.length - 1; j++){
@@ -114,26 +126,14 @@ public class SortingRobot extends BaseRobot implements Backpack {
         for (int i = backpack.length - 1; i >= 0; i--) {
             Item item = backpack[i];
 
-            if (scanItemInFront() instanceof TrashStorage container) {
+            if (isItemInFront() && scanItemInFront() instanceof TrashStorage container) {
                 if (isCorrectContainer(item, container)) {
                     container.add(item);
-                    remove(item);
+                    removeItem(item);
                     System.out.println("Put " + item.getTypeName() + " into " + container.getClass().getSimpleName());
                 }
             }
         }
-    }
-
-    /**
-     * Determines whether the given item can be disposed in the specified container.
-     *
-     * @param item      the item being checked for compatibility with the container
-     * @param container the target container for disposing of the item
-     * @return true if the item can be disposed of in this container, false otherwise
-     */
-    @StudentImplementationRequired
-    private boolean isCorrectContainer(Item item, TrashStorage container) {
-        return item instanceof Trash trash && container.accepts(trash);
     }
 
     /**
