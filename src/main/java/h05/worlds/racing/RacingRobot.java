@@ -1,6 +1,7 @@
 package h05.worlds.racing;
 
 import h05.core.BaseRobot;
+import h05.core.GrippingArm;
 import h05.core.Item;
 import h05.worlds.racing.booster.Booster;
 import fopbot.Direction;
