@@ -16,7 +16,7 @@ public class Petrol extends Trash implements Flammable {
         super(x, y);
     }
 
-    @DoNotTouch
+    @StudentCreationRequired
     @Override
     public int getWeight() {
         return 5;

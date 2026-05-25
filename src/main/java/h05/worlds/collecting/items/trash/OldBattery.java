@@ -13,7 +13,7 @@ public class OldBattery extends Trash implements Toxic, Recyclable {
         super(x, y);
     }
 
-    @DoNotTouch
+    @StudentCreationRequired
     @Override
     public int getWeight() {
         return 2;

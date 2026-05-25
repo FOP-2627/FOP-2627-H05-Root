@@ -12,7 +12,7 @@ public class Newspaper extends Trash implements Recyclable {
         super(x, y);
     }
 
-    @DoNotTouch
+    @StudentCreationRequired
     @Override
     public int getWeight() {
         return 1;

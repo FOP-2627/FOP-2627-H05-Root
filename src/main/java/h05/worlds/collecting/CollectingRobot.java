@@ -54,7 +54,7 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
     }
 
     @Override
-    @StudentCreationRequired
+    @StudentImplementationRequired
     public void collect() {
         Item item = scanItemOnCurrentField();
 

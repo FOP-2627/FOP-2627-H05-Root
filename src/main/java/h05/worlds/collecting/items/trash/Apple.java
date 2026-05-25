@@ -16,7 +16,7 @@ public class Apple extends Trash implements Recyclable {
         super(x, y);
     }
 
-    @DoNotTouch
+    @StudentCreationRequired
     @Override
     public int getWeight() {
         return 3;
