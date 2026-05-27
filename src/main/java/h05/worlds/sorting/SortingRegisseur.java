@@ -11,6 +11,7 @@ import h05.worlds.sorting.container.TrashStorage;
 import fopbot.*;
 import org.jetbrains.annotations.NotNull;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 import java.util.Comparator;
 import java.util.Map;
@@ -38,7 +39,7 @@ public class SortingRegisseur extends BaseRegisseur {
      * Spawns the SortingRobot at position (0, 0) and pre-loads its backpack
      * with a fixed set of mixed trash items that represent the output of the collection phase from World 1.
      */
-    @DoNotTouch
+    @StudentImplementationRequired
     @Override
     protected void spawnRobots() {
         robot = new SortingRobot(0, 0, Direction.RIGHT);
