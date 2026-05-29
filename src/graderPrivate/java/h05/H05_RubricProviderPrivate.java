@@ -93,11 +93,11 @@ public class H05_RubricProviderPrivate implements RubricProvider {
     // H5.3
     private static final Criterion H5_3_1 = Criterion.builder()
         .shortDescription("H5.3.1 | Rucksack vorbereiten")
-        .maxPoints(1)
+        .maxPoints(2)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Das Attribut wurde korrekt erstellt und initialisiert. " +
-                "Das Interface wurde mit den Methoden getItem() und removeItem() korrekt implementiert.")
+            criterion("Das Attribut wurde korrekt erstellt und initialisiert."),
+            criterion("Das Interface wurde mit den Methoden getItem() und removeItem() korrekt implementiert.")
         )
         .build();
 
