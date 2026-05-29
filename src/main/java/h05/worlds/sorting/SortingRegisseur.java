@@ -42,7 +42,7 @@ public class SortingRegisseur extends BaseRegisseur {
     @StudentImplementationRequired
     @Override
     protected void spawnRobots() {
-        robot = new SortingRobot(0, 0, Direction.RIGHT);
+        robot = new SortingRobot(0, 0, Direction.RIGHT); // Do not touch
 
         robot.addItems(
             new Newspaper(0, 0),
