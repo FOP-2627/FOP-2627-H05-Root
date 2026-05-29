@@ -235,6 +235,6 @@ public class H05_RubricProviderPrivate implements RubricProvider {
 
     @Override
     public Rubric getRubric() {
-        return null;
+        return RUBRIC;
     }
 }
