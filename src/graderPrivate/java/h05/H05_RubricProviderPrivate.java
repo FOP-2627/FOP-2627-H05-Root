@@ -70,17 +70,19 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .minPoints(0)
         .addChildCriteria(
             criterion("Das Interface wurde korrekt erstellt. " +
-                "Die Methode wurde korrekt deklariert.")
+                "Die Methode wurde korrekt deklariert.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testGrippingArmInterface")))
         )
         .build();
 
     private static final Criterion H5_2_2 = Criterion.builder()
-        .shortDescription("H5.2.3 | Der Rucksack")
+        .shortDescription("H5.2.2 | Der Rucksack")
         .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
             criterion("Das Interface wurde korrekt erstellt. " +
-                "Alle Methoden wurden korrekt deklariert.")
+                "Alle Methoden wurden korrekt deklariert.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testBackpackInterfaceMethods")))
         )
         .build();
 
@@ -89,11 +91,16 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(5)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Die Konstante wurde korrekt erstellt und initialisiert."),
-            criterion("Zu getCurrentWeight: Der Typ wurde korrekt überprüft mit anschließendem Cast."),
-            criterion("Die Rückgabe von getCurrentWeight() ist korrekt."),
-            criterion("Zu getWeightCapacityFor: Der Typ wurde korrekt überprüft mit anschließendem Cast."),
-            criterion("Die Rückgabe von hasWeightCapacityFor() ist korrekt.")
+            criterion("Die Konstante wurde korrekt erstellt und initialisiert.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testBackpackCapacityConstant"))),
+            criterion("Zu getCurrentWeight: Der Typ wurde korrekt überprüft mit anschließendem Cast.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testGetCurrentWeightUsesTypeCheckAndCast"))),
+            criterion("Die Rückgabe von getCurrentWeight() ist korrekt.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testGetCurrentWeightReturnValue"))),
+            criterion("Zu getWeightCapacityFor: Der Typ wurde korrekt überprüft mit anschließendem Cast.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testHasWeightCapacityForUsesTypeCheckAndCast"))),
+            criterion("Die Rückgabe von hasWeightCapacityFor() ist korrekt.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testHasWeightCapacityForReturnValue")))
         )
         .build();
 
