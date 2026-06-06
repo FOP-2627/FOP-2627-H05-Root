@@ -21,7 +21,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .minPoints(0)
         .addChildCriteria(
             criterion(
-                "Die Enumeration wurde vollständig und korrekt erstellt.")
+                "Die Enumeration wurde vollständig und korrekt erstellt.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testRecyclingTypeEnum")))
             )
         .build();
 
@@ -30,9 +31,12 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(3)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Alle Interfaces wurden korrekt erstellt."),
-            criterion("Alle abstrakte Methoden wurden korrekt deklariert."),
-            criterion("Die Default-Methode wurde korrekt implementiert.")
+            criterion("Alle Interfaces wurden korrekt erstellt.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testTrashPropertyInterfacesExistAndInheritCorrectly"))),
+            criterion("Alle abstrakte Methoden wurden korrekt deklariert.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testTrashPropertyInterfaceMethods"))),
+            criterion("Die Default-Methode wurde korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testFlammableDefaultWarning")))
         )
         .build();
 
@@ -42,7 +46,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .minPoints(0)
         .addChildCriteria(
             criterion("Klasse Trash implementiert Collectible. " +
-                "Die Klasse Trash ist abstrakt und implementiert nicht die Methode aus dem Interface.")
+                "Die Klasse Trash ist abstrakt und implementiert nicht die Methode aus dem Interface.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testTrashIsCollectibleAndAbstract")))
         )
         .build();
 
@@ -51,8 +56,10 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(2)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Alle Klassen implementieren die korrekten Interfaces."),
-            criterion("Alle Methoden aller implementierten Interfaces wurden korrekt implementiert.")
+            criterion("Alle Klassen implementieren die korrekten Interfaces.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testConcreteTrashClassHierarchyAndInterfaces"))),
+            criterion("Alle Methoden aller implementierten Interfaces wurden korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testConcreteTrashMethodResults")))
         )
         .build();
 
