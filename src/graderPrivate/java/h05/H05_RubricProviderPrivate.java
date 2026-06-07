@@ -207,7 +207,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .addChildCriteria(
             criterion("Das Interface wurde korrekt erstellt. " +
                 "Die Methode wurde korrekt deklariert. " +
-                "Das Interface wird samt der Methode korrekt implementiert.")
+                "Das Interface wird samt der Methode korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testBoosterListenerInterfaceAndRegisseurImplementation")))
         )
         .build();
 
@@ -216,9 +217,12 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(3)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Das Objektattribut wird korrekt erstellt und über den Konstruktor initialisiert."),
-            criterion("Die Methode scanItemOnCurrentField wird aufgerufen."),
-            criterion("Die Methode boosterCollected wird korrekt mit this und Cast aufgerufen.")
+            criterion("Das Objektattribut wird korrekt erstellt und über den Konstruktor initialisiert.",
+                JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testRacingRobotListenerAttributeAndConstructor"))),
+            criterion("Die Methode scanItemOnCurrentField wird aufgerufen.",
+                JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testRacingRobotCollectInvokesScanItemOnCurrentField"))),
+            criterion("Die Methode boosterCollected wird korrekt mit this und Cast aufgerufen.",
+                JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testRacingRobotCollectInvokesBoosterCollectedWithThisAndCast")))
         )
         .build();
 
@@ -227,7 +231,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Der Konstruktoraufruf wurde korrekt angepasst.")
+            criterion("Der Konstruktoraufruf wurde korrekt angepasst.",
+                JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testSpawnRobotsUsesAdjustedRacingRobotConstructor")))
         )
         .build();
 
