@@ -157,9 +157,12 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(3)
         .minPoints(0)
         .addChildCriteria(
-            criterion("BrownContainer: Die Methode wurde korrekt implementiert."),
-            criterion("GreenContainer: Die Methode wurde korrekt implementiert."),
-            criterion("HazardContainer: Die Methode wurde korrekt implementiert.")
+            criterion("BrownContainer: Die Methode wurde korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testBrownContainerAcceptsOnlyBioTrash"))),
+            criterion("GreenContainer: Die Methode wurde korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testGreenContainerAcceptsOnlyPaperTrash"))),
+            criterion("HazardContainer: Die Methode wurde korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testHazardContainerAcceptsOnlyDangerousTrash")))
         )
         .build();
 
@@ -168,8 +171,10 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(2)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Parameter item wurde korrekt auf Typ Trash überprüft mit anschließendem Cast."),
-            criterion("accepts() von Container wurde korrekt aufgerufen.")
+            criterion("Parameter item wurde korrekt auf Typ Trash überprüft mit anschließendem Cast.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testIsCorrectContainerChecksItemForTrashWithCast"))),
+            criterion("accepts() von Container wurde korrekt aufgerufen.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testIsCorrectContainerInvokesAccepts")))
         )
         .build();
 
@@ -179,7 +184,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .minPoints(0)
         .addChildCriteria(
             criterion("Die Methode überschreibt das Objektattribut mit dem aktualen Parameter nur, " +
-                "wenn das maximale Tragegewicht nicht überschritten wird.")
+                "wenn das maximale Tragegewicht nicht überschritten wird.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testSortingRobotAddItemsOverwritesOnlyWithinCapacity")))
         )
         .build();
 
@@ -188,7 +194,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Die Methode addItems wird korrekt mit mindestens zwei Objekten von Typ Trash aufgerufen.")
+            criterion("Die Methode addItems wird korrekt mit mindestens zwei Objekten von Typ Trash aufgerufen.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testSortingRegisseurPacksBackpackWithAtLeastTwoTrashObjects")))
         )
         .build();
 
