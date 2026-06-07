@@ -1,0 +1,220 @@
+package h05;
+
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.tudalgo.algoutils.tutor.general.SpoonUtils;
+import spoon.reflect.code.CtConstructorCall;
+import spoon.reflect.code.CtInvocation;
+import spoon.reflect.declaration.CtClass;
+import spoon.reflect.declaration.CtField;
+import spoon.reflect.declaration.CtMethod;
+import spoon.reflect.declaration.CtType;
+import spoon.reflect.factory.Factory;
+import spoon.reflect.reference.CtTypeReference;
+import spoon.reflect.visitor.filter.TypeFilter;
+
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.Objects;
+import java.util.regex.Pattern;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public final class TestUtils {
+
+    private static Factory SPOON_FACTORY;
+    private static final Map<Class<?>, CtTypeReference<?>> SPOON_TYPE_CACHE = new HashMap<>();
+
+    private TestUtils() {
+    }
+
+    public static CtType<?> getSpoonType(Class<?> clazz) {
+        return getSpoonTypeRef(clazz).getTypeDeclaration();
+    }
+
+    public static CtMethod<?> getSpoonMethod(Class<?> clazz, String methodName, Class<?>... parameterTypes) {
+        CtType<?> ctType = getSpoonType(clazz);
+        CtTypeReference<?>[] parameterTypeRefs = Arrays.stream(parameterTypes)
+            .map(TestUtils::getSpoonTypeRef)
+            .toArray(CtTypeReference[]::new);
+        CtMethod<?> ctMethod = null;
+        try {
+            ctMethod = ctType.getMethod(methodName, parameterTypeRefs);
+        } catch (NoSuchElementException ignored) {
+            // Some Spoon versions throw here for non-public/protected methods instead of returning null.
+        }
+        if (ctMethod == null) {
+            ctMethod = ctType.getMethods()
+                .stream()
+                .filter(method -> methodName.equals(method.getSimpleName()))
+                .filter(method -> method.getParameters().size() == parameterTypeRefs.length)
+                .filter(method -> {
+                    for (int i = 0; i < parameterTypeRefs.length; i++) {
+                        if (!Objects.equals(
+                            method.getParameters().get(i).getType().getQualifiedName(),
+                            parameterTypeRefs[i].getQualifiedName()
+                        )) {
+                            return false;
+                        }
+                    }
+                    return true;
+                })
+                .findFirst()
+                .orElse(null);
+        }
+        assertNotNull(ctMethod, () -> "Die Methode %s.%s wurde nicht gefunden.".formatted(clazz.getSimpleName(), methodName));
+        return ctMethod;
+    }
+
+    public static CtField<?> getSpoonField(Class<?> clazz, String fieldName) {
+        CtField<?> field = getSpoonType(clazz).getField(fieldName);
+        assertNotNull(field, () -> "Das Attribut %s.%s wurde nicht gefunden.".formatted(clazz.getSimpleName(), fieldName));
+        return field;
+    }
+
+    public static void assertClassIsConcrete(Class<?> clazz) {
+        assertFalse(clazz.isInterface(), () -> clazz.getSimpleName() + " darf kein Interface sein.");
+        assertFalse(Modifier.isAbstract(clazz.getModifiers()), () -> clazz.getSimpleName() + " darf nicht abstrakt sein.");
+    }
+
+    public static void assertDeclaresMethod(Class<?> clazz, String methodName, Class<?> returnType, Class<?>... parameterTypes)
+        throws NoSuchMethodException {
+        var method = clazz.getDeclaredMethod(methodName, parameterTypes);
+        assertEquals(returnType, method.getReturnType(), () -> methodName + " hat den falschen Rückgabetyp.");
+    }
+
+    public static void assertHasInstanceOfWithCastOrPattern(CtMethod<?> method, Class<?> checkedType) {
+        String source = normalized(method);
+        String simpleName = checkedType.getSimpleName();
+        assertTrue(source.contains("instanceof " + simpleName),
+            () -> method.getSimpleName() + " prüft nicht mit instanceof auf " + simpleName + ".");
+        assertTrue(
+            source.contains("(" + simpleName + ")")
+                || Pattern.compile("instanceof\\s+" + Pattern.quote(simpleName) + "\\s+[A-Za-z_$][A-Za-z0-9_$]*")
+                .matcher(source)
+                .find(),
+            () -> method.getSimpleName() + " castet/bindet nach der Typprüfung nicht auf " + simpleName + "."
+        );
+    }
+
+    public static void assertInvokes(CtMethod<?> method, String invokedMethodName) {
+        boolean found = method.getElements(new TypeFilter<>(CtInvocation.class))
+            .stream()
+            .anyMatch(invocation -> invokedMethodName.equals(invocation.getExecutable().getSimpleName()));
+        assertTrue(found, () -> method.getSimpleName() + " ruft " + invokedMethodName + " nicht auf.");
+    }
+
+    public static void assertCreatesAtLeast(CtMethod<?> method, Class<?> createdType, int count) {
+        long actual = method.getElements(new TypeFilter<>(CtConstructorCall.class))
+            .stream()
+            .filter(call -> typeMatches(call.getType(), createdType))
+            .count();
+        assertTrue(actual >= count, () -> method.getSimpleName() + " erzeugt nicht mindestens " + count
+            + " Objekte vom Typ " + createdType.getSimpleName() + ".");
+    }
+
+    public static boolean hasConstructorCallWithArgumentCount(CtMethod<?> method, Class<?> createdType, int argumentCount) {
+        return method.getElements(new TypeFilter<>(CtConstructorCall.class))
+            .stream()
+            .filter(call -> typeMatches(call.getType(), createdType))
+            .anyMatch(call -> call.getArguments().size() == argumentCount);
+    }
+
+    public static int countConstructorCalls(Class<?> inspectedClass, String inspectedMethodName, Class<?> constructedClass,
+                                           String constructorDescriptor) {
+        String owner = org.objectweb.asm.Type.getInternalName(constructedClass);
+        return countMethodInvocations(inspectedClass, inspectedMethodName, owner, "<init>", constructorDescriptor);
+    }
+
+    public static int countMethodInvocations(Class<?> inspectedClass, String inspectedMethodName, Class<?> ownerClass,
+                                             String invokedMethodName, String methodDescriptor) {
+        return countMethodInvocations(
+            inspectedClass,
+            inspectedMethodName,
+            org.objectweb.asm.Type.getInternalName(ownerClass),
+            invokedMethodName,
+            methodDescriptor
+        );
+    }
+
+    public static int countMethodInvocations(Class<?> inspectedClass, String inspectedMethodName, String ownerInternalName,
+                                             String invokedMethodName, String methodDescriptor) {
+        int[] count = {0};
+        try {
+            String classResource = "/" + org.objectweb.asm.Type.getInternalName(inspectedClass) + ".class";
+            var inputStream = inspectedClass.getResourceAsStream(classResource);
+            assertNotNull(inputStream, () -> "Die Klassendatei " + classResource + " wurde nicht gefunden.");
+            ClassReader reader = new ClassReader(inputStream);
+            reader.accept(new ClassVisitor(Opcodes.ASM9) {
+                @Override
+                public MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] exceptions) {
+                    MethodVisitor visitor = super.visitMethod(access, name, descriptor, signature, exceptions);
+                    if (!inspectedMethodName.equals(name)) {
+                        return visitor;
+                    }
+                    return new MethodVisitor(Opcodes.ASM9, visitor) {
+                        @Override
+                        public void visitMethodInsn(int opcode, String owner, String name, String descriptor, boolean isInterface) {
+                            if (ownerInternalName.equals(owner)
+                                && invokedMethodName.equals(name)
+                                && methodDescriptor.equals(descriptor)) {
+                                count[0]++;
+                            }
+                            super.visitMethodInsn(opcode, owner, name, descriptor, isInterface);
+                        }
+                    };
+                }
+            }, 0);
+        } catch (Exception exception) {
+            fail("Bytecode von " + inspectedClass.getSimpleName() + " konnte nicht analysiert werden: " + exception.getMessage());
+        }
+        return count[0];
+    }
+
+    public static void assertImplementsInterface(Class<?> clazz, Class<?> interfaceClass) {
+        assertTrue(interfaceClass.isAssignableFrom(clazz),
+            () -> clazz.getSimpleName() + " implementiert " + interfaceClass.getSimpleName() + " nicht.");
+    }
+
+    public static void assertExtendsClass(Class<?> clazz, Class<?> superClass) {
+        assertTrue(superClass.isAssignableFrom(clazz),
+            () -> clazz.getSimpleName() + " erbt nicht von " + superClass.getSimpleName() + ".");
+    }
+
+    public static void assertField(Class<?> clazz, String name, Class<?> type, int requiredModifiers) throws NoSuchFieldException {
+        var field = clazz.getDeclaredField(name);
+        assertEquals(type, field.getType(), () -> "Das Attribut " + name + " hat den falschen Typ.");
+        assertTrue((field.getModifiers() & requiredModifiers) == requiredModifiers,
+            () -> "Das Attribut " + name + " hat nicht die erwarteten Modifier.");
+    }
+
+    public static String normalized(CtMethod<?> method) {
+        return method.toString().replaceAll("\\s+", " ");
+    }
+
+    private static boolean typeMatches(CtTypeReference<?> actual, Class<?> expected) {
+        return actual != null && expected.getName().equals(actual.getQualifiedName());
+    }
+
+    private static CtTypeReference<?> getSpoonTypeRef(Class<?> clazz) {
+        return SPOON_TYPE_CACHE.computeIfAbsent(clazz, cls -> {
+            if (cls.getName().startsWith("h05.")) {
+                CtType<?> ctType = SpoonUtils.getType(cls.getName());
+                if (SPOON_FACTORY == null) {
+                    SPOON_FACTORY = ctType.getFactory();
+                }
+                return ctType.getReference();
+            }
+            if (SPOON_FACTORY == null) {
+                CtType<?> ctType = SpoonUtils.getType("h05.core.Item");
+                SPOON_FACTORY = ctType.getFactory();
+            }
+            return SPOON_FACTORY.createCtTypeReference(clazz);
+        });
+    }
+}

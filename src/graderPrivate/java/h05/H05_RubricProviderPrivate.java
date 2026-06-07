@@ -21,7 +21,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .minPoints(0)
         .addChildCriteria(
             criterion(
-                "Die Enumeration wurde vollständig und korrekt erstellt.")
+                "Die Enumeration wurde vollständig und korrekt erstellt.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testRecyclingTypeEnum")))
             )
         .build();
 
@@ -30,9 +31,12 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(3)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Alle Interfaces wurden korrekt erstellt."),
-            criterion("Alle abstrakte Methoden wurden korrekt deklariert."),
-            criterion("Die Default-Methode wurde korrekt implementiert.")
+            criterion("Alle Interfaces wurden korrekt erstellt.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testTrashPropertyInterfacesExistAndInheritCorrectly"))),
+            criterion("Alle abstrakte Methoden wurden korrekt deklariert.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testTrashPropertyInterfaceMethods"))),
+            criterion("Die Default-Methode wurde korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testFlammableDefaultWarning")))
         )
         .build();
 
@@ -42,7 +46,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .minPoints(0)
         .addChildCriteria(
             criterion("Klasse Trash implementiert Collectible. " +
-                "Die Klasse Trash ist abstrakt und implementiert nicht die Methode aus dem Interface.")
+                "Die Klasse Trash ist abstrakt und implementiert nicht die Methode aus dem Interface.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testTrashIsCollectibleAndAbstract")))
         )
         .build();
 
@@ -51,8 +56,10 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(2)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Alle Klassen implementieren die korrekten Interfaces."),
-            criterion("Alle Methoden aller implementierten Interfaces wurden korrekt implementiert.")
+            criterion("Alle Klassen implementieren die korrekten Interfaces.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testConcreteTrashClassHierarchyAndInterfaces"))),
+            criterion("Alle Methoden aller implementierten Interfaces wurden korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H051TrashTypesTests.class.getDeclaredMethod("testConcreteTrashMethodResults")))
         )
         .build();
 
@@ -63,17 +70,19 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .minPoints(0)
         .addChildCriteria(
             criterion("Das Interface wurde korrekt erstellt. " +
-                "Die Methode wurde korrekt deklariert.")
+                "Die Methode wurde korrekt deklariert.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testGrippingArmInterface")))
         )
         .build();
 
     private static final Criterion H5_2_2 = Criterion.builder()
-        .shortDescription("H5.2.3 | Der Rucksack")
+        .shortDescription("H5.2.2 | Der Rucksack")
         .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
             criterion("Das Interface wurde korrekt erstellt. " +
-                "Alle Methoden wurden korrekt deklariert.")
+                "Alle Methoden wurden korrekt deklariert.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testBackpackInterfaceMethods")))
         )
         .build();
 
@@ -82,11 +91,16 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(5)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Die Konstante wurde korrekt erstellt und initialisiert."),
-            criterion("Zu getCurrentWeight: Der Typ wurde korrekt überprüft mit anschließendem Cast."),
-            criterion("Die Rückgabe von getCurrentWeight() ist korrekt."),
-            criterion("Zu getWeightCapacityFor: Der Typ wurde korrekt überprüft mit anschließendem Cast."),
-            criterion("Die Rückgabe von hasWeightCapacityFor() ist korrekt.")
+            criterion("Die Konstante wurde korrekt erstellt und initialisiert.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testBackpackCapacityConstant"))),
+            criterion("Zu getCurrentWeight: Der Typ wurde korrekt überprüft mit anschließendem Cast.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testGetCurrentWeightUsesTypeCheckAndCast"))),
+            criterion("Die Rückgabe von getCurrentWeight() ist korrekt.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testGetCurrentWeightReturnValue"))),
+            criterion("Zu getWeightCapacityFor: Der Typ wurde korrekt überprüft mit anschließendem Cast.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testHasWeightCapacityForUsesTypeCheckAndCast"))),
+            criterion("Die Rückgabe von hasWeightCapacityFor() ist korrekt.",
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testHasWeightCapacityForReturnValue")))
         )
         .build();
 
@@ -96,8 +110,10 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(2)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Das Attribut wurde korrekt erstellt und initialisiert."),
-            criterion("Das Interface wurde mit den Methoden getItem() und removeItem() korrekt implementiert.")
+            criterion("Das Attribut wurde korrekt erstellt und initialisiert.",
+                JUnitTestRef.ofMethod(() -> H053CollectingRobotTests.class.getDeclaredMethod("testBackpackAttributeAndInterfaceImplementation"))),
+            criterion("Das Interface wurde mit den Methoden getItem() und removeItem() korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H053CollectingRobotTests.class.getDeclaredMethod("testBackpackInitializationGetItemsAndRemoveItem")))
         )
         .build();
 
@@ -106,8 +122,10 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(2)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Das Array wird um die korrekte Anzahl erweitert."),
-            criterion("Das Array bekommt alle korrekten Werte zugewiesen.")
+            criterion("Das Array wird um die korrekte Anzahl erweitert.",
+                JUnitTestRef.ofMethod(() -> H053CollectingRobotTests.class.getDeclaredMethod("testAddItemsExtendsArrayByCorrectAmount"))),
+            criterion("Das Array bekommt alle korrekten Werte zugewiesen.",
+                JUnitTestRef.ofMethod(() -> H053CollectingRobotTests.class.getDeclaredMethod("testAddItemsAssignsCorrectValuesAndRejectsTooHeavyItems")))
         )
         .build();
 
@@ -116,8 +134,10 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(2)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Alle Gegenstände, die nicht Typ von Trash sind, werden gefiltert."),
-            criterion("Es werden genau die gefährlichen Gegenstände gefiltert, deren Warnlevel größer als 1 ist.")
+            criterion("Alle Gegenstände, die nicht Typ von Trash sind, werden gefiltert.",
+                JUnitTestRef.ofMethod(() -> H053CollectingRobotTests.class.getDeclaredMethod("testCollectFiltersNonTrashItems"))),
+            criterion("Es werden genau die gefährlichen Gegenstände gefiltert, deren Warnlevel größer als 1 ist.",
+                JUnitTestRef.ofMethod(() -> H053CollectingRobotTests.class.getDeclaredMethod("testCollectFiltersOnlyDangerousItemsWithWarningLevelGreaterThanOne")))
         )
         .build();
 
@@ -126,7 +146,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Die Methode wurde korrekt implementiert.")
+            criterion("Die Methode wurde korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H053CollectingRobotTests.class.getDeclaredMethod("testCollectMethodImplementation")))
         )
         .build();
 
@@ -136,9 +157,12 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(3)
         .minPoints(0)
         .addChildCriteria(
-            criterion("BrownContainer: Die Methode wurde korrekt implementiert."),
-            criterion("GreenContainer: Die Methode wurde korrekt implementiert."),
-            criterion("HazardContainer: Die Methode wurde korrekt implementiert.")
+            criterion("BrownContainer: Die Methode wurde korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testBrownContainerAcceptsOnlyBioTrash"))),
+            criterion("GreenContainer: Die Methode wurde korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testGreenContainerAcceptsOnlyPaperTrash"))),
+            criterion("HazardContainer: Die Methode wurde korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testHazardContainerAcceptsOnlyDangerousTrash")))
         )
         .build();
 
@@ -147,8 +171,10 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(2)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Parameter item wurde korrekt auf Typ Trash überprüft mit anschließendem Cast."),
-            criterion("accepts() von Container wurde korrekt aufgerufen.")
+            criterion("Parameter item wurde korrekt auf Typ Trash überprüft mit anschließendem Cast.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testIsCorrectContainerChecksItemForTrashWithCast"))),
+            criterion("accepts() von Container wurde korrekt aufgerufen.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testIsCorrectContainerInvokesAccepts")))
         )
         .build();
 
@@ -158,7 +184,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .minPoints(0)
         .addChildCriteria(
             criterion("Die Methode überschreibt das Objektattribut mit dem aktualen Parameter nur, " +
-                "wenn das maximale Tragegewicht nicht überschritten wird.")
+                "wenn das maximale Tragegewicht nicht überschritten wird.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testSortingRobotAddItemsOverwritesOnlyWithinCapacity")))
         )
         .build();
 
@@ -167,7 +194,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Die Methode addItems wird korrekt mit mindestens zwei Objekten von Typ Trash aufgerufen.")
+            criterion("Die Methode addItems wird korrekt mit mindestens zwei Objekten von Typ Trash aufgerufen.",
+                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testSortingRegisseurPacksBackpackWithAtLeastTwoTrashObjects")))
         )
         .build();
 
@@ -179,7 +207,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .addChildCriteria(
             criterion("Das Interface wurde korrekt erstellt. " +
                 "Die Methode wurde korrekt deklariert. " +
-                "Das Interface wird samt der Methode korrekt implementiert.")
+                "Das Interface wird samt der Methode korrekt implementiert.",
+                JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testBoosterListenerInterfaceAndRegisseurImplementation")))
         )
         .build();
 
@@ -188,9 +217,12 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(3)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Das Objektattribut wird korrekt erstellt und über den Konstruktor initialisiert."),
-            criterion("Die Methode scanItemOnCurrentField wird aufgerufen."),
-            criterion("Die Methode boosterCollected wird korrekt mit this und Cast aufgerufen.")
+            criterion("Das Objektattribut wird korrekt erstellt und über den Konstruktor initialisiert.",
+                JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testRacingRobotListenerAttributeAndConstructor"))),
+            criterion("Die Methode scanItemOnCurrentField wird aufgerufen.",
+                JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testRacingRobotCollectInvokesScanItemOnCurrentField"))),
+            criterion("Die Methode boosterCollected wird korrekt mit this und Cast aufgerufen.",
+                JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testRacingRobotCollectInvokesBoosterCollectedWithThisAndCast")))
         )
         .build();
 
@@ -199,7 +231,8 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Der Konstruktoraufruf wurde korrekt angepasst.")
+            criterion("Der Konstruktoraufruf wurde korrekt angepasst.",
+                JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testSpawnRobotsUsesAdjustedRacingRobotConstructor")))
         )
         .build();
 
