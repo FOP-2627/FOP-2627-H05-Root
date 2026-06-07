@@ -2,19 +2,14 @@ package h05.worlds.collecting;
 
 import fopbot.Direction;
 import fopbot.World;
-import h05.core.Backpack;
 import h05.core.BaseRobot;
-import h05.core.GrippingArm;
 import h05.core.Item;
 import h05.worlds.collecting.items.trash.Trash;
-import h05.worlds.collecting.items.trash.types.Dangerous;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
-public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm {
-
-    private Item[] backpack;
+public class CollectingRobot extends BaseRobot {
 
     /**
      * Constructs a new CollectingRobt at the specified position facing the given direction.
@@ -26,14 +21,12 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
      */
     public CollectingRobot(int x, int y, Direction direction) {
         super(x, y, direction);
-
-        backpack = new Item[0];
     }
 
     /**
      * Determines whether a given item is safe to pick up.
      * An item is considered safe if the following conditions hold:
-     * - If it does implement {@link Dangerous}, warningLevel does not exceed 1.
+     * - If it does implement Dangerous, warningLevel does not exceed 1.
      * - It is of type {@link Trash}.
      *
      * @param item the item to evaluate
@@ -42,54 +35,11 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
      */
     @StudentImplementationRequired
     private boolean isItemSafeToPick(Item item) {
-        if (!(item instanceof Trash)) {
-            return false;
-        }
-
-        if (item instanceof Dangerous dangerousItem) {
-            return dangerousItem.getWarningLevel() <= 1;
-        }
-
-        return true;
-    }
-
-    @Override
-    @StudentImplementationRequired
-    public void collect() {
-        Item item = scanItemOnCurrentField();
-
-        if (isItemSafeToPick(item)) {
-            if (addItems(item))
-                removeItemFromWorld(item);
-        }
-    }
-
-    @StudentCreationRequired
-    @Override
-    public boolean addItems(Item... items) {
-        int length = backpack.length;
-
-        if (hasWeightCapacityFor(items))
-            backpack = extendBackpack(backpack, items.length);
-        else return false;
-
-        for (int i = 0; i < items.length; i++) {
-            backpack[length + i] = items[i];
-        }
-
-        return true;
-    }
-
-    @StudentCreationRequired
-    @Override
-    public boolean removeItem(Item item) {
         return false;
     }
 
-    @StudentCreationRequired
-    @Override
-    public Item[] getItems() {
-        return backpack;
+    @StudentImplementationRequired
+    public void collect() {
     }
 
     /**

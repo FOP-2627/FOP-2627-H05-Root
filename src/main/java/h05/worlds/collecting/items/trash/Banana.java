@@ -1,12 +1,10 @@
 package h05.worlds.collecting.items.trash;
 
-import h05.worlds.collecting.items.trash.types.Recyclable;
-import h05.worlds.collecting.items.trash.types.RecyclingType;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
 @StudentCreationRequired
-public class Banana extends Trash implements Recyclable {
+public class Banana extends Trash {
     /**
      * Constructs a new {@code FieldEntity} at the specified (x, y) coordinates.
      *
@@ -16,17 +14,4 @@ public class Banana extends Trash implements Recyclable {
     public Banana(int x, int y) {
         super(x, y);
     }
-
-    @StudentCreationRequired
-    @Override
-    public int getWeight() {
-        return 3;
-    }
-
-    @StudentCreationRequired
-    @Override
-    public RecyclingType getRecyclingType() {
-        return RecyclingType.BIO;
-    }
-
 }

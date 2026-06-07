@@ -1,7 +1,6 @@
 package h05.worlds.sorting.container;
 
 import h05.worlds.collecting.items.trash.Trash;
-import h05.worlds.collecting.items.trash.types.Dangerous;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
@@ -23,7 +22,7 @@ public class HazardContainer extends TrashStorage {
     @StudentImplementationRequired
     @Override
     public boolean accepts(Trash trash) {
-        return trash instanceof Dangerous;
+        return false;
     }
 
     /**

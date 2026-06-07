@@ -20,7 +20,7 @@ import java.util.Map;
 /**
  * Sets up a world where robots compete in a race. The world contains boosters for the robots.
  */
-public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
+public class RacingRegisseur extends BaseRegisseur {
 
     // Constants describing the wall distance for each track ring
     private static final int MAIN_TRACK = 0;
@@ -40,12 +40,6 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     private RacingRobot winner;
 
 
-    @StudentCreationRequired
-    @Override
-    public void boosterCollected(RacingRobot robot, Booster booster) {
-        applyBooster(robot, booster, getOffsetForRobot(robot));
-    }
-
     /**
      * Spawns the participating robots at their starting positions.
      */
@@ -55,9 +49,9 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
 
         int initialY = DEFAULT_WORLD_HEIGHT / 2;
 
-        mainRobot = new RacingRobot(0, initialY, Direction.UP, RobotFamily.TRIANGLE_BLUE, this);
-        firstEnemy = new RacingRobot(1, initialY, Direction.UP, RobotFamily.SQUARE_ORANGE, this);
-        secondEnemy = new RacingRobot(2, initialY, Direction.UP, RobotFamily.SQUARE_PURPLE, this);
+        mainRobot = new RacingRobot(0, initialY, Direction.UP, RobotFamily.TRIANGLE_BLUE);
+        firstEnemy = new RacingRobot(1, initialY, Direction.UP, RobotFamily.SQUARE_ORANGE);
+        secondEnemy = new RacingRobot(2, initialY, Direction.UP, RobotFamily.SQUARE_PURPLE);
     }
 
     /**

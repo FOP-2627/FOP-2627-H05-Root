@@ -1,6 +1,5 @@
 package h05.worlds.sorting;
 
-import h05.core.Backpack;
 import h05.core.BaseRobot;
 import h05.core.Item;
 import h05.worlds.collecting.items.trash.Trash;
@@ -14,7 +13,7 @@ import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
  * A robot that carries a backpack of pre-collected trash items and sorts them
  * into the correct recycling containers placed in the world.
  */
-public class SortingRobot extends BaseRobot implements Backpack {
+public class SortingRobot extends BaseRobot {
 
     // Storage space inside the backpack. Belongs to a specific robot
     private Item[] backpack;
@@ -33,22 +32,7 @@ public class SortingRobot extends BaseRobot implements Backpack {
      */
     @StudentImplementationRequired
     private boolean isCorrectContainer(Item item, TrashStorage container) {
-        return item instanceof Trash trash && container.accepts(trash);
-    }
-
-    /**
-     * Attempts to add items to the backpack if the weight capacity allows it.
-     *
-     * @param items the items to be placed into the backpack
-     * @return true if there is enough capacity and items are added, false otherwise
-     */
-    @StudentCreationRequired
-    @Override
-    public boolean addItems(Item... items) {
-        if (hasWeightCapacityFor(items)) {
-            this.backpack = items;
-            return true;
-        } else return false;
+        return false;
     }
 
     /**
@@ -59,7 +43,6 @@ public class SortingRobot extends BaseRobot implements Backpack {
      * @return true if the item was found and removed, false if it wasn't in the backpack
      */
     @DoNotTouch
-    @Override
     public boolean removeItem(Item item) {
         for(int i = 0; i < backpack.length; i++){
             if(backpack[i] == item){
@@ -81,7 +64,6 @@ public class SortingRobot extends BaseRobot implements Backpack {
      * @return an array of items currently held by the robot, including null elements
      */
     @DoNotTouch
-    @Override
     public Item[] getItems() {
         return backpack;
     }

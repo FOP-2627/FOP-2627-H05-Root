@@ -1,8 +1,6 @@
 package h05.worlds.sorting.container;
 
 import h05.worlds.collecting.items.trash.Trash;
-import h05.worlds.collecting.items.trash.types.Recyclable;
-import h05.worlds.collecting.items.trash.types.RecyclingType;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
@@ -25,9 +23,7 @@ public class BrownContainer extends TrashStorage {
     @StudentImplementationRequired
     @Override
     public boolean accepts(Trash trash) {
-        if (trash instanceof Recyclable item) {
-            return item.getRecyclingType() == RecyclingType.BIO;
-        } else return false;
+        return false;
     }
 
     /**

@@ -4,7 +4,7 @@ import h05.core.Item;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 
 @DoNotTouch
-public abstract class Trash extends Item implements Collectible{
+public abstract class Trash extends Item {
 
     /**
      * Constructs a new {@code FieldEntity} if type Trash at the specified (x, y) coordinates.
