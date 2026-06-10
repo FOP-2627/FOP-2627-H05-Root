@@ -64,8 +64,7 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Das Interface wurde korrekt erstellt. " +
-                "Die Methode wurde korrekt deklariert.",
+            criterion("Das Interface wurde korrekt erstellt und die Methode wurde korrekt deklariert.",
                 JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testGrippingArmInterface")))
         )
         .build();
@@ -75,8 +74,7 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Das Interface wurde korrekt erstellt. " +
-                "Alle Methoden wurden korrekt deklariert.",
+            criterion("Das Interface wurde korrekt erstellt und alle Methoden wurden korrekt deklariert.",
                 JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testBackpackInterfaceMethods")))
         )
         .build();

@@ -92,7 +92,7 @@ public final class TestUtils {
         assertFalse(Modifier.isAbstract(clazz.getModifiers()), () -> clazz.getSimpleName() + " darf nicht abstrakt sein.");
     }
 
-    public static void assertDeclaresMethod(Class<?> clazz, String methodName, Class<?> returnType, Class<?>... parameterTypes) {
+    public static Method assertDeclaresMethod(Class<?> clazz, String methodName, Class<?> returnType, Class<?>... parameterTypes) {
         Method method = null;
         try {
             method = clazz.getDeclaredMethod(methodName, parameterTypes);
@@ -102,6 +102,7 @@ public final class TestUtils {
                 .collect(Collectors.joining(", "))), e);
         }
         assertEquals(returnType, method.getReturnType(), () -> methodName + " hat den falschen Rückgabetyp.");
+        return method;
     }
 
     public static void assertHasInstanceOfWithCastOrPattern(CtMethod<?> method, Class<?> checkedType) {
