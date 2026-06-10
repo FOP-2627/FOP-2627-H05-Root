@@ -5,9 +5,12 @@ import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 import org.tudalgo.algoutils.tutor.general.SpoonUtils;
+import org.tudalgo.algoutils.tutor.general.match.Matcher;
+import org.tudalgo.algoutils.tutor.general.reflections.BasicPackageLink;
+import org.tudalgo.algoutils.tutor.general.reflections.PackageLink;
+import org.tudalgo.algoutils.tutor.general.reflections.TypeLink;
 import spoon.reflect.code.CtConstructorCall;
 import spoon.reflect.code.CtInvocation;
-import spoon.reflect.declaration.CtClass;
 import spoon.reflect.declaration.CtField;
 import spoon.reflect.declaration.CtMethod;
 import spoon.reflect.declaration.CtType;
@@ -15,13 +18,11 @@ import spoon.reflect.factory.Factory;
 import spoon.reflect.reference.CtTypeReference;
 import spoon.reflect.visitor.filter.TypeFilter;
 
+import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.NoSuchElementException;
-import java.util.Objects;
+import java.util.*;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -29,8 +30,17 @@ public final class TestUtils {
 
     private static Factory SPOON_FACTORY;
     private static final Map<Class<?>, CtTypeReference<?>> SPOON_TYPE_CACHE = new HashMap<>();
+    private static final PackageLink H05_PACKAGE_LINK = BasicPackageLink.of("h05", true);
+    private static final Map<String, TypeLink> TYPE_LINKS = new HashMap<>();
 
-    private TestUtils() {
+    public static final double MIN_SIMILARITY = 0.80;
+
+    private TestUtils() {}
+
+    public static TypeLink typeLookup(String name) {
+        TypeLink typeLink = TYPE_LINKS.computeIfAbsent(name, TestUtils::getTypeLink);
+        assertNotNull(typeLink, "Could not find type " + name);
+        return typeLink;
     }
 
     public static CtType<?> getSpoonType(Class<?> clazz) {
@@ -82,9 +92,15 @@ public final class TestUtils {
         assertFalse(Modifier.isAbstract(clazz.getModifiers()), () -> clazz.getSimpleName() + " darf nicht abstrakt sein.");
     }
 
-    public static void assertDeclaresMethod(Class<?> clazz, String methodName, Class<?> returnType, Class<?>... parameterTypes)
-        throws NoSuchMethodException {
-        var method = clazz.getDeclaredMethod(methodName, parameterTypes);
+    public static void assertDeclaresMethod(Class<?> clazz, String methodName, Class<?> returnType, Class<?>... parameterTypes) {
+        Method method = null;
+        try {
+            method = clazz.getDeclaredMethod(methodName, parameterTypes);
+        } catch (NoSuchMethodException e) {
+            fail("Method %s(%s) does not exist".formatted(methodName, Arrays.stream(parameterTypes)
+                .map(Class::getName)
+                .collect(Collectors.joining(", "))), e);
+        }
         assertEquals(returnType, method.getReturnType(), () -> methodName + " hat den falschen Rückgabetyp.");
     }
 
@@ -189,12 +205,16 @@ public final class TestUtils {
     public static void assertField(Class<?> clazz, String name, Class<?> type, int requiredModifiers) throws NoSuchFieldException {
         var field = clazz.getDeclaredField(name);
         assertEquals(type, field.getType(), () -> "Das Attribut " + name + " hat den falschen Typ.");
-        assertTrue((field.getModifiers() & requiredModifiers) == requiredModifiers,
-            () -> "Das Attribut " + name + " hat nicht die erwarteten Modifier.");
+        assertEquals(field.getModifiers() & requiredModifiers, requiredModifiers, () ->
+            "Das Attribut " + name + " hat nicht die erwarteten Modifier.");
     }
 
     public static String normalized(CtMethod<?> method) {
         return method.toString().replaceAll("\\s+", " ");
+    }
+
+    private static TypeLink getTypeLink(String typeName) {
+        return H05_PACKAGE_LINK.getType(Matcher.of(typeLink -> typeLink.reflection().getName().equals(typeName)));
     }
 
     private static boolean typeMatches(CtTypeReference<?> actual, Class<?> expected) {

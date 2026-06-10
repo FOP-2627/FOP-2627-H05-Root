@@ -1,14 +1,9 @@
 package h05;
 
-import h05.worlds.sorting.container.GreenContainer;
-import h05.worlds.sorting.container.HazardContainer;
-import org.objectweb.asm.*;
 import org.sourcegrade.jagr.api.rubric.Criterion;
 import org.sourcegrade.jagr.api.rubric.JUnitTestRef;
 import org.sourcegrade.jagr.api.rubric.Rubric;
 import org.sourcegrade.jagr.api.rubric.RubricProvider;
-import org.sourcegrade.jagr.api.testing.ClassTransformer;
-import org.sourcegrade.jagr.api.testing.RubricConfiguration;
 
 import static org.tudalgo.algoutils.tutor.general.jagr.RubricUtils.criterion;
 

@@ -4,6 +4,10 @@ import h05.worlds.collecting.items.trash.*;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.sourcegrade.jagr.api.rubric.TestForSubmission;
+import org.tudalgo.algoutils.tutor.general.assertions.Assertions2;
+import org.tudalgo.algoutils.tutor.general.assertions.actual.Actual;
+import org.tudalgo.algoutils.tutor.general.assertions.expected.Expected;
+import org.tudalgo.algoutils.tutor.general.match.MatchingUtils;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Modifier;
@@ -12,13 +16,14 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.emptyContext;
 
 @TestForSubmission
 public class H051TrashTypesTests {
 
     @Test
     @Tag("H5.1.1")
-    public void testRecyclingTypeEnum() throws ClassNotFoundException {
+    public void testRecyclingTypeEnum() {
         Class<?> recyclingTypeClass = recyclingTypeClass();
         assertTrue(recyclingTypeClass.isEnum(), "RecyclingType muss eine Enumeration sein.");
         assertEquals(
@@ -32,7 +37,7 @@ public class H051TrashTypesTests {
 
     @Test
     @Tag("H5.1.2")
-    public void testTrashPropertyInterfacesExistAndInheritCorrectly() throws ClassNotFoundException {
+    public void testTrashPropertyInterfacesExistAndInheritCorrectly() {
         Class<?> dangerous = dangerousClass();
         Class<?> toxic = toxicClass();
         Class<?> flammable = flammableClass();
@@ -49,7 +54,7 @@ public class H051TrashTypesTests {
 
     @Test
     @Tag("H5.1.2")
-    public void testTrashPropertyInterfaceMethods() throws NoSuchMethodException, ClassNotFoundException {
+    public void testTrashPropertyInterfaceMethods() {
         TestUtils.assertDeclaresMethod(dangerousClass(), "getWarningLevel", int.class);
         TestUtils.assertDeclaresMethod(dangerousClass(), "warning", String.class);
         TestUtils.assertDeclaresMethod(recyclableClass(), "getRecyclingType", recyclingTypeClass());
@@ -66,15 +71,22 @@ public class H051TrashTypesTests {
         Object flammable = Proxy.newProxyInstance(
             flammableInterface.getClassLoader(),
             new Class<?>[]{flammableInterface},
-            (proxy, method, args) -> InvocationHandler.invokeDefault(proxy, method, args)
+            InvocationHandler::invokeDefault
         );
-        assertEquals("This can burst into flames easily!", warning.invoke(flammable),
-            "Flammable.warning() gibt nicht den geforderten String zurück.");
+        String expected = "This can burst into flames easily!";
+        String actual = (String) warning.invoke(flammable);
+
+        if (MatchingUtils.similarity(expected, actual) < TestUtils.MIN_SIMILARITY) {
+            Assertions2.fail(Expected.of(expected), Actual.of(actual, false), emptyContext(),
+                r -> "Flammable.warning() gibt nicht den geforderten String zurück.");
+        }
     }
 
     @Test
     @Tag("H5.1.3")
-    public void testTrashIsCollectibleAndAbstract() throws NoSuchMethodException, ClassNotFoundException {
+    public void testTrashIsCollectibleAndAbstract() {
+        assertDoesNotThrow(() -> collectibleClass().getDeclaredMethod("getWeight"),
+            "Collectible besitzt keine Methode getWeight()");
         TestUtils.assertImplementsInterface(Trash.class, collectibleClass());
         assertTrue(Modifier.isAbstract(Trash.class.getModifiers()), "Trash muss abstrakt sein.");
         assertThrows(NoSuchMethodException.class, () -> Trash.class.getDeclaredMethod("getWeight"),
@@ -83,7 +95,7 @@ public class H051TrashTypesTests {
 
     @Test
     @Tag("H5.1.4")
-    public void testConcreteTrashClassHierarchyAndInterfaces() throws ClassNotFoundException {
+    public void testConcreteTrashClassHierarchyAndInterfaces() {
         assertTrashClass(Apple.class, recyclableClass());
         assertTrashClass(Banana.class, recyclableClass());
         assertTrashClass(Newspaper.class, recyclableClass());
@@ -102,8 +114,12 @@ public class H051TrashTypesTests {
         OldBattery oldBattery = new OldBattery(0, 0);
         assertEquals(1, oldBattery.getClass().getDeclaredMethod("getWarningLevel").invoke(oldBattery),
             "OldBattery hat das falsche WarningLevel.");
-        assertEquals("Could leak acid!", oldBattery.getClass().getDeclaredMethod("warning").invoke(oldBattery),
-            "OldBattery.warning() gibt den falschen String zurück.");
+        String oldBatteryExpected = "Could leak acid!";
+        String oldBatteryActual = (String) oldBattery.getClass().getDeclaredMethod("warning").invoke(oldBattery);
+        if (MatchingUtils.similarity(oldBatteryExpected, oldBatteryActual) < TestUtils.MIN_SIMILARITY) {
+            Assertions2.fail(Expected.of(oldBatteryExpected), Actual.of(oldBatteryActual, false), emptyContext(),
+                r -> "OldBattery.warning() gibt den falschen String zurück.");
+        }
 
         Petrol petrol = new Petrol(0, 0);
         assertEquals(5, petrol.getClass().getDeclaredMethod("getWeight").invoke(petrol),
@@ -111,8 +127,12 @@ public class H051TrashTypesTests {
         assertEquals(2, petrol.getClass().getDeclaredMethod("getWarningLevel").invoke(petrol),
             "Petrol hat das falsche WarningLevel.");
         assertTrue(flammableClass().isInstance(petrol), "Petrol muss Flammable implementieren.");
-        assertEquals("This can burst into flames easily!", flammableClass().getDeclaredMethod("warning").invoke(petrol),
-            "Petrol muss die Default-Warnung verwenden.");
+        String petrolExpected = "This can burst into flames easily!";
+        String petrolActual = (String) flammableClass().getDeclaredMethod("warning").invoke(petrol);
+        if (MatchingUtils.similarity(petrolExpected, petrolActual) < TestUtils.MIN_SIMILARITY) {
+            Assertions2.fail(Expected.of(petrolExpected), Actual.of(petrolActual, false), emptyContext(),
+                r -> "Petrol muss die Default-Warnung verwenden.");
+        }
     }
 
     private static void assertTrashClass(Class<? extends Trash> clazz, Class<?>... interfaces) {
@@ -134,27 +154,27 @@ public class H051TrashTypesTests {
             trash.getClass().getSimpleName() + " hat den falschen RecyclingType.");
     }
 
-    private static Class<?> recyclingTypeClass() throws ClassNotFoundException {
-        return Class.forName("h05.worlds.collecting.items.trash.types.RecyclingType");
+    private static Class<?> recyclingTypeClass() {
+        return TestUtils.typeLookup("h05.worlds.collecting.items.trash.types.RecyclingType").reflection();
     }
 
-    private static Class<?> dangerousClass() throws ClassNotFoundException {
-        return Class.forName("h05.worlds.collecting.items.trash.types.Dangerous");
+    private static Class<?> dangerousClass() {
+        return TestUtils.typeLookup("h05.worlds.collecting.items.trash.types.Dangerous").reflection();
     }
 
-    private static Class<?> toxicClass() throws ClassNotFoundException {
-        return Class.forName("h05.worlds.collecting.items.trash.types.Toxic");
+    private static Class<?> toxicClass() {
+        return TestUtils.typeLookup("h05.worlds.collecting.items.trash.types.Toxic").reflection();
     }
 
-    private static Class<?> flammableClass() throws ClassNotFoundException {
-        return Class.forName("h05.worlds.collecting.items.trash.types.Flammable");
+    private static Class<?> flammableClass() {
+        return TestUtils.typeLookup("h05.worlds.collecting.items.trash.types.Flammable").reflection();
     }
 
-    private static Class<?> recyclableClass() throws ClassNotFoundException {
-        return Class.forName("h05.worlds.collecting.items.trash.types.Recyclable");
+    private static Class<?> recyclableClass() {
+        return TestUtils.typeLookup("h05.worlds.collecting.items.trash.types.Recyclable").reflection();
     }
 
-    private static Class<?> collectibleClass() throws ClassNotFoundException {
-        return Class.forName("h05.worlds.collecting.items.trash.Collectible");
+    private static Class<?> collectibleClass() {
+        return TestUtils.typeLookup("h05.worlds.collecting.items.trash.Collectible").reflection();
     }
 }
