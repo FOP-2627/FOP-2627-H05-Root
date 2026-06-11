@@ -32,7 +32,7 @@ public class H053CollectingRobotTests {
 
     @Test
     @Tag("H5.3.1")
-    public void testBackpackAttributeAndInterfaceImplementation() throws NoSuchFieldException, ClassNotFoundException {
+    public void testBackpackAttributeAndInterfaceImplementation() throws NoSuchFieldException {
         TestUtils.assertField(CollectingRobot.class, "backpack", Item[].class, Modifier.PRIVATE);
         TestUtils.assertImplementsInterface(CollectingRobot.class, backpackClass());
     }
@@ -153,11 +153,11 @@ public class H053CollectingRobotTests {
         return (boolean) method.invoke(robot, item);
     }
 
-    private static Class<?> backpackClass() throws ClassNotFoundException {
-        return Class.forName("h05.core.Backpack");
+    private static Class<?> backpackClass() {
+        return TestUtils.typeLookup("h05.core.Backpack").reflection();
     }
 
-    private static Class<?> grippingArmClass() throws ClassNotFoundException {
-        return Class.forName("h05.core.GrippingArm");
+    private static Class<?> grippingArmClass() {
+        return TestUtils.typeLookup("h05.core.GrippingArm").reflection();
     }
 }
