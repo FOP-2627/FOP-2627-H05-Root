@@ -217,11 +217,11 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     @DoNotTouch
     @Override
     protected void onFinish() {
-        System.out.println("The race is over !");
+        System.out.println("The race is over!");
         if (winner == null) return;
 
         if (winner.equals(mainRobot)) {
-            System.out.println("You won !!!");
+            System.out.println("You won!!!");
         } else {
             System.out.println("Oh no, you lost :(");
         }

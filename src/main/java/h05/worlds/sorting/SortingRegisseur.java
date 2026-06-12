@@ -66,7 +66,7 @@ public class SortingRegisseur extends BaseRegisseur {
     @DoNotTouch
     @Override
     protected void onFinish() {
-        System.out.println("Sorting process is over !");
+        System.out.println("The sorting process is over!");
     }
 
 

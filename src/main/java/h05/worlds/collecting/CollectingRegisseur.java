@@ -81,7 +81,7 @@ public class CollectingRegisseur extends BaseRegisseur {
     @DoNotTouch
     @Override
     protected void onFinish() {
-        System.out.println("Phu, it was hard start !");
+        System.out.println("The collecting process is over!");
     }
 
 
