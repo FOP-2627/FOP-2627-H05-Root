@@ -167,12 +167,10 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .build();
 
     private static final Criterion H5_4_2 = Criterion.builder()
-        .shortDescription("H5.4.2 | Zutritt nur für passenden Müll")
-        .maxPoints(2)
+        .shortDescription("H5.4.2 | Gehört das hier rein?")
+        .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Parameter item wurde korrekt auf Typ Trash überprüft mit anschließendem Cast.",
-                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testIsCorrectContainerChecksItemForTrashWithCast"))),
             criterion("accepts() von Container wurde korrekt aufgerufen.",
                 JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testIsCorrectContainerInvokesAccepts")))
         )

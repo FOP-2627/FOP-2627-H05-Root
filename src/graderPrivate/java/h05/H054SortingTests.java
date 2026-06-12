@@ -61,15 +61,6 @@ public class H054SortingTests {
 
     @Test
     @Tag("H5.4.2")
-    public void testIsCorrectContainerChecksItemForTrashWithCast() {
-        TestUtils.assertHasInstanceOfWithCastOrPattern(
-            TestUtils.getSpoonMethod(SortingRobot.class, "isCorrectContainer", Item.class, TrashStorage.class),
-            Trash.class
-        );
-    }
-
-    @Test
-    @Tag("H5.4.2")
     public void testIsCorrectContainerInvokesAccepts() {
         TestUtils.assertInvokes(
             TestUtils.getSpoonMethod(SortingRobot.class, "isCorrectContainer", Item.class, TrashStorage.class),
