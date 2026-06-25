@@ -12,6 +12,7 @@ public class Petrol extends Trash implements Flammable {
      * @param x the initial x-coordinate of this entity
      * @param y the initial y-coordinate of this entity
      */
+    @DoNotTouch
     public Petrol(int x, int y) {
         super(x, y);
     }
