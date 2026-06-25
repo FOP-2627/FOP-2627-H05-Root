@@ -256,9 +256,9 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     @DoNotTouch
     private int getDrawingPriority(@NotNull FieldEntity entity) {
         return switch (entity) {
-            case Track t -> 0;
-            case Booster b -> 1;
-            case Robot r -> 2;
+            case Track ignored -> 0;
+            case Booster ignored -> 1;
+            case Robot ignored -> 2;
             default -> -1;
         };
     }

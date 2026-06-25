@@ -173,10 +173,10 @@ public class CollectingRegisseur extends BaseRegisseur {
     @DoNotTouch
     private int getDrawingPriority(@NotNull FieldEntity entity) {
         return switch (entity) {
-            case Trash w -> 0;
-            case TrashStorage ts -> 1;
-            case Item i -> 3;
-            case Robot r -> 4;
+            case Trash ignored -> 0;
+            case TrashStorage ignored -> 1;
+            case Item ignored -> 3;
+            case Robot ignored -> 4;
             default -> -1;
         };
     }
