@@ -109,8 +109,8 @@ public class SortingRegisseur extends BaseRegisseur {
     @DoNotTouch
     private int getDrawingPriority(@NotNull FieldEntity entity) {
         return switch (entity) {
-            case TrashStorage i -> 0;
-            case Robot r -> 2;
+            case TrashStorage ignored -> 0;
+            case Robot ignored -> 2;
             default -> -1;
         };
     }

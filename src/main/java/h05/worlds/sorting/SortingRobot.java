@@ -94,6 +94,7 @@ public class SortingRobot extends BaseRobot implements Backpack {
     private void shrinkBackpack() {
         Item[] tmp = new Item[backpack.length - 1];
 
+        //noinspection ManualArrayCopy we want to keep template code easy to understand for students
         for (int i = 0; i < tmp.length; i++) {
             tmp[i] = backpack[i];
         }

@@ -102,6 +102,7 @@ public class CollectingRobot extends BaseRobot implements Backpack, GrippingArm 
     private Item[] extendBackpack(Item[] backpack, int length) {
         Item[] tmp = new Item[backpack.length + length];
 
+        //noinspection ManualArrayCopy we want to keep template code easy to understand for students
         for (int i = 0; i < backpack.length; i++) {
             tmp[i] = backpack[i];
         }

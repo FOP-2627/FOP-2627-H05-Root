@@ -18,6 +18,7 @@ public class BrownContainer extends TrashStorage {
      * @param x the initial x-coordinate of this entity
      * @param y the initial y-coordinate of this entity
      */
+    @DoNotTouch
     public BrownContainer(int x, int y) {
         super(x, y);
     }

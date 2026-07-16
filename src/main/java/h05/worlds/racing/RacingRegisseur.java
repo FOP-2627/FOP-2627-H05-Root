@@ -256,32 +256,30 @@ public class RacingRegisseur extends BaseRegisseur implements BoosterListener {
     @DoNotTouch
     private int getDrawingPriority(@NotNull FieldEntity entity) {
         return switch (entity) {
-            case Track t -> 0;
-            case Booster b -> 1;
-            case Robot r -> 2;
+            case Track ignored -> 0;
+            case Booster ignored -> 1;
+            case Robot ignored -> 2;
             default -> -1;
         };
     }
 
     @DoNotTouch
     private void buildTrackRing(int offset) {
-        int minX = offset;
         int maxX = DEFAULT_WORLD_WIDTH - 1 - offset;
-        int minY = offset;
         int maxY = DEFAULT_WORLD_HEIGHT - 1 - offset;
 
-        World.getGlobalWorld().placeFieldEntity(new Track(minX, minY, TrackFamily.TURN_EN));
-        World.getGlobalWorld().placeFieldEntity(new Track(minX, maxY, TrackFamily.TURN_SE));
-        World.getGlobalWorld().placeFieldEntity(new Track(maxX, minY, TrackFamily.TURN_NW));
+        World.getGlobalWorld().placeFieldEntity(new Track(offset, offset, TrackFamily.TURN_EN));
+        World.getGlobalWorld().placeFieldEntity(new Track(offset, maxY, TrackFamily.TURN_SE));
+        World.getGlobalWorld().placeFieldEntity(new Track(maxX, offset, TrackFamily.TURN_NW));
         World.getGlobalWorld().placeFieldEntity(new Track(maxX, maxY, TrackFamily.TURN_WS));
 
-        for (int i = minX + 1; i < maxX; i++) {
-            World.getGlobalWorld().placeFieldEntity(new Track(minX, i, TrackFamily.STRAIGHT_V));
+        for (int i = offset + 1; i < maxX; i++) {
+            World.getGlobalWorld().placeFieldEntity(new Track(offset, i, TrackFamily.STRAIGHT_V));
             World.getGlobalWorld().placeFieldEntity(new Track(maxX, i, TrackFamily.STRAIGHT_V));
         }
 
-        for (int i = minY + 1; i < maxY; i++) {
-            World.getGlobalWorld().placeFieldEntity(new Track(i, minY, TrackFamily.STRAIGHT_H));
+        for (int i = offset + 1; i < maxY; i++) {
+            World.getGlobalWorld().placeFieldEntity(new Track(i, offset, TrackFamily.STRAIGHT_H));
             World.getGlobalWorld().placeFieldEntity(new Track(i, maxY, TrackFamily.STRAIGHT_H));
         }
     }

@@ -29,23 +29,6 @@ public abstract class BaseRegisseur {
     }
 
     /**
-     * Creates a world with a custom size.
-     * Note: worlds are generally designed to have a minimum size of 10.
-     *
-     * @param width     the width of the future world.
-     * @param height    the height of the future world.
-     */
-    @DoNotTouch
-    public BaseRegisseur(int width, int height){
-        this.world = World.getGlobalWorld();
-
-        DEFAULT_WORLD_WIDTH = width;
-        DEFAULT_WORLD_HEIGHT = height;
-
-        initWorld();
-    }
-
-    /**
      * Defines the sequence of operations to be executed in the world.
      * First, it registers the sprite rendering sequence, then sets up world objects.
      * After, it spawns robots and defines their execution logic.
@@ -109,12 +92,6 @@ public abstract class BaseRegisseur {
     @DoNotTouch
     protected void initWorld() {
         World.setSize(DEFAULT_WORLD_WIDTH, DEFAULT_WORLD_HEIGHT);
-        World.setVisible(true);
-    }
-
-    @DoNotTouch
-    protected void initWorld(int width, int height) {
-        World.setSize(width, height);
         World.setVisible(true);
     }
 }

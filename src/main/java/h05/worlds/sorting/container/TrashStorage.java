@@ -48,8 +48,4 @@ public abstract class TrashStorage extends Item {
         tmp[storage.length] = item;
         storage = tmp;
     }
-
-    public Item[] getStorage(){
-        return storage;
-    }
 }

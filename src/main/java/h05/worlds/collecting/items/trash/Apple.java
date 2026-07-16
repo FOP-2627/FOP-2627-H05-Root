@@ -12,6 +12,7 @@ public class Apple extends Trash implements Recyclable {
      * @param x the initial x-coordinate of this entity
      * @param y the initial y-coordinate of this entity
      */
+    @DoNotTouch
     public Apple(int x, int y) {
         super(x, y);
     }
