@@ -6,13 +6,11 @@ import fopbot.World;
 import h05.worlds.racing.RacingRegisseur;
 import h05.worlds.racing.RacingRobot;
 import h05.worlds.racing.booster.Booster;
-import h05.worlds.racing.booster.BoosterFamily;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.sourcegrade.jagr.api.rubric.TestForSubmission;
 
-import java.lang.reflect.Proxy;
 import java.lang.reflect.Modifier;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -30,7 +28,7 @@ public class H055RacingTests {
 
     @Test
     @Tag("H5.5.1")
-    public void testBoosterListenerInterfaceAndRegisseurImplementation() throws NoSuchMethodException, ClassNotFoundException {
+    public void testBoosterListenerInterfaceAndRegisseurImplementation() {
         Class<?> boosterListener = boosterListenerClass();
         assertTrue(boosterListener.isInterface(), "BoosterListener muss ein Interface sein.");
         TestUtils.assertDeclaresMethod(boosterListener, "boosterCollected", void.class, RacingRobot.class, Booster.class);
@@ -40,7 +38,7 @@ public class H055RacingTests {
 
     @Test
     @Tag("H5.5.2")
-    public void testRacingRobotListenerAttributeAndConstructor() throws NoSuchFieldException, NoSuchMethodException, ClassNotFoundException {
+    public void testRacingRobotListenerAttributeAndConstructor() throws NoSuchFieldException, NoSuchMethodException {
         Class<?> boosterListener = boosterListenerClass();
         var field = RacingRobot.class.getDeclaredField("boosterListener");
         assertEquals(boosterListener, field.getType(), "boosterListener muss vom Typ BoosterListener sein.");
@@ -88,7 +86,7 @@ public class H055RacingTests {
             "spawnRobots() muss alle drei RacingRobots mit dem angepassten Konstruktor erzeugen.");
     }
 
-    private static Class<?> boosterListenerClass() throws ClassNotFoundException {
-        return Class.forName("h05.worlds.racing.BoosterListener");
+    private static Class<?> boosterListenerClass() {
+        return TestUtils.typeLookup("h05.worlds.racing.BoosterListener").reflection();
     }
 }

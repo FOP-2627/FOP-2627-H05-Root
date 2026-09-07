@@ -1,14 +1,9 @@
 package h05;
 
-import h05.worlds.sorting.container.GreenContainer;
-import h05.worlds.sorting.container.HazardContainer;
-import org.objectweb.asm.*;
 import org.sourcegrade.jagr.api.rubric.Criterion;
 import org.sourcegrade.jagr.api.rubric.JUnitTestRef;
 import org.sourcegrade.jagr.api.rubric.Rubric;
 import org.sourcegrade.jagr.api.rubric.RubricProvider;
-import org.sourcegrade.jagr.api.testing.ClassTransformer;
-import org.sourcegrade.jagr.api.testing.RubricConfiguration;
 
 import static org.tudalgo.algoutils.tutor.general.jagr.RubricUtils.criterion;
 
@@ -69,8 +64,7 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Das Interface wurde korrekt erstellt. " +
-                "Die Methode wurde korrekt deklariert.",
+            criterion("Das Interface wurde korrekt erstellt und die Methode wurde korrekt deklariert.",
                 JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testGrippingArmInterface")))
         )
         .build();
@@ -80,8 +74,7 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
-            criterion("Das Interface wurde korrekt erstellt. " +
-                "Alle Methoden wurden korrekt deklariert.",
+            criterion("Das Interface wurde korrekt erstellt und alle Methoden wurden korrekt deklariert.",
                 JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testBackpackInterfaceMethods")))
         )
         .build();
