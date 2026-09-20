@@ -164,8 +164,10 @@ public class H05_RubricProviderPrivate implements RubricProvider {
         .maxPoints(1)
         .minPoints(0)
         .addChildCriteria(
-            criterion("accepts() von Container wurde korrekt aufgerufen.",
-                JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testIsCorrectContainerInvokesAccepts")))
+            criterion("accepts() von Container wurde korrekt aufgerufen und das Ergebnis wird korrekt zurückgegeben.",
+                JUnitTestRef.and(
+                    JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testIsCorrectContainerInvokesAccepts")),
+                    JUnitTestRef.ofMethod(() -> H054SortingTests.class.getDeclaredMethod("testIsCorrectContainerReturnsResultOfAccepts"))))
         )
         .build();
 
