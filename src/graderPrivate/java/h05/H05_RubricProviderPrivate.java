@@ -214,8 +214,11 @@ public class H05_RubricProviderPrivate implements RubricProvider {
                 JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testRacingRobotListenerAttributeAndConstructor"))),
             criterion("Die Methode scanItemOnCurrentField wird aufgerufen.",
                 JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testRacingRobotCollectInvokesScanItemOnCurrentField"))),
-            criterion("Die Methode boosterCollected wird korrekt mit this und Cast aufgerufen.",
-                JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testRacingRobotCollectInvokesBoosterCollectedWithThisAndCast")))
+            criterion("Die Methode boosterCollected wird genau dann aufgerufen, wenn das Item ein Booster ist, " +
+                    "und zwar korrekt mit this und dem Booster.",
+                JUnitTestRef.and(
+                    JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testRacingRobotCollectInvokesBoosterCollectedWithThisAndCast")),
+                    JUnitTestRef.ofMethod(() -> H055RacingTests.class.getDeclaredMethod("testRacingRobotCollectIgnoresNonBoosterItems"))))
         )
         .build();
 
