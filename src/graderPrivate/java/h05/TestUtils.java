@@ -18,6 +18,7 @@ import spoon.reflect.factory.Factory;
 import spoon.reflect.reference.CtTypeReference;
 import spoon.reflect.visitor.filter.TypeFilter;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.*;
@@ -203,11 +204,17 @@ public final class TestUtils {
             () -> clazz.getSimpleName() + " erbt nicht von " + superClass.getSimpleName() + ".");
     }
 
-    public static void assertField(Class<?> clazz, String name, Class<?> type, int requiredModifiers) throws NoSuchFieldException {
+    public static Field assertField(Class<?> clazz, String name, Class<?> type, int requiredModifiers) throws NoSuchFieldException {
         var field = clazz.getDeclaredField(name);
         assertEquals(type, field.getType(), () -> "Das Attribut " + name + " hat den falschen Typ.");
         assertEquals(field.getModifiers() & requiredModifiers, requiredModifiers, () ->
             "Das Attribut " + name + " hat nicht die erwarteten Modifier.");
+        return field;
+    }
+
+    public static void assertNotStatic(Field field) {
+        assertFalse(Modifier.isStatic(field.getModifiers()),
+            () -> "Das Attribut " + field.getName() + " muss ein Objektattribut sein und darf nicht static sein.");
     }
 
     public static String normalized(CtMethod<?> method) {
