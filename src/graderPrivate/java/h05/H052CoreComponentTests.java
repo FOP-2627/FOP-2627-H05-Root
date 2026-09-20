@@ -12,6 +12,7 @@ import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.Proxy;
+import java.util.Arrays;
 import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -70,7 +71,8 @@ public class H052CoreComponentTests {
             Object backpack = fakeBackpack(weightedItems.items());
 
             assertEquals(weightedItems.expectedWeight(), method.invoke(backpack),
-                "getCurrentWeight() muss nur Collectible-Gegenstände aufsummieren.");
+                "getCurrentWeight() muss nur Collectible-Gegenstände aufsummieren. Rucksackinhalt: "
+                    + describe(weightedItems.items()));
         }
     }
 
@@ -123,6 +125,13 @@ public class H052CoreComponentTests {
                 throw new UnsupportedOperationException(method.getName());
             }
         );
+    }
+
+    private static String describe(Item[] items) {
+        return Arrays.stream(items)
+            .map(item -> item.getClass().getSimpleName())
+            .toList()
+            .toString();
     }
 
     private static WeightedItems randomWeightedItems(Random random, int length) {
