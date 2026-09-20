@@ -217,6 +217,16 @@ public final class TestUtils {
             () -> "Das Attribut " + field.getName() + " muss ein Objektattribut sein und darf nicht static sein.");
     }
 
+    public static Field getUniqueDeclaredFieldOfType(Class<?> clazz, Class<?> fieldType) {
+        List<Field> fields = Arrays.stream(clazz.getDeclaredFields())
+            .filter(field -> !field.isSynthetic())
+            .filter(field -> field.getType() == fieldType)
+            .toList();
+        assertEquals(1, fields.size(), () -> clazz.getSimpleName() + " muss genau ein Attribut vom Typ "
+            + fieldType.getSimpleName() + " besitzen.");
+        return fields.getFirst();
+    }
+
     public static String normalized(CtMethod<?> method) {
         return method.toString().replaceAll("\\s+", " ");
     }

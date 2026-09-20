@@ -3,15 +3,20 @@ package h05;
 import fopbot.Direction;
 import fopbot.RobotFamily;
 import fopbot.World;
+import h05.core.Item;
 import h05.worlds.racing.RacingRegisseur;
 import h05.worlds.racing.RacingRobot;
 import h05.worlds.racing.booster.Booster;
+import h05.worlds.racing.booster.BoosterFamily;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.sourcegrade.jagr.api.rubric.TestForSubmission;
 
 import java.lang.reflect.Modifier;
+import java.lang.reflect.Proxy;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -38,19 +43,17 @@ public class H055RacingTests {
 
     @Test
     @Tag("H5.5.2")
-    public void testRacingRobotListenerAttributeAndConstructor() throws NoSuchFieldException, NoSuchMethodException {
-        Class<?> boosterListener = boosterListenerClass();
-        var field = RacingRobot.class.getDeclaredField("boosterListener");
-        assertEquals(boosterListener, field.getType(), "boosterListener muss vom Typ BoosterListener sein.");
-        assertTrue(Modifier.isPrivate(field.getModifiers()), "boosterListener muss private sein.");
+    public void testRacingRobotListenerAttributeAndConstructor() throws Exception {
+        // The exercise sheet only prescribes type and visibility of the attribute, not its name.
+        var field = TestUtils.getUniqueDeclaredFieldOfType(RacingRobot.class, boosterListenerClass());
+        assertTrue(Modifier.isPrivate(field.getModifiers()), "Das Attribut vom Typ BoosterListener muss private sein.");
+        TestUtils.assertNotStatic(field);
 
-        var constructor = RacingRobot.class.getDeclaredConstructor(
-            int.class, int.class, Direction.class, RobotFamily.class, boosterListener
-        );
-        assertNotNull(constructor, "RacingRobot muss den BoosterListener im Konstruktor entgegennehmen.");
+        Object listener = recordingListener(new ArrayList<>());
+        RacingRobot robot = newRacingRobot(listener);
 
-        var robotType = TestUtils.getSpoonType(RacingRobot.class);
-        assertTrue(robotType.toString().contains("this.boosterListener = boosterListener"),
+        field.setAccessible(true);
+        assertSame(listener, field.get(robot),
             "Der Konstruktor muss das Objektattribut mit dem Konstruktorparameter initialisieren.");
     }
 
@@ -62,15 +65,32 @@ public class H055RacingTests {
 
     @Test
     @Tag("H5.5.2")
-    public void testRacingRobotCollectInvokesBoosterCollectedWithThisAndCast() {
-        var method = TestUtils.getSpoonMethod(RacingRobot.class, "collect");
-        String source = TestUtils.normalized(method);
+    public void testRacingRobotCollectInvokesBoosterCollectedWithThisAndCast() throws Exception {
+        List<Object[]> calls = new ArrayList<>();
+        RacingRobot robot = newRacingRobot(recordingListener(calls));
+        Booster booster = new Booster(0, 0, BoosterFamily.SPEED);
+        World.getGlobalWorld().placeFieldEntity(booster);
 
-        TestUtils.assertInvokes(method, "boosterCollected");
-        assertTrue(source.contains("boosterCollected(this,"),
-            "collect() muss boosterCollected mit this als erstem Argument aufrufen.");
-        assertTrue(source.contains("(Booster)"),
-            "collect() muss das gefundene Item beim boosterCollected-Aufruf auf Booster casten.");
+        robot.collect();
+
+        assertEquals(1, calls.size(),
+            "collect() muss boosterCollected genau einmal aufrufen, wenn auf dem aktuellen Feld ein Booster liegt.");
+        assertSame(robot, calls.getFirst()[0], "collect() muss boosterCollected mit this als erstem Argument aufrufen.");
+        assertSame(booster, calls.getFirst()[1],
+            "collect() muss boosterCollected mit dem gefundenen Booster als zweitem Argument aufrufen.");
+    }
+
+    @Test
+    @Tag("H5.5.2")
+    public void testRacingRobotCollectIgnoresNonBoosterItems() throws Exception {
+        List<Object[]> calls = new ArrayList<>();
+        RacingRobot robot = newRacingRobot(recordingListener(calls));
+        World.getGlobalWorld().placeFieldEntity(new Item(0, 0));
+
+        assertDoesNotThrow(robot::collect,
+            "collect() darf keine Exception werfen, wenn das Item auf dem aktuellen Feld kein Booster ist.");
+        assertEquals(0, calls.size(),
+            "collect() darf boosterCollected nicht aufrufen, wenn das Item auf dem aktuellen Feld kein Booster ist.");
     }
 
     @Test
@@ -84,6 +104,36 @@ public class H055RacingTests {
         );
         assertEquals(3, constructorCalls,
             "spawnRobots() muss alle drei RacingRobots mit dem angepassten Konstruktor erzeugen.");
+    }
+
+    /**
+     * Creates a BoosterListener that records the arguments of every boosterCollected call.
+     */
+    private static Object recordingListener(List<Object[]> calls) {
+        Class<?> boosterListener = boosterListenerClass();
+        return Proxy.newProxyInstance(
+            boosterListener.getClassLoader(),
+            new Class<?>[]{boosterListener},
+            (proxy, method, args) -> {
+                if ("boosterCollected".equals(method.getName())) {
+                    calls.add(args);
+                    return null;
+                }
+                // Object methods such as toString(), which JUnit uses for failure messages.
+                return switch (method.getName()) {
+                    case "equals" -> proxy == args[0];
+                    case "hashCode" -> System.identityHashCode(proxy);
+                    default -> "RecordingBoosterListener";
+                };
+            }
+        );
+    }
+
+    private static RacingRobot newRacingRobot(Object listener) throws Exception {
+        var constructor = RacingRobot.class.getDeclaredConstructor(
+            int.class, int.class, Direction.class, RobotFamily.class, boosterListenerClass()
+        );
+        return constructor.newInstance(0, 0, Direction.UP, RobotFamily.SQUARE_ORANGE, listener);
     }
 
     private static Class<?> boosterListenerClass() {
