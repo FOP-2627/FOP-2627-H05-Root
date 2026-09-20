@@ -33,7 +33,8 @@ public class H053CollectingRobotTests {
     @Test
     @Tag("H5.3.1")
     public void testBackpackAttributeAndInterfaceImplementation() throws NoSuchFieldException {
-        TestUtils.assertField(CollectingRobot.class, "backpack", Item[].class, Modifier.PRIVATE);
+        var field = TestUtils.assertField(CollectingRobot.class, "backpack", Item[].class, Modifier.PRIVATE);
+        TestUtils.assertNotStatic(field);
         TestUtils.assertImplementsInterface(CollectingRobot.class, backpackClass());
     }
 
@@ -42,7 +43,14 @@ public class H053CollectingRobotTests {
     public void testBackpackInitializationGetItemsAndRemoveItem() throws Exception {
         CollectingRobot robot = new CollectingRobot(0, 0, Direction.RIGHT);
         assertArrayEquals(new Item[0], getItems(robot), "Der Rucksack muss initial leer sein.");
-        assertSame(getItems(robot), getItems(robot), "getItems() soll das backpack-Attribut zurückgeben.");
+
+        // Set the attribute directly so that this check does not depend on addItems() (H5.3.2).
+        var field = CollectingRobot.class.getDeclaredField("backpack");
+        field.setAccessible(true);
+        Item[] backpack = {new Apple(0, 0)};
+        field.set(robot, backpack);
+        assertSame(backpack, getItems(robot), "getItems() soll das backpack-Attribut zurückgeben.");
+
         TestUtils.assertDeclaresMethod(CollectingRobot.class, "removeItem", boolean.class, Item.class);
     }
 
