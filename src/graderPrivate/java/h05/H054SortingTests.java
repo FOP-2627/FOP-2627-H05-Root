@@ -9,11 +9,15 @@ import h05.worlds.sorting.SortingRobot;
 import h05.worlds.sorting.container.BrownContainer;
 import h05.worlds.sorting.container.GreenContainer;
 import h05.worlds.sorting.container.HazardContainer;
+import h05.worlds.sorting.container.StorageFamily;
 import h05.worlds.sorting.container.TrashStorage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.sourcegrade.jagr.api.rubric.TestForSubmission;
+
+import java.lang.reflect.InvocationTargetException;
+import java.util.function.Predicate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -69,6 +73,19 @@ public class H054SortingTests {
     }
 
     @Test
+    @Tag("H5.4.2")
+    public void testIsCorrectContainerReturnsResultOfAccepts() throws Exception {
+        SortingRobot robot = new SortingRobot(0, 0, Direction.RIGHT);
+        Apple apple = new Apple(0, 0);
+        Newspaper newspaper = new Newspaper(0, 0);
+
+        assertTrue(isCorrectContainer(robot, apple, stubContainer(trash -> trash == apple)),
+            "isCorrectContainer() muss true liefern, wenn der Container das übergebene Item akzeptiert.");
+        assertFalse(isCorrectContainer(robot, newspaper, stubContainer(trash -> trash == apple)),
+            "isCorrectContainer() muss false liefern, wenn der Container das übergebene Item nicht akzeptiert.");
+    }
+
+    @Test
     @Tag("H5.4.3")
     public void testSortingRobotAddItemsOverwritesOnlyWithinCapacity() throws Exception {
         SortingRobot robot = new SortingRobot(0, 0, Direction.RIGHT);
@@ -108,6 +125,32 @@ public class H054SortingTests {
         assertTrue(addItemsCalls >= 1, "spawnRobots() muss addItems(...) aufrufen.");
         assertTrue(trashConstructorCalls >= 2,
             "spawnRobots() muss addItems(...) mit mindestens zwei neu erzeugten Trash-Objekten vorbereiten.");
+    }
+
+    // Stub container, so that H5.4.2 is graded independently of the containers from H5.4.1.
+    private static TrashStorage stubContainer(Predicate<Trash> accepts) {
+        return new TrashStorage(0, 0) {
+            @Override
+            public boolean accepts(Trash trash) {
+                return accepts.test(trash);
+            }
+
+            @Override
+            public StorageFamily getFamily() {
+                return StorageFamily.BROWN_TRASH_CONTAINER;
+            }
+        };
+    }
+
+    private static boolean isCorrectContainer(SortingRobot robot, Item item, TrashStorage container) throws Exception {
+        var method = SortingRobot.class.getDeclaredMethod("isCorrectContainer", Item.class, TrashStorage.class);
+        method.setAccessible(true);
+        try {
+            return (boolean) method.invoke(robot, item, container);
+        } catch (InvocationTargetException exception) {
+            return fail("isCorrectContainer() hat für ein Item vom Typ " + item.getClass().getSimpleName()
+                + " eine Exception geworfen: " + exception.getCause(), exception.getCause());
+        }
     }
 
     private static boolean addItems(SortingRobot robot, Item... items) throws Exception {
