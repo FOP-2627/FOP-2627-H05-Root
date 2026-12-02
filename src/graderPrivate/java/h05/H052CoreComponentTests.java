@@ -43,7 +43,7 @@ public class H052CoreComponentTests {
     @Test
     @Tag("H5.2.3")
     public void testBackpackCapacityConstant() throws ReflectiveOperationException {
-        var field = backpackClass().getDeclaredField("MAX_WEIGHT_CAPACITY");
+        var field = TestUtils.getDeclaredField(backpackClass(), "MAX_WEIGHT_CAPACITY");
         assertEquals(int.class, field.getType(), "MAX_WEIGHT_CAPACITY muss vom Typ int sein.");
         assertTrue(Modifier.isPublic(field.getModifiers()), "MAX_WEIGHT_CAPACITY muss public sein.");
         assertTrue(Modifier.isStatic(field.getModifiers()), "MAX_WEIGHT_CAPACITY muss static sein.");
