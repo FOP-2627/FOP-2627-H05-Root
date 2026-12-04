@@ -66,7 +66,7 @@ public class H051TrashTypesTests {
     @Tag("H5.1.2")
     public void testFlammableDefaultWarning() throws ReflectiveOperationException {
         Class<?> flammableInterface = flammableClass();
-        var warning = flammableInterface.getDeclaredMethod("warning");
+        var warning = TestUtils.getDeclaredMethod(flammableInterface, "warning");
         assertTrue(warning.isDefault(), "Flammable.warning() muss eine Default-Methode sein.");
         Object flammable = Proxy.newProxyInstance(
             flammableInterface.getClassLoader(),
@@ -85,8 +85,7 @@ public class H051TrashTypesTests {
     @Test
     @Tag("H5.1.3")
     public void testTrashIsCollectibleAndAbstract() {
-        assertDoesNotThrow(() -> collectibleClass().getDeclaredMethod("getWeight"),
-            "Collectible besitzt keine Methode getWeight()");
+        TestUtils.getDeclaredMethod(collectibleClass(), "getWeight");
         TestUtils.assertImplementsInterface(Trash.class, collectibleClass());
         assertTrue(Modifier.isAbstract(Trash.class.getModifiers()), "Trash muss abstrakt sein.");
         assertThrows(NoSuchMethodException.class, () -> Trash.class.getDeclaredMethod("getWeight"),
@@ -112,23 +111,23 @@ public class H051TrashTypesTests {
         assertTrashValues(new OldBattery(0, 0), 2, "BATTERY");
 
         OldBattery oldBattery = new OldBattery(0, 0);
-        assertEquals(1, oldBattery.getClass().getDeclaredMethod("getWarningLevel").invoke(oldBattery),
+        assertEquals(1, TestUtils.getDeclaredMethod(oldBattery.getClass(), "getWarningLevel").invoke(oldBattery),
             "OldBattery hat das falsche WarningLevel.");
         String oldBatteryExpected = "Could leak acid!";
-        String oldBatteryActual = (String) oldBattery.getClass().getDeclaredMethod("warning").invoke(oldBattery);
+        String oldBatteryActual = (String) TestUtils.getDeclaredMethod(oldBattery.getClass(), "warning").invoke(oldBattery);
         if (MatchingUtils.similarity(oldBatteryExpected, oldBatteryActual) < TestUtils.MIN_SIMILARITY) {
             Assertions2.fail(Expected.of(oldBatteryExpected), Actual.of(oldBatteryActual, false), emptyContext(),
                 r -> "OldBattery.warning() gibt den falschen String zurück.");
         }
 
         Petrol petrol = new Petrol(0, 0);
-        assertEquals(5, petrol.getClass().getDeclaredMethod("getWeight").invoke(petrol),
+        assertEquals(5, TestUtils.getDeclaredMethod(petrol.getClass(), "getWeight").invoke(petrol),
             "Petrol hat das falsche Gewicht.");
-        assertEquals(2, petrol.getClass().getDeclaredMethod("getWarningLevel").invoke(petrol),
+        assertEquals(2, TestUtils.getDeclaredMethod(petrol.getClass(), "getWarningLevel").invoke(petrol),
             "Petrol hat das falsche WarningLevel.");
         assertTrue(flammableClass().isInstance(petrol), "Petrol muss Flammable implementieren.");
         String petrolExpected = "This can burst into flames easily!";
-        String petrolActual = (String) flammableClass().getDeclaredMethod("warning").invoke(petrol);
+        String petrolActual = (String) TestUtils.getDeclaredMethod(flammableClass(), "warning").invoke(petrol);
         if (MatchingUtils.similarity(petrolExpected, petrolActual) < TestUtils.MIN_SIMILARITY) {
             Assertions2.fail(Expected.of(petrolExpected), Actual.of(petrolActual, false), emptyContext(),
                 r -> "Petrol muss die Default-Warnung verwenden.");
@@ -144,11 +143,11 @@ public class H051TrashTypesTests {
     }
 
     private static void assertTrashValues(Trash trash, int weight, String recyclingTypeName) throws Exception {
-        assertEquals(weight, trash.getClass().getDeclaredMethod("getWeight").invoke(trash),
+        assertEquals(weight, TestUtils.getDeclaredMethod(trash.getClass(), "getWeight").invoke(trash),
             trash.getClass().getSimpleName() + " hat das falsche Gewicht.");
         Class<?> recyclable = recyclableClass();
         assertTrue(recyclable.isInstance(trash), trash.getClass().getSimpleName() + " muss Recyclable implementieren.");
-        Object recyclingType = recyclable.getDeclaredMethod("getRecyclingType").invoke(trash);
+        Object recyclingType = TestUtils.getDeclaredMethod(recyclable, "getRecyclingType").invoke(trash);
         assertInstanceOf(Enum.class, recyclingType, "getRecyclingType() muss einen RecyclingType zurückgeben.");
         assertEquals(recyclingTypeName, ((Enum<?>) recyclingType).name(),
             trash.getClass().getSimpleName() + " hat den falschen RecyclingType.");
