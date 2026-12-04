@@ -209,16 +209,27 @@ public final class TestUtils {
     }
 
     public static void assertHasInstanceOfWithCastOrPattern(CtMethod<?> method, Class<?> checkedType) {
+        String simpleName = checkedType.getSimpleName();
+        assertTrue(normalized(method).contains("instanceof " + simpleName),
+            () -> method.getSimpleName() + " prüft nicht mit instanceof auf " + simpleName + ".");
+        assertCastsOrBindsTo(method, checkedType);
+    }
+
+    /**
+     * Asserts that the given method casts to the given type or binds it in an instanceof pattern.
+     *
+     * <p>Unlike {@link #assertHasInstanceOfWithCastOrPattern} this does not require the type check
+     * itself, for methods whose task description lets students assume the type.</p>
+     */
+    public static void assertCastsOrBindsTo(CtMethod<?> method, Class<?> checkedType) {
         String source = normalized(method);
         String simpleName = checkedType.getSimpleName();
-        assertTrue(source.contains("instanceof " + simpleName),
-            () -> method.getSimpleName() + " prüft nicht mit instanceof auf " + simpleName + ".");
         assertTrue(
             source.contains("(" + simpleName + ")")
                 || Pattern.compile("instanceof\\s+" + Pattern.quote(simpleName) + "\\s+[A-Za-z_$][A-Za-z0-9_$]*")
                 .matcher(source)
                 .find(),
-            () -> method.getSimpleName() + " castet/bindet nach der Typprüfung nicht auf " + simpleName + "."
+            () -> method.getSimpleName() + " castet/bindet nicht auf " + simpleName + "."
         );
     }
 
