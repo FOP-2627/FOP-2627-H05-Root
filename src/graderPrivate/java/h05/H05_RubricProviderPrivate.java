@@ -87,7 +87,7 @@ public class H05_RubricProviderPrivate implements RubricProvider {
             criterion("Die Konstante wurde korrekt erstellt und initialisiert.",
                 JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testBackpackCapacityConstant"))),
             criterion("Zu getCurrentWeight: Der Typ wurde korrekt überprüft mit anschließendem Cast.",
-                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testGetCurrentWeightUsesTypeCheckAndCast"))),
+                JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testGetCurrentWeightCastsToCollectible"))),
             criterion("Die Rückgabe von getCurrentWeight() ist korrekt.",
                 JUnitTestRef.ofMethod(() -> H052CoreComponentTests.class.getDeclaredMethod("testGetCurrentWeightReturnValue"))),
             criterion("Zu getWeightCapacityFor: Der Typ wurde korrekt überprüft mit anschließendem Cast.",

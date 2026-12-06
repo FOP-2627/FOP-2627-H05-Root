@@ -3,6 +3,7 @@ package h05;
 import h05.core.Item;
 import h05.worlds.collecting.items.trash.Apple;
 import h05.worlds.collecting.items.trash.Newspaper;
+import h05.worlds.collecting.items.trash.OldBattery;
 import h05.worlds.collecting.items.trash.Petrol;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -43,7 +44,7 @@ public class H052CoreComponentTests {
     @Test
     @Tag("H5.2.3")
     public void testBackpackCapacityConstant() throws ReflectiveOperationException {
-        var field = backpackClass().getDeclaredField("MAX_WEIGHT_CAPACITY");
+        var field = TestUtils.getDeclaredField(backpackClass(), "MAX_WEIGHT_CAPACITY");
         assertEquals(int.class, field.getType(), "MAX_WEIGHT_CAPACITY muss vom Typ int sein.");
         assertTrue(Modifier.isPublic(field.getModifiers()), "MAX_WEIGHT_CAPACITY muss public sein.");
         assertTrue(Modifier.isStatic(field.getModifiers()), "MAX_WEIGHT_CAPACITY muss static sein.");
@@ -53,8 +54,8 @@ public class H052CoreComponentTests {
 
     @Test
     @Tag("H5.2.3")
-    public void testGetCurrentWeightUsesTypeCheckAndCast() {
-        TestUtils.assertHasInstanceOfWithCastOrPattern(
+    public void testGetCurrentWeightCastsToCollectible() {
+        TestUtils.assertCastsOrBindsTo(
             TestUtils.getSpoonMethod(backpackClass(), "getCurrentWeight"),
             collectibleClass()
         );
@@ -71,7 +72,7 @@ public class H052CoreComponentTests {
             Object backpack = fakeBackpack(weightedItems.items());
 
             assertEquals(weightedItems.expectedWeight(), method.invoke(backpack),
-                "getCurrentWeight() muss nur Collectible-Gegenstände aufsummieren. Rucksackinhalt: "
+                "getCurrentWeight() muss die Gewichte aller Gegenstände im Rucksack aufsummieren. Rucksackinhalt: "
                     + describe(weightedItems.items()));
         }
     }
@@ -152,7 +153,10 @@ public class H052CoreComponentTests {
                     items[i] = new Petrol(0, 0);
                     expectedWeight += 5;
                 }
-                default -> items[i] = new Item(0, 0);
+                default -> {
+                    items[i] = new OldBattery(0, 0);
+                    expectedWeight += 2;
+                }
             }
         }
 

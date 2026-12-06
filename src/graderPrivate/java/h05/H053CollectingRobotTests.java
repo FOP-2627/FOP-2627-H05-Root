@@ -45,7 +45,7 @@ public class H053CollectingRobotTests {
         assertArrayEquals(new Item[0], getItems(robot), "Der Rucksack muss initial leer sein.");
 
         // Set the attribute directly so that this check does not depend on addItems() (H5.3.2).
-        var field = CollectingRobot.class.getDeclaredField("backpack");
+        var field = TestUtils.getDeclaredField(CollectingRobot.class, "backpack");
         field.setAccessible(true);
         Item[] backpack = {new Apple(0, 0)};
         field.set(robot, backpack);
@@ -148,15 +148,15 @@ public class H053CollectingRobotTests {
     }
 
     private static boolean addItems(CollectingRobot robot, Item... items) throws Exception {
-        return (boolean) CollectingRobot.class.getMethod("addItems", Item[].class).invoke(robot, (Object) items);
+        return (boolean) TestUtils.getMethod(CollectingRobot.class, "addItems", Item[].class).invoke(robot, (Object) items);
     }
 
     private static Item[] getItems(CollectingRobot robot) throws Exception {
-        return (Item[]) CollectingRobot.class.getMethod("getItems").invoke(robot);
+        return (Item[]) TestUtils.getMethod(CollectingRobot.class, "getItems").invoke(robot);
     }
 
     private static boolean isItemSafeToPick(CollectingRobot robot, Item item) throws Exception {
-        var method = CollectingRobot.class.getDeclaredMethod("isItemSafeToPick", Item.class);
+        var method = TestUtils.getDeclaredMethod(CollectingRobot.class, "isItemSafeToPick", Item.class);
         method.setAccessible(true);
         return (boolean) method.invoke(robot, item);
     }

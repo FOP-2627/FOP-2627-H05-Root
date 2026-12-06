@@ -5,7 +5,7 @@ import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 import org.tudalgo.algoutils.tutor.general.SpoonUtils;
-import org.tudalgo.algoutils.tutor.general.match.Matcher;
+import org.tudalgo.algoutils.tutor.general.match.MatchingUtils;
 import org.tudalgo.algoutils.tutor.general.reflections.BasicPackageLink;
 import org.tudalgo.algoutils.tutor.general.reflections.PackageLink;
 import org.tudalgo.algoutils.tutor.general.reflections.TypeLink;
@@ -22,6 +22,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.*;
+import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -37,6 +38,111 @@ public final class TestUtils {
     public static final double MIN_SIMILARITY = 0.80;
 
     private TestUtils() {}
+
+    /**
+     * Resolves the candidate whose name matches the expected one, preferring an exact match and
+     * otherwise falling back to the most similar name.
+     *
+     * <p>The fallback keeps a single typo in a student-chosen identifier from failing every
+     * criterion that refers to it.</p>
+     *
+     * @return the matching candidate or null if no candidate is similar enough
+     */
+    private static <T> T resolveByName(Collection<? extends T> candidates, Function<? super T, String> nameOf,
+                                       String expectedName) {
+        for (T candidate : candidates) {
+            if (expectedName.equals(nameOf.apply(candidate))) {
+                return candidate;
+            }
+        }
+        T mostSimilar = null;
+        double highestSimilarity = 0;
+        for (T candidate : candidates) {
+            double similarity = MatchingUtils.similarity(expectedName, nameOf.apply(candidate));
+            if (similarity > highestSimilarity) {
+                highestSimilarity = similarity;
+                mostSimilar = candidate;
+            }
+        }
+        return highestSimilarity >= MIN_SIMILARITY ? mostSimilar : null;
+    }
+
+    /**
+     * Returns the method declared by the given class, tolerating a typo in its name.
+     *
+     * @return the method or null if the class declares no such method
+     */
+    public static Method findDeclaredMethod(Class<?> clazz, String methodName, Class<?>... parameterTypes) {
+        return resolveByName(candidates(clazz.getDeclaredMethods(), parameterTypes), Method::getName, methodName);
+    }
+
+    /**
+     * Returns the public method of the given class, inherited ones included, tolerating a typo in its name.
+     *
+     * @return the method or null if the class has no such method
+     */
+    public static Method findMethod(Class<?> clazz, String methodName, Class<?>... parameterTypes) {
+        return resolveByName(candidates(clazz.getMethods(), parameterTypes), Method::getName, methodName);
+    }
+
+    /**
+     * Returns the field declared by the given class, tolerating a typo in its name.
+     *
+     * @return the field or null if the class declares no such field
+     */
+    public static Field findDeclaredField(Class<?> clazz, String fieldName) {
+        return resolveByName(candidates(clazz.getDeclaredFields()), Field::getName, fieldName);
+    }
+
+    /**
+     * Returns the method declared by the given class, failing the test if it does not exist.
+     *
+     * <p>Replaces {@link Class#getDeclaredMethod} so that a typo in the name does not fail the test.</p>
+     */
+    public static Method getDeclaredMethod(Class<?> clazz, String methodName, Class<?>... parameterTypes) {
+        Method method = findDeclaredMethod(clazz, methodName, parameterTypes);
+        assertNotNull(method, () -> "Method %s(%s) does not exist".formatted(methodName, describe(parameterTypes)));
+        return method;
+    }
+
+    /**
+     * Returns the public method of the given class, failing the test if it does not exist.
+     *
+     * <p>Replaces {@link Class#getMethod} so that a typo in the name does not fail the test.</p>
+     */
+    public static Method getMethod(Class<?> clazz, String methodName, Class<?>... parameterTypes) {
+        Method method = findMethod(clazz, methodName, parameterTypes);
+        assertNotNull(method, () -> "Method %s(%s) does not exist".formatted(methodName, describe(parameterTypes)));
+        return method;
+    }
+
+    /**
+     * Returns the field declared by the given class, failing the test if it does not exist.
+     *
+     * <p>Replaces {@link Class#getDeclaredField} so that a typo in the name does not fail the test.</p>
+     */
+    public static Field getDeclaredField(Class<?> clazz, String fieldName) {
+        Field field = findDeclaredField(clazz, fieldName);
+        assertNotNull(field, () -> "Das Attribut %s.%s wurde nicht gefunden.".formatted(clazz.getSimpleName(), fieldName));
+        return field;
+    }
+
+    private static List<Method> candidates(Method[] methods, Class<?>[] parameterTypes) {
+        return Arrays.stream(methods)
+            .filter(method -> !method.isSynthetic())
+            .filter(method -> Arrays.equals(method.getParameterTypes(), parameterTypes))
+            .toList();
+    }
+
+    private static List<Field> candidates(Field[] fields) {
+        return Arrays.stream(fields)
+            .filter(field -> !field.isSynthetic())
+            .toList();
+    }
+
+    private static String describe(Class<?>[] types) {
+        return Arrays.stream(types).map(Class::getName).collect(Collectors.joining(", "));
+    }
 
     public static TypeLink typeLookup(String name) {
         TypeLink typeLink = TYPE_LINKS.computeIfAbsent(name, TestUtils::getTypeLink);
@@ -60,9 +166,8 @@ public final class TestUtils {
             // Some Spoon versions throw here for non-public/protected methods instead of returning null.
         }
         if (ctMethod == null) {
-            ctMethod = ctType.getMethods()
+            List<CtMethod<?>> withMatchingParameters = ctType.getMethods()
                 .stream()
-                .filter(method -> methodName.equals(method.getSimpleName()))
                 .filter(method -> method.getParameters().size() == parameterTypeRefs.length)
                 .filter(method -> {
                     for (int i = 0; i < parameterTypeRefs.length; i++) {
@@ -75,15 +180,19 @@ public final class TestUtils {
                     }
                     return true;
                 })
-                .findFirst()
-                .orElse(null);
+                .collect(Collectors.toList());
+            ctMethod = resolveByName(withMatchingParameters, CtMethod::getSimpleName, methodName);
         }
         assertNotNull(ctMethod, () -> "Die Methode %s.%s wurde nicht gefunden.".formatted(clazz.getSimpleName(), methodName));
         return ctMethod;
     }
 
     public static CtField<?> getSpoonField(Class<?> clazz, String fieldName) {
-        CtField<?> field = getSpoonType(clazz).getField(fieldName);
+        CtType<?> ctType = getSpoonType(clazz);
+        CtField<?> field = ctType.getField(fieldName);
+        if (field == null) {
+            field = resolveByName(ctType.getFields(), CtField::getSimpleName, fieldName);
+        }
         assertNotNull(field, () -> "Das Attribut %s.%s wurde nicht gefunden.".formatted(clazz.getSimpleName(), fieldName));
         return field;
     }
@@ -94,29 +203,33 @@ public final class TestUtils {
     }
 
     public static Method assertDeclaresMethod(Class<?> clazz, String methodName, Class<?> returnType, Class<?>... parameterTypes) {
-        Method method = null;
-        try {
-            method = clazz.getDeclaredMethod(methodName, parameterTypes);
-        } catch (NoSuchMethodException e) {
-            fail("Method %s(%s) does not exist".formatted(methodName, Arrays.stream(parameterTypes)
-                .map(Class::getName)
-                .collect(Collectors.joining(", "))), e);
-        }
+        Method method = getDeclaredMethod(clazz, methodName, parameterTypes);
         assertEquals(returnType, method.getReturnType(), () -> methodName + " hat den falschen Rückgabetyp.");
         return method;
     }
 
     public static void assertHasInstanceOfWithCastOrPattern(CtMethod<?> method, Class<?> checkedType) {
+        String simpleName = checkedType.getSimpleName();
+        assertTrue(normalized(method).contains("instanceof " + simpleName),
+            () -> method.getSimpleName() + " prüft nicht mit instanceof auf " + simpleName + ".");
+        assertCastsOrBindsTo(method, checkedType);
+    }
+
+    /**
+     * Asserts that the given method casts to the given type or binds it in an instanceof pattern.
+     *
+     * <p>Unlike {@link #assertHasInstanceOfWithCastOrPattern} this does not require the type check
+     * itself, for methods whose task description lets students assume the type.</p>
+     */
+    public static void assertCastsOrBindsTo(CtMethod<?> method, Class<?> checkedType) {
         String source = normalized(method);
         String simpleName = checkedType.getSimpleName();
-        assertTrue(source.contains("instanceof " + simpleName),
-            () -> method.getSimpleName() + " prüft nicht mit instanceof auf " + simpleName + ".");
         assertTrue(
             source.contains("(" + simpleName + ")")
                 || Pattern.compile("instanceof\\s+" + Pattern.quote(simpleName) + "\\s+[A-Za-z_$][A-Za-z0-9_$]*")
                 .matcher(source)
                 .find(),
-            () -> method.getSimpleName() + " castet/bindet nach der Typprüfung nicht auf " + simpleName + "."
+            () -> method.getSimpleName() + " castet/bindet nicht auf " + simpleName + "."
         );
     }
 
@@ -204,8 +317,8 @@ public final class TestUtils {
             () -> clazz.getSimpleName() + " erbt nicht von " + superClass.getSimpleName() + ".");
     }
 
-    public static Field assertField(Class<?> clazz, String name, Class<?> type, int requiredModifiers) throws NoSuchFieldException {
-        var field = clazz.getDeclaredField(name);
+    public static Field assertField(Class<?> clazz, String name, Class<?> type, int requiredModifiers) {
+        var field = getDeclaredField(clazz, name);
         assertEquals(type, field.getType(), () -> "Das Attribut " + name + " hat den falschen Typ.");
         assertEquals(field.getModifiers() & requiredModifiers, requiredModifiers, () ->
             "Das Attribut " + name + " hat nicht die erwarteten Modifier.");
@@ -232,7 +345,14 @@ public final class TestUtils {
     }
 
     private static TypeLink getTypeLink(String typeName) {
-        return H05_PACKAGE_LINK.getType(Matcher.of(typeLink -> typeLink.reflection().getName().equals(typeName)));
+        Collection<? extends TypeLink> types = H05_PACKAGE_LINK.getTypes();
+        for (TypeLink typeLink : types) {
+            if (typeLink.reflection().getName().equals(typeName)) {
+                return typeLink;
+            }
+        }
+        String simpleName = typeName.substring(typeName.lastIndexOf('.') + 1);
+        return resolveByName(types, typeLink -> typeLink.reflection().getSimpleName(), simpleName);
     }
 
     private static boolean typeMatches(CtTypeReference<?> actual, Class<?> expected) {

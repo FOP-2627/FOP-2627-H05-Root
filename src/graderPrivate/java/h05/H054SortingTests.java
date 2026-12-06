@@ -143,7 +143,7 @@ public class H054SortingTests {
     }
 
     private static boolean isCorrectContainer(SortingRobot robot, Item item, TrashStorage container) throws Exception {
-        var method = SortingRobot.class.getDeclaredMethod("isCorrectContainer", Item.class, TrashStorage.class);
+        var method = TestUtils.getDeclaredMethod(SortingRobot.class, "isCorrectContainer", Item.class, TrashStorage.class);
         method.setAccessible(true);
         try {
             return (boolean) method.invoke(robot, item, container);
@@ -154,6 +154,6 @@ public class H054SortingTests {
     }
 
     private static boolean addItems(SortingRobot robot, Item... items) throws Exception {
-        return (boolean) SortingRobot.class.getMethod("addItems", Item[].class).invoke(robot, (Object) items);
+        return (boolean) TestUtils.getMethod(SortingRobot.class, "addItems", Item[].class).invoke(robot, (Object) items);
     }
 }
